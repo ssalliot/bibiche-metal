@@ -176,6 +176,18 @@ section.band.alt::before{background:#050404}
 .nr>div+div b{color:var(--ink)}
 .nr span{display:block;font-size:14px;color:var(--mute)}
 .nr i{font-style:normal;color:var(--fav)}
+
+/* cartes carrées du menu */
+html{scroll-behavior:smooth}
+.jump{position:static;grid-template-columns:repeat(4,minmax(0,230px));justify-content:center;gap:14px;padding:22px 0 26px;background:transparent}
+.jump a{aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px 16px 14px;background:var(--c);color:#111;border:0;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s,filter .15s}
+.jump a:hover,.jump a:focus-visible{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.55);filter:brightness(1.08)}
+.jump b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase}
+.jump strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.9}
+.jump span{font-size:14px;font-weight:700;color:#111;opacity:.8}
+.jump a::after{content:"↓";position:absolute;opacity:0}
+section.band{scroll-margin-top:12px}
+@media(max-width:600px){.jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jump a:first-child{grid-column:auto}.jump b{font-size:19px}.jump strong{font-size:60px}.jump span{font-size:13px}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -200,10 +212,10 @@ footer p{max-width:80ch}
 </div>
 
 <nav class="jump" aria-label="Rubriques">
-<a href="#s10" style="--c:#e3261b"><b>10 jours</b><span id="n10"></span></a>
-<a href="#s12" style="--c:#4aa3df"><b>12 mois</b><span id="n12"></span></a>
-<a href="#sgr" style="--c:#f39a2b"><b>Vos groupes</b><span id="ngr"></span></a>
-<a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><span id="nfe"></span></a>
+<a href="#s10" style="--c:#e3261b"><b>10 jours</b><strong id="n10">–</strong><span>concerts</span></a>
+<a href="#s12" style="--c:#4aa3df"><b>12 mois</b><strong id="n12">–</strong><span>dates</span></a>
+<a href="#sgr" style="--c:#f39a2b"><b>Vos groupes</b><strong id="ngr">–</strong><span>avec des dates</span></a>
+<a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 </nav>
 <section class="band" id="s10" style="--c:#e3261b">
 <div class="bh"><span class="kick">Cette semaine</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
@@ -439,10 +451,10 @@ dots.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.t
 info.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(fs==='fav'){fs='date';frender()}const c=document.querySelector(a.getAttribute('href'));if(c&&c.classList.contains('hid')){document.getElementById('fest').classList.add('open');upd()}if(c){document.querySelectorAll('.fc.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'center'})}});
 
 {const setc=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
-setc('c10',W.length+' concerts');setc('n10',W.length+' concerts');
-setc('c12',Y.length+' concerts');setc('n12',Y.length+' dates');
-setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length+' avec dates');
-setc('cfe',FE.length+' festivals');setc('nfe',FE.length+' festivals');
+setc('c10',W.length+' concerts');setc('n10',W.length);
+setc('c12',Y.length+' concerts');setc('n12',Y.length);
+setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length);
+setc('cfe',FE.length+' festivals');setc('nfe',FE.length);
 const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals'};
 const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:[...c.children];
 window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);
