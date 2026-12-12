@@ -222,6 +222,12 @@ section.band{border-top:6px solid var(--c)}
 .heroes{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .side ol{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .side li{height:100%;box-sizing:border-box}
+
+/* carte fondue dans le violet */
+#festivals .mapw{background:transparent}
+#festivals .sea{fill:transparent}
+#festivals .land{fill:#4a3a6b}
+#festivals .mapinfo{background:var(--ct);border-top:0}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -511,6 +517,11 @@ document.getElementById('nrf').innerHTML=F.map(f=>{const fv=names(f[7]).filter(i
 const [l,n,u]=a.children;const sz=(e,cap)=>{e.style.fontSize='100px';e.style.width='max-content';const w=e.getBoundingClientRect().width;e.style.width='';e.style.fontSize=Math.min(100*W/w,cap).toFixed(1)+'px'};
 sz(l,H*.17);sz(u,H*.15);n.style.fontSize=(H*.62).toFixed(1)+'px'});
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,800);}
+
+/* fondu des bords de la carte (pastilles non touchées) */
+{const sv=document.getElementById('map');if(sv){const NS='http://www.w3.org/2000/svg';const d=document.createElementNS(NS,'defs');
+d.innerHTML='<radialGradient id="fadeg" cx="50%" cy="50%" r="55%"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="fadem" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="860"><rect width="1000" height="860" fill="url(#fadeg)"/></mask>';
+sv.insertBefore(d,sv.firstChild);sv.querySelectorAll('.land,.rg,.rl').forEach(e=>e.setAttribute('mask','url(#fadem)'))}}
 }
 </script>
 </body>
