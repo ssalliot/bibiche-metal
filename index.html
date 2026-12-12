@@ -212,6 +212,10 @@ section.band .gig:hover,section.band .row:hover,section.band .watch>div:hover,se
 section.band::before,section.band.alt::before{background:linear-gradient(180deg,var(--bt2) 0,var(--bt) 100%)}
 #s10{--bt2:#5a110c}#s12{--bt2:#103a63}#sgr{--bt2:#5c3608}#festivals{--bt2:#38226a}
 section.band{border-top:6px solid var(--c)}
+
+/* chiffre pivoté, même taille partout */
+.jump a{justify-content:space-between}
+.jump a>strong{align-self:center;text-align:center;line-height:1;margin:0;transform:rotate(15deg);transform-origin:50% 55%}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -496,11 +500,10 @@ document.getElementById('nrp').innerHTML=P.map(r=>{const x=dt(r[0]);const fv=nam
 const F=FE.filter(f=>f.fv&&BIG.has(f[0])).sort((a,b)=>(b[0]==='Hellfest')-(a[0]==='Hellfest')||(a[1]<b[1]?-1:1)).slice(0,6);
 document.getElementById('nrf').innerHTML=F.map(f=>{const fv=names(f[7]).filter(isF);return `<li><a target="_blank" rel="noopener" href="${f[8]}"><b>${esc(f[0])}</b><span>${esc(f[2])} · ${esc(f[3])}, ${esc(f[4])}</span><span><i>${esc(fv.slice(0,4).join(', '))}${fv.length>4?' et '+(fv.length-4)+' autres':''}</i></span></a></li>`}).join('');}
 
-/* ajuste le texte des cartes à la largeur du carré */
+/* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
 {const fit=()=>document.querySelectorAll('.jump a').forEach(a=>{const cs=getComputedStyle(a);const W=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-const [l,n,u]=a.children;const sz=e=>{e.style.fontSize='100px';e.style.width='max-content';const w=e.getBoundingClientRect().width;e.style.width='';e.style.fontSize=(100*W/w).toFixed(1)+'px'};
-[l,n,u].forEach(sz);let tot=l.offsetHeight+n.offsetHeight+u.offsetHeight;
-if(tot>H){const rest=H-l.offsetHeight-u.offsetHeight;const k=Math.max(.25,rest/n.offsetHeight);n.style.fontSize=(parseFloat(n.style.fontSize)*k).toFixed(1)+'px';tot=l.offsetHeight+n.offsetHeight+u.offsetHeight;if(tot>H){const k2=H/tot;[l,n,u].forEach(e=>e.style.fontSize=(parseFloat(e.style.fontSize)*k2).toFixed(1)+'px')}}});
+const [l,n,u]=a.children;const sz=(e,cap)=>{e.style.fontSize='100px';e.style.width='max-content';const w=e.getBoundingClientRect().width;e.style.width='';e.style.fontSize=Math.min(100*W/w,cap).toFixed(1)+'px'};
+sz(l,H*.17);sz(u,H*.15);n.style.fontSize=(H*.62).toFixed(1)+'px'});
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,800);}
 }
 </script>
