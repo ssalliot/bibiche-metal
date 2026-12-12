@@ -154,6 +154,13 @@ section.band .wall{background:#1c0605}
 .jump span{color:#111;opacity:.75}
 .jump a:hover{filter:brightness(1.12)}
 .band .gig,.band .row,.watch>div{border-left-width:5px}
+
+/* v3 fondu rouge sombre <-> noir */
+html,body{overflow-x:clip}
+section.band{position:relative;isolation:isolate;box-shadow:none;clip-path:none;background:none}
+section.band::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:linear-gradient(180deg,#050404 0,#3b0b08 180px,#3b0b08 calc(100% - 180px),#050404 100%)}
+section.band.alt::before{background:#050404}
+@media(max-width:900px){.jump{position:static}section.band{scroll-margin-top:0}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
