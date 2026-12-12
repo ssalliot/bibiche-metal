@@ -189,6 +189,11 @@ html{scroll-behavior:smooth}
 .jump a::after{content:"↓";position:absolute;opacity:0}
 section.band{scroll-margin-top:12px}
 @media(max-width:600px){.jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jump a:first-child{grid-column:auto}.jump b{font-size:19px}.jump strong{font-size:60px}.jump span{font-size:13px}}
+
+/* cartes : 3 lignes groupées */
+.jump a{justify-content:center;gap:4px}
+.jump strong{line-height:.85;margin:2px 0}
+.jump span{font-size:clamp(17px,2.2vw,28px);font-weight:800;opacity:1;line-height:1.1}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
