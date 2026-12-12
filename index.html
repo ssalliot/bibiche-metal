@@ -160,6 +160,22 @@ section.band{position:relative;isolation:isolate;box-shadow:none;clip-path:none;
 section.band::before{content:"";position:absolute;inset:0 -100vmax;z-index:-1;background:linear-gradient(180deg,#050404 0,#3b0b08 180px,#3b0b08 calc(100% - 180px),#050404 100%)}
 section.band.alt::before{background:#050404}
 @media(max-width:900px){.jump{position:static}section.band{scroll-margin-top:0}}
+
+/* À ne pas rater */
+.nr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0 14px}
+.nr>div{background:#0b0a09;border-top:4px solid var(--fav);padding:14px 16px}
+.nr>div+div{border-top-color:#a78bfa}
+.nr h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.01em;margin:0 0 8px;color:var(--fav)}
+.nr>div+div h3{color:#a78bfa}
+.nr ul{list-style:none;margin:0;padding:0}
+.nr li{border-top:1px solid var(--line)}
+.nr li:first-child{border-top:0}
+.nr a{display:block;padding:9px 0;text-decoration:none;color:var(--ink)}
+.nr a:hover b{text-decoration:underline}
+.nr b{display:block;font-size:17px;color:var(--fav)}
+.nr>div+div b{color:var(--ink)}
+.nr span{display:block;font-size:14px;color:var(--mute)}
+.nr i{font-style:normal;color:var(--fav)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -172,7 +188,7 @@ footer p{max-width:80ch}
 <section class="edito" id="edito">
 <h2>Édito</h2>
 <p>Bienvenue dans la toute première Bibiche Metal Newsletter ! Cette semaine, ne ratez pas <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan. Lundi 14, c'est doublé stoner avec <b>Green Lung</b> au Bataclan et <b>Greenleaf</b> au Backstage. Dimanche 20, place au pagan metal d'<b>Arkona</b> à la Machine du Moulin Rouge.</p>
-<p>Pour vos groupes, les prochaines dates à réserver à Paris : <b>Bullet For My Valentine</b> au Zénith le 7 février, <b>Electric Callboy</b> à l'Accor Arena le 15 février et <b>Megadeth</b> au Zénith le 21 mars. Côté festivals, le <b>Hellfest</b> (17–20 juin) affiche déjà Evanescence, Judas Priest, Gojira et Faith No More.</p>
+<div class="nr" id="nr"><div><h3>À ne pas rater à Paris</h3><ul id="nrp"></ul></div><div><h3>À ne pas rater en festival</h3><ul id="nrf"></ul></div></div>
 <p class="nx">Dès la prochaine édition, jeudi 17 décembre, cet édito vous dira ce qui a changé : groupes et dates nouvellement annoncés, festivals complétés.</p>
 </section>
 <div class="top">
@@ -435,6 +451,14 @@ if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid
 b.hidden=it.length<=4;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
 const mo=new MutationObserver(upd);['week','year','watch','fest'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
+
+/* À ne pas rater */
+{const MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const tk=r=>r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'));
+const P=Y.filter(r=>r[3]).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,8);
+document.getElementById('nrp').innerHTML=P.map(r=>{const x=dt(r[0]);const fv=names(r[1]).filter(isF);const ot=names(r[1]).filter(n=>!isF(n));return `<li><a target="_blank" rel="noopener" href="${tk(r)}"><b>${esc(fv.join(' + '))}</b><span>${esc(r[2])} · ${x.getDate()} ${MN[x.getMonth()]}${ot.length?' · avec '+esc(ot.join(', ')):''}</span></a></li>`}).join('');
+const F=FE.filter(f=>f.fv&&BIG.has(f[0])).sort((a,b)=>(b[0]==='Hellfest')-(a[0]==='Hellfest')||(a[1]<b[1]?-1:1)).slice(0,6);
+document.getElementById('nrf').innerHTML=F.map(f=>{const fv=names(f[7]).filter(isF);return `<li><a target="_blank" rel="noopener" href="${f[8]}"><b>${esc(f[0])}</b><span>${esc(f[2])} · ${esc(f[3])}, ${esc(f[4])}</span><span><i>${esc(fv.slice(0,4).join(', '))}${fv.length>4?' et '+(fv.length-4)+' autres':''}</i></span></a></li>`}).join('');}
 }
 </script>
 </body>
