@@ -194,6 +194,16 @@ section.band{scroll-margin-top:12px}
 .jump a{justify-content:center;gap:4px}
 .jump strong{line-height:.85;margin:2px 0}
 .jump span{font-size:clamp(17px,2.2vw,28px);font-weight:800;opacity:1;line-height:1.1}
+
+/* fond teinté par section : rouge, bleu, orange, violet */
+#s10{--bt:#3b0b08;--ct:#1c0605;--ch:#2e0b08}
+#s12{--bt:#0b2540;--ct:#07131f;--ch:#0d2134}
+#sgr{--bt:#3d2405;--ct:#1d1103;--ch:#2f1c05}
+#festivals{--bt:#251744;--ct:#120b22;--ch:#1f1438}
+section.band::before,section.band.alt::before{background:linear-gradient(180deg,#050404 0,var(--bt) 180px,var(--bt) calc(100% - 180px),#050404 100%)}
+section.band .gig,section.band .row,section.band .watch>div,section.band .wall,section.band .fc,section.band .mapw,section.band.alt .row,section.band.alt .fc,section.band.alt .mapw{background:var(--ct)}
+section.band .gig:hover,section.band .row:hover,section.band .watch>div:hover,section.band .fc:hover{background:var(--ch)}
+.band .wall{border-left-color:var(--c)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
