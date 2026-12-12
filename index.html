@@ -130,11 +130,10 @@ section.band.alt .row,section.band.alt .mapw{background:#2a2622}
 .band .filters button[aria-pressed=true]{background:var(--c);color:#111;border-color:var(--c)}
 .band .month h3{color:var(--c)}
 #s12 .row .yb a.yt{background:var(--red)}
-#week.clip:not(.open)>*:nth-child(n+7),#watch.clip:not(.open)>*:nth-child(n+10){display:none}
+.hid{display:none!important}
 .band .gig,.band .row,.watch>div{border-left:3px solid var(--c)}
 .band .gig:hover,.band .row:hover,.watch>div:hover{background:#2f2a25}
 .band .month h3{display:flex;align-items:center;gap:10px}.band .month h3::after{content:"";flex:1;height:1px;background:var(--line)}
-.clipm:not(.open)>.month:nth-child(n+4){display:none}
 .more{display:block;margin:16px auto 0;min-height:44px;padding:0 22px;background:transparent;color:var(--ink);border:2px solid var(--c);font:700 15px Inter,sans-serif;cursor:pointer}
 .more:hover{background:var(--c);color:#111}
 .gig p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -199,7 +198,7 @@ footer p{max-width:80ch}
 <button data-f="top">Notes 4 et 5</button>
 <button data-f="free">Gratuit</button>
 </div>
-<div class="list clip" id="week" data-n="6"></div>
+<div class="list clip" id="week"></div>
 <button class="more" data-t="week">Voir tous les concerts</button>
 </section>
 
@@ -210,7 +209,7 @@ footer p{max-width:80ch}
 <button data-s="all" aria-pressed="true">Chronologique</button>
 <button data-s="big">Les plus gros</button>
 </div>
-<div class="year clipm" id="year"></div>
+<div class="year clip" id="year"></div>
 <button class="more" data-t="year">Voir toute l’année</button>
 </section>
 <section class="band" id="sgr" style="--c:#f39a2b">
@@ -223,7 +222,7 @@ footer p{max-width:80ch}
 <button data-s="az">A à Z</button>
 <button data-s="big">Les plus gros</button>
 </div>
-<div class="watch clip" id="watch" data-n="9"></div>
+<div class="watch clip" id="watch"></div>
 <button class="more" data-t="watch">Voir tous vos groupes</button>
 <div class="wall" id="wall"></div>
 </section>
@@ -239,7 +238,8 @@ footer p{max-width:80ch}
 <button data-s="big">Les plus gros</button>
 <button data-s="fav">Avec vos groupes</button>
 </div>
-<div class="fest" id="fest"></div>
+<div class="fest clip" id="fest"></div>
+<button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
 </main>
 
@@ -420,18 +420,21 @@ FE.slice().sort((a,b)=>b.p[1]-a.p[1]).forEach(f=>{const g=document.createElement
 frender();
 dots.addEventListener('click',e=>{const g=e.target.closest('.dot');if(g)pick(FE[g.dataset.n-1])});
 dots.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.dot');if(g){e.preventDefault();pick(FE[g.dataset.n-1])}}});
-info.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(fs==='fav'){fs='date';frender()}const c=document.querySelector(a.getAttribute('href'));if(c){document.querySelectorAll('.fc.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'center'})}});
+info.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if(fs==='fav'){fs='date';frender()}const c=document.querySelector(a.getAttribute('href'));if(c&&c.classList.contains('hid')){document.getElementById('fest').classList.add('open');upd()}if(c){document.querySelectorAll('.fc.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'center'})}});
 
 {const setc=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
 setc('c10',W.length+' concerts');setc('n10',W.length+' concerts');
 setc('c12',Y.length+' concerts');setc('n12',Y.length+' dates');
 setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length+' avec dates');
 setc('cfe',FE.length+' festivals');setc('nfe',FE.length+' festivals');
-const lab={week:['Voir tous les concerts','Replier'],year:['Voir toute l’année','Replier'],watch:['Voir tous vos groupes','Replier']};
-setc('kgr','Vos '+FAV.length+' groupes');
-const upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const kids=c.classList.contains('clipm')?c.querySelectorAll('.month').length:(c.id=='watch'?seen.length:c.children.length);const lim=c.classList.contains('clipm')?3:(+c.dataset.n);b.hidden=kids<=lim;b.textContent=lab[b.dataset.t][c.classList.contains('open')?1:0]+(c.classList.contains('open')?'':' ('+kids+')')});
+const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals'};
+const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:[...c.children];
+window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);
+it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=4));
+if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
+b.hidden=it.length<=4;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
-const mo=new MutationObserver(upd);['week','year','watch'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
+const mo=new MutationObserver(upd);['week','year','watch','fest'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
 }
 </script>
 </body>
