@@ -263,6 +263,23 @@ section.band .lead{max-width:none}
 .perso ul{margin:0 0 10px;padding-left:20px}
 .perso li{margin:3px 0}
 .perso a{color:var(--c)}
+
+/* infos à la place des traits */
+.bh h2{border-bottom:0;padding-bottom:0}
+.cnt{order:3;flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;color:var(--ink);font-size:14px}
+.cnt .ch{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.cnt .ch b{color:var(--c);font-weight:700}
+.cnt .lg{opacity:.75}
+.band .month h3::after{content:none}
+.band .month h3{flex-wrap:wrap}
+.band .month h3 .ms{font:600 14px Inter,sans-serif;color:var(--ink);opacity:.85;display:inline-flex;gap:10px;flex-wrap:wrap}
+.vz{display:block;font-style:normal;font-size:20px;line-height:1;margin-top:6px}
+.row .n .vz{font-size:15px;margin-top:4px}
+.edh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.edh h2{margin:0}
+.cd{display:flex;flex-wrap:wrap;gap:8px}
+.cd span{display:inline-flex;align-items:baseline;gap:6px;background:#0b0a09;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:14px}
+.cd b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;color:var(--red)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -273,7 +290,7 @@ footer p{max-width:80ch}
 
 <main class="wrap">
 <section class="edito" id="edito">
-<h2>Édito</h2>
+<div class="edh"><h2>Édito</h2><div class="cd" id="cd"></div></div>
 <p>Bienvenue dans la toute première Bibiche Metal Newsletter ! Le gros morceau de la semaine, c'est <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan. Lundi 14, doublé stoner avec <b>Green Lung</b> au Bataclan et <b>Greenleaf</b> au Backstage, et dimanche 20, pagan metal avec <b>Arkona</b> à la Machine du Moulin Rouge. Côté 2027, vos groupes arrivent en force : <b>Bullet For My Valentine</b>, <b>Electric Callboy</b> et <b>Megadeth</b> d'ici mars, et le <b>Hellfest</b> affiche déjà Gojira, Judas Priest et Evanescence. Dès jeudi prochain, cet édito vous dira ce qui a changé.</p>
 <div class="nr" id="nr"><div><h3>À ne pas rater à Paris</h3><ul id="nrp"></ul></div><div><h3>À ne pas rater en festival</h3><ul id="nrf"></ul></div></div>
 </section>
@@ -293,7 +310,7 @@ footer p{max-width:80ch}
 </nav>
 <section class="band" id="s10" style="--c:#e3261b">
 <div class="bh"><span class="kick">Cette semaine</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
-<p class="lead">Classés par date. La note dit à quel point ça colle à vos goûts (Metallica, Megadeth, QOTSA, Foo Fighters, Amon Amarth, Evanescence…). Le bouton rouge ouvre YouTube sur le groupe.</p>
+<p class="lead">Par défaut, les plus gros d’abord : vos groupes, puis les mieux notés. La note dit à quel point ça colle à vos goûts (Metallica, Megadeth, QOTSA, Foo Fighters, Amon Amarth, Evanescence…). Le bouton rouge ouvre YouTube sur le groupe.</p>
 <div class="filters" id="filters">
 <button data-f="big" aria-pressed="true">Les plus gros</button>
 <button data-f="all">Tout</button>
@@ -373,6 +390,11 @@ footer p{max-width:80ch}
 </div></footer>
 
 <script>
+/* taille de salle : 🍺 bar/club, 🎸 salle moyenne, 🏟 aréna */
+const VSZ_A=/accor|zénith|zenith|adidas|plenitude|u arena|la défense|seine musicale|stade/i,VSZ_M=/bataclan|olympia|elysée|élysée|trianon|cigale|alhambra|casino de paris|machine du moulin|trabendo|cabaret sauvage|pleyel|folies berg|grand rex|bellevilloise|360 music|marbrerie|flèche d'or|petit bain/i;
+const vsz=v=>VSZ_A.test(v)?['🏟','Aréna','a']:VSZ_M.test(v)?['🎸','Salle moyenne','m']:['🍺','Bar ou club','b'];
+const vic=v=>{const z=vsz(v);return `<i class="vz vz-${z[2]}" title="${z[1]}" aria-label="${z[1]}">${z[0]}</i>`};
+
 {
 const BIGB=new Set(['Metallica','Iron Maiden',"Guns N' Roses",'Foo Fighters','Slipknot','System of a Down','Korn','Pantera','Judas Priest','Mötley Crüe','Scorpions','Blink-182','Bring Me The Horizon','Evanescence','Gojira','Megadeth','Avenged Sevenfold','Limp Bizkit','Within Temptation','Sabaton','Volbeat','Electric Callboy','Faith No More','Alice Cooper','Marilyn Manson','Fall Out Boy','The Offspring','Papa Roach','Babymetal','Royal Blood','Airbourne','Queens of the Stone Age','Twenty One Pilots','Indochine','Shaka Ponk','The Prodigy','Tool','Bruce Dickinson','Bullet For My Valentine','The Smashing Pumpkins','Lynyrd Skynyrd','Europe','Helloween','Slash','Biffy Clyro','Green Day','Apocalyptica','Five Finger Death Punch']);
 const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Summer Breeze','Sweden Rock Festival','Nova Rock','Resurrection Fest','Copenhell','Brutal Assault']);
@@ -454,7 +476,7 @@ if(!HE.length)HE=[W.slice().sort((a,b)=>b.s-a.s)[0]];
 HE.sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1));
 document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<article class="hero"><span class="tag">${g.fb?"Un de vos groupes · "+esc(g.fb.join(", ")):lbl(g.s)}</span><h2>${esc(g.a)}</h2><div class="when">${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}${g.t?' · '+g.t:''} · ${esc(g.v)}</div><p>${esc(g.x)}</p><div class="btns"><a target="_blank" rel="noopener" class="btn alt" href="${yt(g.q)}">Écouter sur YouTube</a><a target="_blank" rel="noopener" class="btn" href="${g.u}">Infos et billets</a></div></article>`}).join('');
 document.getElementById('top').innerHTML=W.filter(g=>g.s>=4&&!HE.includes(g)).map(g=>{const x=dt(g.d);return `<li><span class="d">${x.getDate()} déc.</span><div><b>${esc(g.a)}</b><small>${esc(g.v)}${g.p?' · '+esc(g.p):''}</small><span class="tl"><a target="_blank" rel="noopener" class="yt" href="${yt(g.q)}">YouTube</a><a target="_blank" rel="noopener" href="${g.u}">Billets</a></span></div></li>`}).join('');
-const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span></div><div><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span><h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div><p>${esc(g.x)}</p></div><div class="act"><a target="_blank" rel="noopener" class="yt" href="${yt(g.q)}">YouTube</a><a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
+const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span>${vic(g.v)}</div><div><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span><h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div><p>${esc(g.x)}</p></div><div class="act"><a target="_blank" rel="noopener" class="yt" href="${yt(g.q)}">YouTube</a><a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
 const tests={big:()=>true,all:()=>true,we:g=>['2026-12-12','2026-12-13','2026-12-18','2026-12-19','2026-12-20'].includes(g.d),top:g=>g.s>=4,free:g=>g.p==='Gratuit'};
 let cur='big';
 const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
@@ -465,7 +487,7 @@ const ARENA=new Set(['Accor Arena','Zénith','Adidas Arena','Plenitude Arena, Na
 Y.forEach(r=>{r[3]=names(r[1]).some(isF)?1:0});
 let ys='big';
 const yrender=()=>{const by={};Y.filter(r=>ys==='all'||r[3]||ARENA.has(r[2])).forEach(r=>{const m=dt(r[0]).getMonth();(by[m]=by[m]||[]).push(r)});
-document.getElementById('year').innerHTML=Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`<div class="month"><h3>${MON[m]} 2027</h3><div class="rows">${by[m].map(r=>`<div class="row${r[3]?' fav':''}"><span class="n">${dt(r[0]).getDate()}</span><div><b>${hl(r[1])}</b><small>${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb"><a target="_blank" rel="noopener" class="yt" href="${yt(r[1].split(' + ')[0]+' live')}">YouTube</a><a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}</div></div>`).join('');
+document.getElementById('year').innerHTML=Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`<div class="month"><h3>${MON[m]} 2027</h3><div class="rows">${by[m].map(r=>`<div class="row${r[3]?' fav':''}"><span class="n">${dt(r[0]).getDate()}${vic(r[2])}</span><div><b>${hl(r[1])}</b><small>${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb"><a target="_blank" rel="noopener" class="yt" href="${yt(r[1].split(' + ')[0]+' live')}">YouTube</a><a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}</div></div>`).join('');
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ys))};
 document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ys=b.dataset.s;yrender()});
 yrender();
@@ -588,6 +610,34 @@ else if((m=x.match(/^(?:[-*•◦▪]|\[[ x]\])\s+(.+)/))){if(!ul){h+='<ul>';ul=
 else{close();h+='<p>'+inl(x)+'</p>'}});close();return h};
 const show=s=>{if(!s||!s.trim())return;document.getElementById('perso').innerHTML=md(s);document.getElementById('sperso').hidden=false};
 show(document.getElementById('persodata').textContent);}
+
+/* bandeaux d'infos, résumés des mois, compte à rebours */
+{const ch=(ic,txt)=>`<span class="ch">${ic} ${txt}</span>`;const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+const top=a=>{const c={};a.forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).sort((x,y)=>y[1]-x[1])[0]||['',0]};
+const MN=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];const fd=d=>{const x=dt(d);return x.getDate()+' '+MN[x.getMonth()]};
+const lg=`<span class="ch lg">🍺 club · 🎸 salle · 🏟 aréna</span>`;
+// 10 jours
+{const fr=W.filter(g=>/gratuit/i.test(g.p)).length;const pr=W.map(g=>parseFloat((g.p||'').replace(',','.'))).filter(n=>!isNaN(n));const fv=W.filter(g=>g.fb&&g.fb.length).length;const [tv,tn]=top(W.map(g=>g.v));
+set('c10',ch('🎟',`<b>${W.length}</b> concerts`)+(fr?ch('🆓',`<b>${fr}</b> gratuits`):'')+(pr.length?ch('💶',`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fv?ch('⭐',`<b>${fv}</b> de vos groupes`):'')+(tn>1?ch('📍',`${esc(tv)} <b>×${tn}</b>`):'')+lg)}
+// 12 mois
+{const up=Y.slice().sort((a,b)=>a[0]<b[0]?-1:1);const nx=up[0];const ar=Y.filter(r=>VSZ_A.test(r[2])).length;const fv=Y.filter(r=>r[3]).length;const [tv,tn]=top(Y.map(r=>r[2]));
+set('c12',ch('📅',`<b>${Y.length}</b> dates`)+(nx?ch('⏭',`prochaine : <b>${esc(nx[1].split(' + ')[0])}</b>, ${fd(nx[0])}`):'')+ch('🏟',`<b>${ar}</b> en aréna`)+ch('⭐',`<b>${fv}</b> avec vos groupes`)+(tn>1?ch('📍',`${esc(tv)} <b>×${tn}</b>`):''))}
+// vos groupes
+{let pa=0,fe=0,best=['',0];seen.forEach(b=>{const l=AP[b];if(l.some(a=>!a.fe))pa++;if(l.some(a=>a.fe))fe++;if(l.length>best[1])best=[b,l.length]});
+set('cgr',ch('⭐',`<b>${seen.length}</b> sur ${FAV.length} ont des dates`)+ch('🗼',`<b>${pa}</b> à Paris`)+ch('🌍',`<b>${fe}</b> en festival`)+(best[1]>1?ch('🔥',`<b>${esc(best[0])}</b> : ${best[1]} dates`):''))}
+// festivals
+{const pays=new Set(FE.map(f=>f[4])).size;const near=FE.slice().sort((a,b)=>a.k-b.k)[0];const today=new Date().toISOString().slice(0,10);const nx=FE.filter(f=>f[1]>=today).sort((a,b)=>a[1]<b[1]?-1:1)[0];const fv=FE.filter(f=>f.fv).length;
+set('cfe',ch('🎪',`<b>${FE.length}</b> festivals`)+ch('🌍',`<b>${pays}</b> pays`)+(near?ch('📏',`le plus proche : <b>${esc(near[0])}</b> (${near.k?near.k.toLocaleString('fr-FR')+' km':'< 100 km'})`):'')+ch('⭐',`<b>${fv}</b> avec vos groupes`)+(nx?ch('⏭',`prochain : <b>${esc(nx[0])}</b>, ${esc(nx[2])}`):''))}
+// résumés des mois (12 mois)
+const msum=()=>document.querySelectorAll('#year .month').forEach(m=>{const h=m.querySelector('h3');if(!h)return;const rs=[...m.querySelectorAll('.row')];const fv=m.querySelectorAll('.row.fav').length;const vs=rs.map(r=>{const s=r.querySelector('small');return s?s.textContent.split(' · ')[0]:''});const [tv,tn]=top(vs);
+let s=h.querySelector('.ms');if(!s){s=document.createElement('span');s.className='ms';h.appendChild(s)}s.innerHTML=`<span>📅 ${rs.length} date${rs.length>1?'s':''}</span>${fv?`<span>⭐ ${fv} de vos groupes</span>`:''}${tn>1?`<span>📍 ${esc(tv)} ×${tn}</span>`:''}`});
+msum();new MutationObserver(msum).observe(document.getElementById('year'),{childList:true});
+// compte à rebours
+{const t0=new Date();t0.setHours(0,0,0,0);const jd=d=>Math.round((dt(d)-t0)/864e5);const out=[];
+const g=W.filter(g=>(g.fb&&g.fb.length||g.s>=5)&&jd(g.d)>=0).sort((a,b)=>a.d<b.d?-1:1)[0]||W.filter(g=>jd(g.d)>=0).sort((a,b)=>b.s-a.s)[0];
+if(g){const n=jd(g.d);out.push(`<span>⏳ <b>${n?'J-'+n:'Ce soir'}</b> ${esc(g.a.split(/ \+ | • /)[0])}</span>`)}
+const hf=FE.find(f=>f[0]==='Hellfest');if(hf&&jd(hf[1])>=0)out.push(`<span>🤘 <b>J-${jd(hf[1])}</b> Hellfest</span>`);
+set('cd',out.join(''))}}
 }
 </script>
 </body>
