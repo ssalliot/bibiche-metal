@@ -331,7 +331,6 @@ footer p{max-width:80ch}
 <section class="edito" id="edito">
 <div class="edh"><h2>Édito</h2><div class="cd" id="cd"></div></div>
 <p>Désormais, la newsletter se met à jour chaque jour. Ce dimanche, place à l’affiche historique du <b>Morbidfest</b> à la Machine du Moulin Rouge, avec I Am Morbid, Atheist et Cancer dès 17 h 30. Demain lundi, doublé stoner avec <b>Green Lung</b> au Bataclan et <b>Greenleaf</b> au Backstage, puis <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan, et le pagan metal d’<b>Arkona</b> dimanche 20. Peu de nouveautés depuis hier : seule une soirée post-punk, Tempête Sonore, s’ajoute lundi 21 au Cirque Électrique. Côté agenda, vos billets pour <b>Epica</b> et <b>Pleymo</b> au Zénith apparaissent enfin dans « Et les Bibiches alors ? ».</p>
-<div class="nr" id="nr"><div><h3>À ne pas rater à Paris</h3><ul id="nrp"></ul></div><div><h3>À ne pas rater en festival</h3><ul id="nrf"></ul></div></div>
 </section>
 <div class="top">
 <div class="heroes" id="hero"></div>
@@ -646,14 +645,6 @@ if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid
 b.hidden=it.length<=4;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
 const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
-
-/* À ne pas rater */
-{const MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-const tk=r=>r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'));
-const pw=r=>(names(r[1]).some(n=>BIGB.has(n))?2:0)+(ARENA.has(r[2])?1:0);const P=Y.filter(r=>r[3]).sort((a,b)=>pw(b)-pw(a)||(a[0]<b[0]?-1:1)).slice(0,4).sort((a,b)=>a[0]<b[0]?-1:1);
-document.getElementById('nrp').innerHTML=P.map(r=>{const x=dt(r[0]);const fv=names(r[1]).filter(isF);const ot=names(r[1]).filter(n=>!isF(n));return `<li><a target="_blank" rel="noopener" href="${tk(r)}"><b>${esc(fv.join(' + '))}</b><span>${esc(r[2])} · ${x.getDate()} ${MN[x.getMonth()]}${ot.length?' · avec '+esc(ot.join(', ')):''}</span></a></li>`}).join('');
-const F=FE.filter(f=>f.fv&&BIG.has(f[0])).sort((a,b)=>(b[0]==='Hellfest')-(a[0]==='Hellfest')||(a[1]<b[1]?-1:1)).slice(0,4);
-document.getElementById('nrf').innerHTML=F.map(f=>{const fv=names(f[7]).filter(isF);return `<li><a target="_blank" rel="noopener" href="${f[8]}"><b>${esc(f[0])}</b><span>${esc(f[2])} · ${esc(f[3])}, ${esc(f[4])}</span><span><i>${esc(fv.slice(0,4).join(', '))}${fv.length>4?' et '+(fv.length-4)+' autres':''}</i></span></a></li>`}).join('');}
 
 /* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
 {const fit=()=>document.querySelectorAll('.jump a').forEach(a=>{const cs=getComputedStyle(a);const W=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
