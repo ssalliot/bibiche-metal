@@ -355,6 +355,7 @@ a.aff{background:#a78bfa!important;border-color:#a78bfa!important;color:#140d26!
 .bmenu b{display:block;padding:4px 14px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#e3261b}
 .bmenu a{display:block;padding:9px 14px;color:#f3efe6;text-decoration:none;font-weight:700;font-size:15px}
 .bmenu a:hover{background:#2a2523}
+.bmenu.bsp{border-color:#1ed760}.bmenu.bsp b{color:#1ed760}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -500,8 +501,8 @@ const bl=a=>String(a).split(':').pop().split(/ \+ | • |, | et | & (?=[A-Z])/).
 const bd=a=>{const L=bl(a);return L.length>1?` data-b="${JSON.stringify(L).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"`:''};
 const icb=(y,s,a)=>`<a target="_blank" rel="noopener" class="yt ic" aria-label="YouTube" title="YouTube" href="${y}"${bd(a||'')}>${YTI}</a><a target="_blank" rel="noopener" class="sp ic" aria-label="Spotify" title="Spotify" href="${spq(s)}"${bd(a||'')}>${SPI}</a>`;
 document.addEventListener('click',e=>{const m=document.querySelector('.bmenu');const a=e.target.closest('a.ic[data-b]');if(m&&!e.target.closest('.bmenu')){m.remove();if(m.src===a){e.preventDefault();return}}if(!a)return;e.preventDefault();
-const L=JSON.parse(a.dataset.b),isY=a.classList.contains('yt');const d=document.createElement('div');d.className='bmenu';d.src=a;
-d.innerHTML='<b>'+(isY?'YouTube':'Spotify')+' : quel groupe ?</b>'+L.map(n=>{const h=isY?'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' live'):spq(n);const s=document.createElement('a');s.href=h;s.textContent=n;return s.outerHTML}).join('');
+const L=JSON.parse(a.dataset.b),isY=a.classList.contains('yt');const d=document.createElement('div');d.className='bmenu'+(isY?'':' bsp');d.src=a;
+d.innerHTML='<b>Quel groupe ?</b>'+L.map(n=>{const h=isY?'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' live'):spq(n);const s=document.createElement('a');s.href=h;s.textContent=n;return s.outerHTML}).join('');
 document.body.appendChild(d);const r=a.getBoundingClientRect();d.style.top=(scrollY+r.bottom+6)+'px';d.style.left=Math.max(8,Math.min(scrollX+r.left,scrollX+innerWidth-d.offsetWidth-8))+'px';},true);
 /* taille de salle : 🍺 bar/club, 🎸 salle moyenne, 🏟 aréna */
 const VSZ_A=/accor|zénith|zenith|adidas|plenitude|u arena|la défense|seine musicale|stade/i,VSZ_M=/bataclan|olympia|elysée|élysée|trianon|cigale|alhambra|casino de paris|machine du moulin|trabendo|cabaret sauvage|pleyel|folies berg|grand rex|bellevilloise|360 music|marbrerie|flèche d'or|petit bain/i;
