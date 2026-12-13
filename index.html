@@ -472,7 +472,6 @@ footer p{max-width:80ch}
 <dialog class="gdlg" id="gdlg"><div class="gdh"><b>Vos groupes suivis</b><button type="button" class="gx" aria-label="Fermer">×</button></div><div id="gdc"></div></dialog>
 <div class="watch clip" id="watch"></div>
 <button class="more" data-t="watch">Voir tous vos groupes</button>
-<div class="wall" id="wall"></div>
 </section>
 
 <section class="band alt" id="festivals" style="--c:#a78bfa">
@@ -718,7 +717,7 @@ document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.c
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris ou dans un festival européen.`;
 wrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
-document.getElementById('wall').innerHTML=`<div class="wl2"><b>Je n’ai rien trouvé pour ${rest.length} groupes</b><span>ni à Paris, ni dans les festivals suivis.</span></div>`;
+
 document.getElementById('glbtn').textContent='Voir la liste des groupes ('+FAV.length+')';
 document.getElementById('gdc').innerHTML=`<p class="gleg"><i class="gok">●</i> des dates trouvées (${FAV.length-rest.length}) · <i class="gno">●</i> rien trouvé (${rest.length})</p><div class="gchips">${FAV.slice().sort((a,b)=>a.localeCompare(b)).map(b=>`<span class="${AP[b]?'gok':'gno'}">${esc(b)}</span>`).join('')}</div>`;
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','')});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
