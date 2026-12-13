@@ -306,6 +306,19 @@ section.band .lead{max-width:none}
 #prbox{margin-top:12px}
 .prn{font-size:14px;color:var(--mute)}
 #prtxt{white-space:pre-wrap;background:#0b0c0f;border:1px solid var(--line);padding:14px 16px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e6e8eb;max-height:420px;overflow:auto;margin:0 0 10px}
+
+/* cartes Bibiches */
+.perso{background:transparent;border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.pc{background:var(--ct);border-left:5px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pc:hover{background:var(--ch)}
+.pc .pt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.pc .pd{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1}
+.pc h3{margin:0;font:700 18px/1.3 Inter,sans-serif}
+.pc .pp{color:var(--mute);font-size:14px}
+.pc p{margin:2px 0 0;font-size:14px;color:#cfe9df}
+.pc .act{flex-direction:row;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.pc .act a{flex:1;min-height:40px}
+.pc-vac{border-left-style:dashed}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -405,14 +418,9 @@ footer p{max-width:80ch}
 </section>
 <section class="band" id="sperso" style="--c:#34d399" hidden>
 <div class="bh"><span class="kick">Votre agenda</span><h2>Et les Bibiches alors ?</h2></div>
-<div class="perso" id="perso"></div>
-<script type="text/plain" id="persodata">- **19 déc. – 3 janv.** : les Bibiches sont en vacances, en train : Zurich, Saint-Moritz, Varenna, Innsbruck, Salzbourg et Vienne
-- **15 févr.** : Electric Callboy à l'Accor Arena
-- **21 mars** : Megadeth au Zénith
-- **2–4 avril** : We Metal Fest
-- **5–6 juin** : BBQ Fest
-- **17–20 juin** : Hellfest, les places sont prises
-- **Août** : vacances d'été (la Turquie, peut-être ?)</script>
+<div class="perso clip" id="perso"></div>
+<button class="more" data-t="perso">Voir tout votre agenda</button>
+<script type="application/json" id="persodata">[{"t": "vac", "d0": "2026-12-19", "d": "19 déc. – 3 janv.", "ti": "Les Bibiches sont en vacances", "sub": "En train : Zurich, Saint-Moritz, Varenna, Innsbruck, Salzbourg et Vienne", "route": ["Paris", "Zurich", "Saint-Moritz", "Varenna", "Innsbruck", "Salzburg", "Wien", "Paris"], "d1": "2027-01-03"}, {"t": "concert", "d0": "2027-02-15", "d": "lun. 15 févr.", "ti": "Electric Callboy", "pl": "Accor Arena", "yt": "Electric Callboy live", "u": "https://75.agendaculturel.fr/concert/electric-callboy.html", "d1": "2027-02-15"}, {"t": "concert", "d0": "2027-03-21", "d": "dim. 21 mars", "ti": "Megadeth", "pl": "Zénith Paris", "yt": "Megadeth live", "u": "https://le-zenith.com/shows/Megadeth-22053", "d1": "2027-03-21"}, {"t": "fest", "d0": "2027-04-02", "d": "2–4 avril", "ti": "We Metal Fest", "pl": "Le Plan, Ris-Orangis", "sub": "Affiche 2027 pas encore annoncée", "u": "https://www.leplan.com/", "m": "Le Plan Ris-Orangis", "d1": "2027-04-04"}, {"t": "autre", "d0": "2027-06-05", "d": "5–6 juin", "ti": "BBQ Fest", "sub": "Entre amis", "d1": "2027-06-06"}, {"t": "fest", "d0": "2027-06-17", "d": "17–20 juin", "ti": "Hellfest", "pl": "Clisson", "sub": "Blink-182, Faith No More, Gojira, Judas Priest, Evanescence…", "u": "https://hellfest.fr/", "m": "Hellfest Clisson", "d1": "2027-06-20"}, {"t": "vac", "d0": "2027-08-01", "d": "Août", "ti": "Vacances d’été", "sub": "La Turquie, peut-être ?", "m": "Turquie", "d1": "2027-08-31"}]</script>
 </section>
 <section class="band" id="sia" style="--c:#c9ced6">
 <div class="bh"><span class="kick">Coulisses</span><h2>Et l’IA dans tout ça, c’est utile ?</h2><span class="cnt" id="cia"></span></div>
@@ -630,14 +638,14 @@ setc('c10',W.length+' concerts');setc('n10',W.length);
 setc('c12',Y.length+' concerts');setc('n12',Y.length);
 setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length);
 setc('cfe',FE.length+' festivals');setc('nfe',FE.length);
-const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals'};
+const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals',perso:'Voir tout votre agenda'};
 const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:[...c.children];
 window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);
 it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=4));
 if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
 b.hidden=it.length<=4;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
-const mo=new MutationObserver(upd);['week','year','watch','fest'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
+const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
 
 /* À ne pas rater */
 {const MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -658,17 +666,19 @@ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)doc
 d.innerHTML='<radialGradient id="fadeg" cx="50%" cy="50%" r="55%"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="fadem" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="860"><rect width="1000" height="860" fill="url(#fadeg)"/></mask>';
 sv.insertBefore(d,sv.firstChild);sv.querySelectorAll('.land,.rg,.rl').forEach(e=>e.setAttribute('mask','url(#fadem)'))}}
 
-/* Et les Bibiches alors ? : résumé écrit chaque jeudi depuis la note Apple Notes « Bibiche » */
-{const md=s=>{const e=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const inl=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<a target="_blank" rel="noopener" href="$1">$1</a>');
-let L=s.replace(/\r/g,'').split('\n');
-let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
-L.forEach(l=>{const x=l.trim();if(!x){close();return}
-let m;if((m=x.match(/^#+\s*(.+)/))){close();h+='<h3>'+inl(m[1])+'</h3>'}
-else if((m=x.match(/^(?:[-*•◦▪]|\[[ x]\])\s+(.+)/))){if(!ul){h+='<ul>';ul=true}h+='<li>'+inl(m[1])+'</li>'}
-else{close();h+='<p>'+inl(x)+'</p>'}});close();return h};
-const show=s=>{if(!s||!s.trim())return;document.getElementById('perso').innerHTML=md(s);document.getElementById('sperso').hidden=false};
-show(document.getElementById('persodata').textContent);}
+/* Et les Bibiches alors ? : cartes écrites chaque jour depuis la note Apple Notes « Bibiches » */
+{const el=document.getElementById('perso');let L=[];try{L=JSON.parse(document.getElementById('persodata').textContent||'[]')}catch(e){}
+const t0=new Date().toISOString().slice(0,10);L=L.filter(x=>!x.d1||x.d1>=t0);
+const TY={vac:['🧳','Vacances'],concert:['🎸','Concert'],fest:['🎪','Festival'],autre:['🍻','Sortie']};
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const gr=r=>'https://www.google.com/maps/dir/'+r.map(encodeURIComponent).join('/');
+const btn=(c,h,l)=>`<a target="_blank" rel="noopener" class="${c}" href="${h}">${l}</a>`;
+if(L.length){el.innerHTML=L.map(x=>{const ty=TY[x.t]||TY.autre;const b=[];
+if(x.yt)b.push(btn('yt','https://www.youtube.com/results?search_query='+encodeURIComponent(x.yt),'YouTube'));
+if(x.u)b.push(btn('',x.u,'Infos'));
+if(x.route)b.push(btn('',gr(x.route),'Itinéraire'));else if(x.m)b.push(btn('',gm(x.m),'Maps'));else if(x.pl&&x.t==='concert')b.push(btn('',gm(/paris/i.test(x.pl)?x.pl:x.pl+' Paris'),'Maps'));
+return `<article class="pc pc-${x.t}"><span class="pt">${ty[0]} ${ty[1]}</span><span class="pd">${esc(x.d)}</span><h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}${x.sub?`<p>${esc(x.sub)}</p>`:''}${b.length?`<div class="act">${b.join('')}</div>`:''}</article>`}).join('');
+document.getElementById('sperso').hidden=false;if(window.upd)upd()}}
 
 /* bandeaux d'infos, résumés des mois, compte à rebours */
 {const ch=(ic,txt)=>`<span class="ch">${ic} ${txt}</span>`;const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
