@@ -501,7 +501,7 @@ const bl=a=>String(a).split(':').pop().split(/ \+ | • |, | et | & (?=[A-Z])/).
 const bd=a=>{const L=bl(a);return L.length>1?` data-b="${JSON.stringify(L).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"`:''};
 const icb=(y,s,a)=>`<a target="_blank" rel="noopener" class="yt ic" aria-label="YouTube" title="YouTube" href="${y}"${bd(a||'')}>${YTI}</a><a target="_blank" rel="noopener" class="sp ic" aria-label="Spotify" title="Spotify" href="${spq(s)}"${bd(a||'')}>${SPI}</a>`;
 document.addEventListener('click',e=>{const m=document.querySelector('.bmenu');const a=e.target.closest('a.ic[data-b]');if(m&&!e.target.closest('.bmenu')){m.remove();if(m.src===a){e.preventDefault();return}}if(!a)return;e.preventDefault();
-const L=JSON.parse(a.dataset.b),isY=a.classList.contains('yt');const d=document.createElement('div');d.className='bmenu'+(isY?'':' bsp');d.src=a;
+const L=JSON.parse(a.dataset.b),isY=!a.classList.contains('sp');const d=document.createElement('div');d.className='bmenu'+(isY?'':' bsp');d.src=a;
 d.innerHTML='<b>Quel groupe ?</b>'+L.map(n=>{const h=isY?'https://www.youtube.com/results?search_query='+encodeURIComponent(n+' live'):spq(n);const s=document.createElement('a');s.href=h;s.textContent=n;return s.outerHTML}).join('');
 document.body.appendChild(d);const r=a.getBoundingClientRect();d.style.top=(scrollY+r.bottom+6)+'px';d.style.left=Math.max(8,Math.min(scrollX+r.left,scrollX+innerWidth-d.offsetWidth-8))+'px';},true);
 /* taille de salle : 🍺 bar/club, 🎸 salle moyenne, 🏟 aréna */
