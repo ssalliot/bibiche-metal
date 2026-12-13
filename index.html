@@ -300,6 +300,12 @@ section.band .lead{max-width:none}
 .ia details{margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
 .ia summary{cursor:pointer;font-weight:700;color:var(--c);min-height:32px}
 .ia details p{color:#d6d9de;font-size:15px}
+
+/* prompt de la section IA */
+.pr{margin-top:14px}
+#prbox{margin-top:12px}
+.prn{font-size:14px;color:var(--mute)}
+#prtxt{white-space:pre-wrap;background:#0b0c0f;border:1px solid var(--line);padding:14px 16px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#e6e8eb;max-height:420px;overflow:auto;margin:0 0 10px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -413,6 +419,23 @@ footer p{max-width:80ch}
 <p><b>Comment les notes sont données.</b> Chaque affiche est comparée à vos 114 groupes suivis et à l’esprit Hellfest : 5/5 pour un incontournable, 4/5 très proche de vos goûts, 2 ou 3/5 pour une découverte. Quand un petit groupe n’a presque rien en ligne, la fiche le dit au lieu d’inventer.</p>
 <p><b>Ce que l’IA ne fait pas.</b> Elle n’achète pas de billets, ne lit ni Facebook ni Instagram, et ne vérifie pas en direct si un concert est complet. La carte des festivals et les distances sont calculées « à vol d’oiseau » depuis Paris.</p>
 </details>
+<div class="pr"><button type="button" class="glbtn" id="prbtn" aria-expanded="false">Voir le prompt qui fabrique cette newsletter</button>
+<div id="prbox" hidden><p class="prn">Copiez-le, remplacez les passages entre crochets par vos envies, et donnez-le à une IA capable de lire le web et de programmer une tâche chaque semaine.</p><pre id="prtxt">Tu es mon assistant de veille concerts. Chaque semaine ([JOUR ET HEURE]), prépare une newsletter web d'une seule page sur les concerts [STYLES, ex. rock et métal] à [VILLE].
+
+Mes goûts : [3 à 5 STYLES PRÉCIS] et des groupes comme [5 À 10 GROUPES QUE J'AIME]. Mon festival de référence : [UN FESTIVAL]. Ne garde que ces styles, rien d'autre.
+
+Sources à lire : les sites de ces salles [LISTE DE SALLES AVEC LEURS ADRESSES WEB], plus les grands agendas de concerts de la ville. Ne te limite pas à mes groupes : propose aussi des découvertes.
+
+La page contient, dans cet ordre :
+1. Un édito de 4 à 5 lignes : les concerts à ne pas rater bientôt, et ce qui a changé depuis la semaine dernière.
+2. « À ne pas rater » : 4 grosses dates en ville et 4 festivals où jouent mes groupes.
+3. Les 10 prochains jours : chaque concert avec date, heure, salle, prix, une note de 1 à 5 selon mes goûts, une phrase de description honnête (dis-le si tu n'as pas pu vérifier un groupe), un bouton YouTube et un bouton Infos.
+4. Les grosses dates sur 12 mois, avec lien vers la billetterie.
+5. Mes groupes suivis [LISTE DE MES GROUPES] : où ils jouent bientôt, et la liste de ceux pour qui tu n'as rien trouvé.
+6. Les festivals de ma région ou d'Europe : dates, lieu, pays, distance depuis [VILLE], têtes d'affiche, liens Infos et Maps, et une carte.
+7. Une section « Et l'IA dans tout ça ? » : ce que tu as pu lire, ce qui t'a échappé, tes limites.
+
+Style : page sombre façon affiche de concert, une couleur par section, filtre « Les plus gros » par défaut, 4 éléments par section avec un bouton « Voir tout ». Garde une copie de chaque édition pour comparer d'une semaine à l'autre. N'invente jamais une date, un prix ou un horaire.</pre><button type="button" class="glbtn" id="prcopy">Copier le prompt</button></div></div>
 </div>
 </section>
 </main>
@@ -671,6 +694,11 @@ set('cd',out.join(''))}}
 
 /* chiffres de la section IA */
 {const e=document.getElementById('cia');if(e)e.innerHTML=[['🤖',`<b>~30</b> sites lus`],['🎟',`<b>${W.length}</b> concerts sur 10 jours`],['📅',`<b>${Y.length}</b> dates sur 12 mois`],['🎪',`<b>${FE.length}</b> festivals`],['⭐',`<b>${seen.length}</b> groupes suivis avec dates`]].map(x=>`<span class="ch">${x[0]} ${x[1]}</span>`).join('');}
+
+/* bouton prompt */
+{const b=document.getElementById('prbtn'),x=document.getElementById('prbox'),c=document.getElementById('prcopy');if(b){b.addEventListener('click',()=>{const o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le prompt':'Voir le prompt qui fabrique cette newsletter'});
+c.addEventListener('click',()=>{const s=document.getElementById('prtxt').textContent;const ok=()=>{c.textContent='Copié !';setTimeout(()=>c.textContent='Copier le prompt',2000)};const fb=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('prtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand('copy');ok()}catch(e){c.textContent='Sélectionné : faites Copier'}};
+if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,fb);else fb()})}}
 }
 </script>
 </body>
