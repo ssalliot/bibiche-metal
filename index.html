@@ -253,6 +253,16 @@ section.band .lead{max-width:none}
 #bang{position:absolute;left:1%;top:22%;width:clamp(80px,15%,190px);height:auto;z-index:2;pointer-events:none;overflow:visible}
 
 .edito p{max-width:none}
+
+/* Le coin des Bibiches */
+#sperso{--bt:#0b3326;--bt2:#0f4a37;--ct:#06201a;--ch:#0a2e24}
+.perso{background:var(--ct);border-left:5px solid var(--c);padding:18px 22px;font-size:16px}
+.perso h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;color:var(--c);margin:14px 0 6px}
+.perso h3:first-child{margin-top:0}
+.perso p{margin:0 0 10px;max-width:none}
+.perso ul{margin:0 0 10px;padding-left:20px}
+.perso li{margin:3px 0}
+.perso a{color:var(--c)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
 </style>
@@ -349,6 +359,11 @@ footer p{max-width:80ch}
 </div>
 <div class="fest clip" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
+</section>
+<section class="band" id="sperso" style="--c:#34d399" hidden>
+<div class="bh"><span class="kick">Votre agenda</span><h2>Et les Bibiches alors ?</h2></div>
+<div class="perso" id="perso"></div>
+<script type="text/plain" id="persodata"></script>
 </section>
 </main>
 
@@ -561,6 +576,18 @@ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)doc
 {const sv=document.getElementById('map');if(sv){const NS='http://www.w3.org/2000/svg';const d=document.createElementNS(NS,'defs');
 d.innerHTML='<radialGradient id="fadeg" cx="50%" cy="50%" r="55%"><stop offset="55%" stop-color="#fff"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="fadem" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="860"><rect width="1000" height="860" fill="url(#fadeg)"/></mask>';
 sv.insertBefore(d,sv.firstChild);sv.querySelectorAll('.land,.rg,.rl').forEach(e=>e.setAttribute('mask','url(#fadem)'))}}
+
+/* Et les Bibiches alors ? : résumé écrit chaque jeudi depuis la note Apple Notes « Bibiche » */
+{const md=s=>{const e=x=>x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inl=x=>e(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<a target="_blank" rel="noopener" href="$1">$1</a>');
+let L=s.replace(/\r/g,'').split('\n');
+let h='',ul=false;const close=()=>{if(ul){h+='</ul>';ul=false}};
+L.forEach(l=>{const x=l.trim();if(!x){close();return}
+let m;if((m=x.match(/^#+\s*(.+)/))){close();h+='<h3>'+inl(m[1])+'</h3>'}
+else if((m=x.match(/^(?:[-*•◦▪]|\[[ x]\])\s+(.+)/))){if(!ul){h+='<ul>';ul=true}h+='<li>'+inl(m[1])+'</li>'}
+else{close();h+='<p>'+inl(x)+'</p>'}});close();return h};
+const show=s=>{if(!s||!s.trim())return;document.getElementById('perso').innerHTML=md(s);document.getElementById('sperso').hidden=false};
+show(document.getElementById('persodata').textContent);}
 }
 </script>
 </body>
