@@ -395,6 +395,14 @@ footer p{max-width:80ch}
 .gig .where{margin:1px 0 0;font-size:13px}
 .gig p{font-size:14px;color:var(--mute)}
 @media(max-width:820px){.gig{grid-template-columns:56px minmax(0,1fr)}.gig p,.gig .act{grid-column:2}}
+#wsort .glbtn{margin-left:auto;background:transparent;border:2px solid var(--c);color:var(--ink);font-weight:700}
+#wsort .glbtn:hover{background:var(--c);color:#111}
+.gdlg{max-width:min(92vw,900px);max-height:85vh;overflow:auto;background:#1a1410;color:var(--ink);border:2px solid #f39a2b;padding:16px 18px}
+.gdlg::backdrop{background:rgba(0,0,0,.7)}
+.gdh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.gdh b{font-size:18px;color:#f39a2b}
+.gdlg .gx{background:transparent;border:0;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:0 6px}
+@media(max-width:600px){#wsort .glbtn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -443,7 +451,7 @@ footer p{max-width:80ch}
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
 <div class="bh"><span class="kick">À réserver</span><h2>Les grosses dates sur 12 mois</h2><span class="cnt" id="c12"></span></div>
-<p class="lead">Arénas, Zénith, Olympia, Bataclan et grandes salles, de janvier à décembre 2027. « Les plus gros » garde les arénas et le Zénith, plus tous vos groupes. Encadré orange : un de vos groupes. « Pour vous » : très proche de ce que vous aimez.</p>
+<p class="lead">Arénas, Zénith, Olympia, Bataclan et grandes salles, de janvier à décembre 2027. « Les plus gros » garde les arénas et le Zénith, plus tous vos groupes. « Pour vous » : très proche de ce que vous aimez.</p>
 <div class="filters" id="ysort">
 <button data-s="big" aria-pressed="true">Les plus gros</button>
 <button data-s="all">Tout</button>
@@ -459,7 +467,9 @@ footer p{max-width:80ch}
 <button data-s="date">Tout</button>
 <button data-s="paris">Paris</button>
 <button data-s="az">A à Z</button>
+<button type="button" class="glbtn" id="glbtn">Voir la liste des groupes</button>
 </div>
+<dialog class="gdlg" id="gdlg"><div class="gdh"><b>Vos groupes suivis</b><button type="button" class="gx" aria-label="Fermer">×</button></div><div id="gdc"></div></dialog>
 <div class="watch clip" id="watch"></div>
 <button class="more" data-t="watch">Voir tous vos groupes</button>
 <div class="wall" id="wall"></div>
@@ -622,7 +632,7 @@ const ARENA=new Set(['Accor Arena','Zénith','Adidas Arena','Plenitude Arena, Na
 Y.forEach(r=>{r[3]=names(r[1]).some(isF)?1:0});
 let ys='big';
 const yrender=()=>{const by={};Y.filter(r=>ys==='all'||r[3]||ARENA.has(r[2])).forEach(r=>{const m=dt(r[0]).getMonth();(by[m]=by[m]||[]).push(r)});
-document.getElementById('year').innerHTML=`<div class="rows">`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`${by[m].map(r=>`<div class="row${r[3]?' fav':''}"><span class="n">${dt(r[0]).getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}</i></span><div><b>${hl(r[1])}</b><small>${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb">${icb(yt(r[1].split(' + ')[0]+' live'),r[1].split(' + ')[0],r[1])}<a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}`).join('')+`</div>`;
+document.getElementById('year').innerHTML=`<div class="rows">`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`${by[m].map(r=>`<div class="row" data-f="${r[3]?1:''}"><span class="n">${dt(r[0]).getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}</i></span><div><b>${esc(r[1])}</b><small>${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb">${icb(yt(r[1].split(' + ')[0]+' live'),r[1].split(' + ')[0],r[1])}<a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}`).join('')+`</div>`;
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ys))};
 document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ys=b.dataset.s;yrender()});
 yrender();
@@ -704,12 +714,14 @@ else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b
 else l.sort((a,b)=>a.localeCompare(b));
 document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(a=>ws!=='paris'||!a.fe).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe?'':' wp'}" href="${a.u}">${a.fe?'':'<i>Paris</i> '}${a.s}${a.fe?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
-document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;ws=x.dataset.s;wrender()});
+document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris ou dans un festival européen.`;
 wrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
-document.getElementById('wall').innerHTML=`<div class="wl2"><b>Je n’ai rien trouvé pour ${rest.length} groupes</b><span>ni à Paris, ni dans les festivals suivis.</span></div><button type="button" class="glbtn" aria-expanded="false">Voir la liste des groupes (${FAV.length})</button><div class="glist" hidden><p class="gleg"><i class="gok">●</i> des dates trouvées (${FAV.length-rest.length}) · <i class="gno">●</i> rien trouvé (${rest.length})</p><div class="gchips">${FAV.slice().sort((a,b)=>a.localeCompare(b)).map(b=>`<span class="${AP[b]?'gok':'gno'}">${esc(b)}</span>`).join('')}</div></div>`;
-document.querySelector('#wall .glbtn').addEventListener('click',e=>{const b=e.currentTarget,l=document.querySelector('#wall .glist'),o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer la liste':'Voir la liste des groupes ('+FAV.length+')'});
+document.getElementById('wall').innerHTML=`<div class="wl2"><b>Je n’ai rien trouvé pour ${rest.length} groupes</b><span>ni à Paris, ni dans les festivals suivis.</span></div>`;
+document.getElementById('glbtn').textContent='Voir la liste des groupes ('+FAV.length+')';
+document.getElementById('gdc').innerHTML=`<p class="gleg"><i class="gok">●</i> des dates trouvées (${FAV.length-rest.length}) · <i class="gno">●</i> rien trouvé (${rest.length})</p><div class="gchips">${FAV.slice().sort((a,b)=>a.localeCompare(b)).map(b=>`<span class="${AP[b]?'gok':'gno'}">${esc(b)}</span>`).join('')}</div>`;
+{const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','')});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 const NS='http://www.w3.org/2000/svg';
 const dots=document.getElementById('dots'),info=document.getElementById('mapinfo');
