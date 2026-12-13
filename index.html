@@ -236,6 +236,9 @@ section.band .lead{max-width:none}
 .jump a>b{text-align:left;align-self:stretch}
 .jump a>strong{text-align:center;align-self:center}
 .jump a>span{text-align:right;align-self:stretch}
+.jump a[hidden]{display:none}
+.jump:has(#jper:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.jump:has(#jper:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* mascotte : crâne qui headbangue sur la carte */
 #bang .head{transform-box:view-box;transform-origin:0px 62px;animation:bang .55s ease-in-out infinite alternate}
@@ -345,6 +348,7 @@ footer p{max-width:80ch}
 <a href="#s12" style="--c:#4aa3df"><b>12 mois</b><strong id="n12">–</strong><span>dates</span></a>
 <a href="#sgr" style="--c:#f39a2b"><b>Vos groupes</b><strong id="ngr">–</strong><span>avec des dates</span></a>
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
+<a href="#sperso" id="jper" style="--c:#34d399" hidden><b>Les Bibiches</b><strong id="nper">–</strong><span id="uper">agenda</span></a>
 </nav>
 <section class="band" id="s10" style="--c:#e3261b">
 <div class="bh"><span class="kick">Cette semaine</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
@@ -649,7 +653,7 @@ const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEac
 /* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
 {const fit=()=>document.querySelectorAll('.jump a').forEach(a=>{const cs=getComputedStyle(a);const W=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
 const [l,n,u]=a.children;const sz=(e,cap)=>{e.style.fontSize='100px';e.style.width='max-content';const w=e.getBoundingClientRect().width;e.style.width='';e.style.fontSize=Math.min(100*W/w,cap).toFixed(1)+'px'};
-sz(l,H*.17);sz(u,H*.15);n.style.fontSize=(H*.62).toFixed(1)+'px'});
+sz(l,H*.17);sz(u,H*.15);n.style.fontSize=(H*.62).toFixed(1)+'px';n.style.width='max-content';const nw=n.getBoundingClientRect().width;n.style.width='';if(nw>W)n.style.fontSize=(H*.62*W/nw).toFixed(1)+'px'});
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,800);}
 
 /* fondu des bords de la carte (pastilles non touchées) */
@@ -669,7 +673,10 @@ if(x.yt)b.push(btn('yt','https://www.youtube.com/results?search_query='+encodeUR
 if(x.u)b.push(btn('',x.u,'Infos'));
 if(x.route)b.push(btn('',gr(x.route),'Itinéraire'));else if(x.m)b.push(btn('',gm(x.m),'Maps'));else if(x.pl&&x.t==='concert')b.push(btn('',gm(/paris/i.test(x.pl)?x.pl:x.pl+' Paris'),'Maps'));
 return `<article class="pc pc-${x.t}"><span class="pt">${ty[0]} ${ty[1]}</span><span class="pd">${esc(x.d)}</span><h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}${x.sub?`<p>${esc(x.sub)}</p>`:''}${b.length?`<div class="act">${b.join('')}</div>`:''}</article>`}).join('');
-document.getElementById('sperso').hidden=false;if(window.upd)upd()}}
+document.getElementById('sperso').hidden=false;if(window.upd)upd();
+{const nx=L.slice().sort((a,b)=>a.d0<b.d0?-1:1)[0];const dd=Math.max(0,Math.round((new Date(nx.d0+'T12:00')-new Date(t0+'T12:00'))/864e5));
+document.getElementById('nper').textContent='J-'+dd;document.getElementById('uper').textContent=nx.t==='vac'?(dd?'en vacances':'en vacances !'):nx.ti;
+const j=document.getElementById('jper');j.title=nx.ti+' · '+nx.d;j.hidden=false;dispatchEvent(new Event('resize'))}}}
 
 /* bandeaux d'infos, résumés des mois, compte à rebours */
 {const ch=(ic,txt)=>`<span class="ch">${ic} ${txt}</span>`;const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
