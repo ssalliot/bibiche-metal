@@ -476,9 +476,9 @@ footer p{max-width:80ch}
 <div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Vos groupes, ils en sont où ?</h2><span class="cnt" id="cgr"></span></div>
 <p class="lead" id="wcount"></p>
 <div class="filters" id="wsort">
-<button data-s="big" aria-pressed="true">Les plus gros</button>
+<button data-s="big">Les plus gros</button>
 <button data-s="date">Tout</button>
-<button data-s="paris">Paris</button>
+<button data-s="paris" aria-pressed="true">Paris</button>
 <button data-s="az">A à Z</button>
 <button type="button" class="glbtn" id="glbtn">Voir la liste des groupes</button>
 </div>
@@ -724,7 +724,7 @@ const ANN={'Children of Bodom':'Concerts hommage à Alexi Laiho, par les membres
 const NOTE={'Metallica':'Une date à l’Accor Arena en 2027 est évoquée, rien d’officiel'};
 const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
-let ws='big';
+let ws='paris';
 const wrender=()=>{const l=seen.slice();
 if(ws==='date')l.sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.localeCompare(b));
 else if(ws==='km')l.sort((a,b)=>near(a)-near(b)||(first(a)<first(b)?-1:1));
