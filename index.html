@@ -419,6 +419,18 @@ footer p{max-width:80ch}
 @media(max-width:600px){#perso{grid-template-columns:repeat(3,minmax(0,1fr))}#perso .pc{padding:9px;aspect-ratio:auto;min-height:0}#perso .pc .pd{font-size:15px}#perso .pc h3{font-size:14px}}
 .more[hidden]{display:none}
 .top{grid-template-columns:1fr!important}
+.more{display:flex!important;align-items:center;gap:14px;width:100%;margin:18px 0 0;padding:0;min-height:0;background:none!important;border:0;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.more[hidden]{display:none!important}
+.more::before,.more::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--c))}
+.more::after{background:linear-gradient(90deg,var(--c),transparent)}
+.more .mp{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 22px;border-radius:999px;background:rgba(0,0,0,.35);border:2px solid var(--c);box-shadow:0 0 0 0 var(--c);transition:background .2s,color .2s,box-shadow .2s,transform .2s;white-space:nowrap}
+.more:hover .mp,.more:focus-visible .mp{background:var(--c);color:#111;box-shadow:0 6px 22px -6px var(--c);transform:translateY(-1px)}
+.more .mc{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--c);color:#111;font-size:13px;font-weight:800}
+.more:hover .mc{background:#111;color:var(--c)}
+.more .chev{width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s;margin:0 4px 0 2px}
+.more.op .chev{transform:translateY(2px) rotate(-135deg)}
+.more.op .mp{padding-left:18px}
+@media(max-width:600px){.more{gap:8px;font-size:13px}.more .mp{padding:9px 12px 9px 16px}}
 </style>
 </head>
 <body>
@@ -763,7 +775,7 @@ const lim=c=>{if(c.id!=='year'&&c.id!=='fest')return 4;const g=c.id==='year'?c.q
 window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);const L=lim(c);
 it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=L));
 if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
-b.hidden=it.length<=L;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
+b.hidden=it.length<=L;b.classList.toggle('op',op);b.innerHTML=`<span class="mp">${op?'Replier':lab[b.dataset.t]}${op?'':`<b class="mc">${c.id==='watch'?c.querySelectorAll('.ok').length:it.length}</b>`}<i class="chev"></i></span>`});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
 const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(upd,150)});}
 
