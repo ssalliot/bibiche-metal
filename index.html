@@ -418,6 +418,7 @@ footer p{max-width:80ch}
 #perso .pc .tkb{font-size:11px;padding:3px 6px}
 @media(max-width:600px){#perso{grid-template-columns:repeat(3,minmax(0,1fr))}#perso .pc{padding:9px;aspect-ratio:auto;min-height:0}#perso .pc .pd{font-size:15px}#perso .pc h3{font-size:14px}}
 .more[hidden]{display:none}
+.top{grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -431,10 +432,6 @@ footer p{max-width:80ch}
 </section>
 <div class="top">
 <div class="heroes" id="hero"></div>
-<aside class="side">
-<h3>Le top de la semaine</h3>
-<ol id="top"></ol>
-</aside>
 </div>
 
 <nav class="jump" aria-label="Rubriques">
@@ -633,7 +630,6 @@ let HE=W.filter(g=>g.fb||g.s>=5);
 if(!HE.length)HE=[W.slice().sort((a,b)=>b.s-a.s)[0]];
 HE.sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1));
 document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<article class="hero"><span class="tag">${g.fb?"Un de vos groupes · "+esc(g.fb.join(", ")):lbl(g.s)}</span><h2>${esc(g.a)}</h2><div class="when">${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}${g.t?' · '+g.t:''} · ${esc(g.v)}</div><p>${esc(g.x)}</p><div class="btns">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" class="btn" href="${g.u}">Infos et billets</a></div></article>`}).join('');
-document.getElementById('top').innerHTML=W.filter(g=>g.s>=4&&!HE.includes(g)).map(g=>{const x=dt(g.d);return `<li><span class="d">${x.getDate()} déc.</span><div><b>${esc(g.a)}</b><small>${esc(g.v)}${g.p?' · '+esc(g.p):''}</small></div><span class="tl">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Billets</a></span></li>`}).join('');
 // Billets déjà achetés (lus dans la note Bibiche) : [date de début, nom du groupe ou du festival]
 const TIX=[['2027-02-15','Electric Callboy'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
