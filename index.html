@@ -417,6 +417,7 @@ footer p{max-width:80ch}
 #perso .pc .pp{font-size:12px}
 #perso .pc .tkb{font-size:11px;padding:3px 6px}
 @media(max-width:600px){#perso{grid-template-columns:repeat(3,minmax(0,1fr))}#perso .pc{padding:9px;aspect-ratio:auto;min-height:0}#perso .pc .pd{font-size:15px}#perso .pc h3{font-size:14px}}
+.more[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -449,10 +450,10 @@ footer p{max-width:80ch}
 <script type="application/json" id="persodata">[{"t": "concert", "d0": "2027-02-15", "d": "lun. 15 févr.", "ti": "Electric Callboy", "pl": "Accor Arena", "yt": "Electric Callboy live", "u": "https://75.agendaculturel.fr/concert/electric-callboy.html", "d1": "2027-02-15"}, {"t": "concert", "d0": "2027-03-21", "d": "dim. 21 mars", "ti": "Megadeth", "pl": "Zénith Paris", "yt": "Megadeth live", "u": "https://le-zenith.com/shows/Megadeth-22053", "d1": "2027-03-21"}, {"t": "fest", "d0": "2027-04-02", "d": "2–4 avril", "ti": "We Metal Fest", "pl": "Le Plan, Ris-Orangis", "sub": "Crucified Barbara, Enhancer, Perturbator et 19 autres groupes", "yt": "Crucified Barbara", "ar": "Crucified Barbara • Enhancer • Perturbator • Bukowski • Doodseskader • Dope Spell • Faith In Agony • Going Forward • Gravity • Ice Sealed Eyes • Jiro • Kami No Ikari • Midsummer Blaze • Shade • Soul Splitter • Sun • The Arrs • The Prestige • Veihima • Vertex • Villagers of Ioannina City • Witchorious", "u": "https://www.concerts-metal.com/concert_-_We_Metal_Fest_2027-256955.html", "m": "Le Plan Ris-Orangis", "d1": "2027-04-04"}, {"t": "fest", "d0": "2027-06-17", "d": "17–20 juin", "ti": "Hellfest", "pl": "Clisson", "sub": "Blink-182, Faith No More, Gojira, Judas Priest, Evanescence…", "u": "https://hellfest.fr/", "m": "Hellfest Clisson", "d1": "2027-06-20"}, {"t": "concert", "d0": "2027-10-08", "d1": "2027-10-08", "d": "ven. 8 oct.", "ti": "Epica", "pl": "Zénith Paris", "sub": "Soirée symphonique", "yt": "Epica live symphonic", "u": "https://le-zenith.com/shows/Epica-22082"}, {"t": "concert", "d0": "2027-12-04", "d1": "2027-12-04", "d": "sam. 4 déc.", "ti": "Pleymo", "pl": "Zénith Paris", "yt": "Pleymo live", "u": "https://le-zenith.com/shows/Pleymo-22444"}]</script>
 </section>
 <section class="band" id="s10" style="--c:#e3261b">
-<div class="bh"><span class="kick">Cette semaine</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
-<p class="lead">Par défaut, les plus gros d’abord : vos groupes, puis les mieux notés. La note dit à quel point ça colle à vos goûts (Metallica, Megadeth, QOTSA, Foo Fighters, Amon Amarth, Evanescence…). Le bouton Play ouvre le groupe sur YouTube ou Spotify.</p>
+<div class="bh"><span class="kick">À côté de chez vous</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
+<p class="lead">Par défaut, le top 4 : vos groupes d’abord, puis les mieux notés. La note dit à quel point ça colle à vos goûts (Metallica, Megadeth, QOTSA, Foo Fighters, Amon Amarth, Evanescence…). Le bouton Play ouvre le groupe sur YouTube ou Spotify.</p>
 <div class="filters" id="filters">
-<button data-f="big" aria-pressed="true">Les plus gros</button>
+<button data-f="big" aria-pressed="true">Top 4</button>
 <button data-f="all">Tout</button>
 <button data-f="we">Ce week-end</button>
 <button data-f="top">Notes 4 et 5</button>
@@ -645,7 +646,7 @@ const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,free:g=>g.p==='Gratuit'};
 let cur='big';
-const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
+const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).slice(0,cur==='big'?4:99).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;render()});
 render();
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
