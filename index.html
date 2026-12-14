@@ -410,6 +410,13 @@ footer p{max-width:80ch}
 #sgr .wc.tk{border-color:#2ecc71}#sgr .wc .nwb{font-size:9px;padding:2px 4px;margin-right:3px}#sgr .wc .tkb{color:#06130b!important;opacity:1;font-size:9px;padding:2px 4px;margin-right:3px}
 .pc .tkb{align-self:flex-start;margin:2px 0}
 .gig .gh .tkb{margin-bottom:4px}
+#perso{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#perso .pc{aspect-ratio:1;padding:12px;gap:3px;justify-content:flex-start;overflow:hidden}
+#perso .pc .pd{font-size:19px}
+#perso .pc h3{font-size:16px;line-height:1.2}
+#perso .pc .pp{font-size:12px}
+#perso .pc .tkb{font-size:11px;padding:3px 6px}
+@media(max-width:600px){#perso{grid-template-columns:repeat(3,minmax(0,1fr))}#perso .pc{padding:9px;aspect-ratio:auto;min-height:0}#perso .pc .pd{font-size:15px}#perso .pc h3{font-size:14px}}
 </style>
 </head>
 <body>
@@ -438,8 +445,7 @@ footer p{max-width:80ch}
 </nav>
 <section class="band" id="sperso" style="--c:#34d399" hidden>
 <div class="bh"><span class="kick">Votre agenda</span><h2>Le programme des Bibiches</h2></div>
-<div class="perso clip" id="perso"></div>
-<button class="more" data-t="perso">Voir tout votre agenda</button>
+<div class="perso" id="perso"></div>
 <script type="application/json" id="persodata">[{"t": "concert", "d0": "2027-02-15", "d": "lun. 15 févr.", "ti": "Electric Callboy", "pl": "Accor Arena", "yt": "Electric Callboy live", "u": "https://75.agendaculturel.fr/concert/electric-callboy.html", "d1": "2027-02-15"}, {"t": "concert", "d0": "2027-03-21", "d": "dim. 21 mars", "ti": "Megadeth", "pl": "Zénith Paris", "yt": "Megadeth live", "u": "https://le-zenith.com/shows/Megadeth-22053", "d1": "2027-03-21"}, {"t": "fest", "d0": "2027-04-02", "d": "2–4 avril", "ti": "We Metal Fest", "pl": "Le Plan, Ris-Orangis", "sub": "Crucified Barbara, Enhancer, Perturbator et 19 autres groupes", "yt": "Crucified Barbara", "ar": "Crucified Barbara • Enhancer • Perturbator • Bukowski • Doodseskader • Dope Spell • Faith In Agony • Going Forward • Gravity • Ice Sealed Eyes • Jiro • Kami No Ikari • Midsummer Blaze • Shade • Soul Splitter • Sun • The Arrs • The Prestige • Veihima • Vertex • Villagers of Ioannina City • Witchorious", "u": "https://www.concerts-metal.com/concert_-_We_Metal_Fest_2027-256955.html", "m": "Le Plan Ris-Orangis", "d1": "2027-04-04"}, {"t": "fest", "d0": "2027-06-17", "d": "17–20 juin", "ti": "Hellfest", "pl": "Clisson", "sub": "Blink-182, Faith No More, Gojira, Judas Priest, Evanescence…", "u": "https://hellfest.fr/", "m": "Hellfest Clisson", "d1": "2027-06-20"}, {"t": "concert", "d0": "2027-10-08", "d1": "2027-10-08", "d": "ven. 8 oct.", "ti": "Epica", "pl": "Zénith Paris", "sub": "Soirée symphonique", "yt": "Epica live symphonic", "u": "https://le-zenith.com/shows/Epica-22082"}, {"t": "concert", "d0": "2027-12-04", "d1": "2027-12-04", "d": "sam. 4 déc.", "ti": "Pleymo", "pl": "Zénith Paris", "yt": "Pleymo live", "u": "https://le-zenith.com/shows/Pleymo-22444"}]</script>
 </section>
 <section class="band" id="s10" style="--c:#e3261b">
@@ -782,11 +788,11 @@ const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponen
 const gr=r=>'https://www.google.com/maps/dir/'+r.map(encodeURIComponent).join('/');
 const btn=(c,h,l)=>`<a target="_blank" rel="noopener" class="${c}" href="${h}">${l}</a>`;
 if(L.length){el.innerHTML=L.map(x=>{const ty=TY[x.t]||TY.autre;const b=[];
-if(x.yt)b.push(icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.yt),x.ar?spa(x.ar):x.ti,x.ar));
+if(0&&x.yt)b.push(icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.yt),x.ar?spa(x.ar):x.ti,x.ar));
 if(x.days)b.unshift(`<a class="det" href="#" data-i="${L.indexOf(x)}">Détails</a>`);
 if(x.u)b.push(btn('',x.u,'Infos'));
 if(x.route)b.push(btn('',gr(x.route),'Itinéraire'));else if(x.m)b.push(btn('',gm(x.m),'Maps'));else if(x.pl&&x.t==='concert')b.push(btn('',gm(/paris/i.test(x.pl)?x.pl:x.pl+' Paris'),'Maps'));
-return `<article class="pc pc-${x.t}"><span class="pt">${ty[1]}</span><span class="pd">${esc(x.d)}</span>${hasT(x.d0,x.ti)?TKB:''}<h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}${x.sub?`<p>${esc(x.sub)}</p>`:''}${b.length?`<div class="act">${b.join('')}</div>`:''}</article>`}).join('');
+return `<article class="pc pc-${x.t}"><span class="pt">${ty[1]}</span><span class="pd">${esc(x.d)}</span>${hasT(x.d0,x.ti)?TKB:''}<h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}</article>`}).join('');
 document.getElementById('sperso').hidden=false;if(window.upd)upd();
 el.addEventListener('click',e=>{const gb=e.target.closest('.pdet .gbtn');if(gb){const li=gb.closest('li');const ex=li.querySelector('.gd');if(ex){ex.remove();gb.setAttribute('aria-expanded','false');return}
 const g=gb.closest('.pdet').gx.guides[gb.dataset.c];const S=[['concert','En concert'],['voir','À voir'],['restos','Restos typiques'],['bars','Bars'],['metal','Côté rock et métal'],['sejour','Pendant votre séjour']];
