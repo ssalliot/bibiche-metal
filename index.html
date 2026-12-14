@@ -642,7 +642,8 @@ const hasN=(d,s)=>NEWK.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.t
 const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
 const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
-const tests={big:()=>true,all:()=>true,we:g=>['2026-12-12','2026-12-13','2026-12-18','2026-12-19','2026-12-20'].includes(g.d),top:g=>g.s>=4,free:g=>g.p==='Gratuit'};
+const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
+const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,free:g=>g.p==='Gratuit'};
 let cur='big';
 const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;render()});
