@@ -441,6 +441,9 @@ footer p{max-width:80ch}
 #wsort .glbtn:hover .gli b::before{background:#111}
 @media(max-width:600px){#wsort .glbtn{margin-left:0;width:100%;justify-content:center}}
 .gig .gh .nwb,.gig .gh .tkb{margin-left:8px}
+.filters button[hidden]{display:none!important}
+.filters .fnw{border-color:#f5e6c8}.filters .fnw[aria-pressed=true]{background:#f5e6c8;color:#111}
+#sgr .wc .nwb,#sgr .wc .tkb{font-size:10.5px!important;padding:2px 5px!important;color:#111!important}
 </style>
 </head>
 <body>
@@ -475,6 +478,7 @@ footer p{max-width:80ch}
 <button data-f="all">Tout</button>
 <button data-f="we">Ce week-end</button>
 <button data-f="free">Gratuit</button>
+<button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="list clip" id="week"></div>
 <button class="more" data-t="week">Voir tous les concerts</button>
@@ -485,6 +489,7 @@ footer p{max-width:80ch}
 <div class="filters" id="ysort">
 <button data-s="big" aria-pressed="true">Les plus gros</button>
 <button data-s="all">Tout</button>
+<button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="year clip" id="year"></div>
 <button class="more" data-t="year">Voir toute l’année</button>
@@ -497,6 +502,7 @@ footer p{max-width:80ch}
 <button data-s="date">Tout</button>
 <button data-s="paris" aria-pressed="true">Paris</button>
 <button data-s="az">A à Z</button>
+<button data-s="nw" class="fnw" hidden>Nouveau</button>
 <button type="button" class="glbtn" id="glbtn">Voir la liste des groupes</button>
 </div>
 <dialog class="gdlg" id="gdlg"><div class="gdh"><b>Vos groupes suivis</b><button type="button" class="gx" aria-label="Fermer">×</button></div><div id="gdc"></div></dialog>
@@ -512,6 +518,7 @@ footer p{max-width:80ch}
 <button data-s="date">Tous</button>
 <button data-s="fr">En France</button>
 <button data-s="paris">À Paris</button>
+<button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="fest clip" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
@@ -656,7 +663,7 @@ const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
 const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
-const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,free:g=>g.p==='Gratuit'};
+const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
 let cur='big';
 const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).slice(0,cur==='big'?4:99).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;render()});
@@ -665,7 +672,7 @@ const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join
 const ARENA=new Set(['Accor Arena','Zénith','Adidas Arena','Plenitude Arena, Nanterre','La Seine Musicale']);
 Y.forEach(r=>{r[3]=names(r[1]).some(isF)?1:0});
 let ys='big';
-const yrender=()=>{const by={};Y.filter(r=>ys==='all'||r[3]||ARENA.has(r[2])).forEach(r=>{const m=dt(r[0]).getMonth();(by[m]=by[m]||[]).push(r)});
+const yrender=()=>{const by={};Y.filter(r=>ys==='nw'?hasN(r[0],r[1]):ys==='all'||r[3]||ARENA.has(r[2])).forEach(r=>{const m=dt(r[0]).getMonth();(by[m]=by[m]||[]).push(r)});
 document.getElementById('year').innerHTML=`<div class="rows">`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`${by[m].map(r=>`<div class="row${hasT(r[0],r[1])?' tk':''}" data-f="${r[3]?1:''}"><span class="n">${dt(r[0]).getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}</i></span><div><b>${esc(r[1])}</b><small>${hasN(r[0],r[1])?NWB:''}${hasT(r[0],r[1])?TKB:''}${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb">${icb(yt(r[1].split(' + ')[0]+' live'),r[1].split(' + ')[0],r[1])}<a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}`).join('')+`</div>`;
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ys))};
 document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ys=b.dataset.s;yrender()});
@@ -726,7 +733,7 @@ const FLOGO={"Hellfest": "https://hellfest.fr/images/logo-icon.png", "Wacken Ope
 // logos officiels des festivals (coin haut droit des cartes)
 const fcard=f=>`<article class="fc${FLOGO[f[0]]?' lgo':''}${hasT(f[1],f[0])?' tk':''}" id="fe${f.n}">${FLOGO[f[0]]?`<img class="flogo" src="${FLOGO[f[0]]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.fc').classList.remove('lgo');this.remove()">`:''}<span class="fd"><span class="no">${f.n}</span>${hasN(f[1],f[0])?NWB:''}${hasT(f[1],f[0])?TKB:''}${/\d{4}/.test(f[2])?esc(f[2]):esc(f[2])+' 2027'}</span><h3>${esc(f[0])}</h3><div class="pl">${esc(f[3])} · ${esc(f[4])}</div><div class="km"><b>${f.k?f.k.toLocaleString('fr-FR')+' km':'< 100 km'}</b><i style="width:${Math.max(2,f.k/maxk*100)}%"></i></div><p class="lu">${lu(f[7])}</p><div class="act"><a target="_blank" rel="noopener" class="yt" href="${f[8]}">Infos</a>${f[9]?`<a target="_blank" rel="noopener" class="aff" href="${f[9]}">Affiche</a>`:''}<a target="_blank" rel="noopener" href="${maps(f)}">Maps</a></div></article>`;
 let fs='big';
-const frender=()=>{let l=FE.slice();if(fs==='km')l.sort((a,b)=>a.k-b.k);else{l.sort((a,b)=>a[1]<b[1]?-1:1);if(fs==='fav')l=l.filter(f=>f.fv);if(fs==='big')l=l.filter(f=>BIG.has(f[0]));if(fs==='small')l=l.filter(f=>!BIG.has(f[0]));if(fs==='fr')l=l.filter(f=>f[4]==='France');if(fs==='paris')l=l.filter(f=>f.kr<100)}document.getElementById('fest').innerHTML=l.map(fcard).join('');document.querySelectorAll('#fsort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===fs));const ids=new Set(l.map(f=>String(f.n)));document.querySelectorAll('#dots .dot').forEach(g=>g.classList.toggle('dim',!ids.has(g.dataset.n)))};
+const frender=()=>{let l=FE.slice();if(fs==='km')l.sort((a,b)=>a.k-b.k);else{l.sort((a,b)=>a[1]<b[1]?-1:1);if(fs==='fav')l=l.filter(f=>f.fv);if(fs==='big')l=l.filter(f=>BIG.has(f[0]));if(fs==='small')l=l.filter(f=>!BIG.has(f[0]));if(fs==='fr')l=l.filter(f=>f[4]==='France');if(fs==='paris')l=l.filter(f=>f.kr<100);if(fs==='nw')l=l.filter(f=>hasN(f[1],f[0]))}document.getElementById('fest').innerHTML=l.map(fcard).join('');document.querySelectorAll('#fsort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===fs));const ids=new Set(l.map(f=>String(f.n)));document.querySelectorAll('#dots .dot').forEach(g=>g.classList.toggle('dim',!ids.has(g.dataset.n)))};
 document.getElementById('fsort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.s;frender()});
 frender();
 
@@ -744,9 +751,10 @@ if(ws==='date')l.sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.localeCo
 else if(ws==='km')l.sort((a,b)=>near(a)-near(b)||(first(a)<first(b)?-1:1));
 else if(ws==='nb')l.sort((a,b)=>AP[b].length-AP[a].length||a.localeCompare(b));
 else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));const fp=b=>AP[b].find(a=>!a.fe).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}
+else if(ws==='nw'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>a.nw)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
-document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(a=>ws!=='paris'||!a.fe).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.t?TKB:''}${a.fe?'':'<i>Paris</i> '}${a.s}${a.fe?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
+document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(a=>(ws!=='paris'||!a.fe)&&(ws!=='nw'||a.nw)).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.t?TKB:''}${a.fe?'':'<i>Paris</i> '}${a.s}${a.fe?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris ou dans un festival européen.`;
@@ -772,6 +780,9 @@ it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=L));
 if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
 b.hidden=it.length<=L;b.classList.toggle('op',op);b.innerHTML=`<span class="mp">${op?'Replier':lab[b.dataset.t]}${op?'':`<b class="mc">${c.id==='watch'?c.querySelectorAll('.ok').length:it.length}</b>`}<i class="chev"></i></span>`});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
+{const sh=(sel,n)=>{const b=document.querySelector(sel);if(b)b.hidden=!n};
+sh('#filters .fnw',W.filter(g=>hasN(g.d,g.a)).length);sh('#ysort .fnw',Y.filter(r=>hasN(r[0],r[1])).length);
+sh('#wsort .fnw',seen.filter(b=>AP[b].some(a=>a.nw)).length);sh('#fsort .fnw',FE.filter(f=>hasN(f[1],f[0])).length)}
 const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(upd,150)});}
 
 /* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
