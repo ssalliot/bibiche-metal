@@ -814,7 +814,7 @@ const MN=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','
 const lg='';
 // 10 jours
 {const fr=W.filter(g=>/gratuit/i.test(g.p)).length;const pr=W.map(g=>parseFloat((g.p||'').replace(',','.'))).filter(n=>!isNaN(n));const fv=W.filter(g=>g.fb&&g.fb.length).length;const [tv,tn]=top(W.map(g=>g.v));
-set('c10',ch('',`<b>${W.length}</b> concerts`)+(fr?ch('',`<b>${fr}</b> gratuits`):'')+(pr.length?ch('',`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+(tn>1?ch('',`${esc(tv)} <b>×${tn}</b>`):'')+lg)}
+set('c10',ch('',`<b>${W.length}</b> concerts`)+(pr.length?ch('',`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuits`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)}
 // 12 mois
 {const up=Y.slice().sort((a,b)=>a[0]<b[0]?-1:1);const nx=up[0];const ar=Y.filter(r=>VSZ_A.test(r[2])).length;const fv=Y.filter(r=>r[3]).length;const [tv,tn]=top(Y.map(r=>r[2]));
 set('c12',ch('',`<b>${Y.length}</b> dates`)+(nx?ch('',`prochaine : <b>${esc(nx[1].split(' + ')[0])}</b>, ${fd(nx[0])}`):'')+ch('',`<b>${ar}</b> en aréna`)+ch('',`<b>${fv}</b> avec vos groupes`)+(tn>1?ch('',`${esc(tv)} <b>×${tn}</b>`):''))}
