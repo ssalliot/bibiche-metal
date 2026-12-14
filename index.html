@@ -759,12 +759,13 @@ setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length);
 setc('cfe',FE.length+' festivals');setc('nfe',FE.length);
 const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals',perso:'Voir tout votre agenda'};
 const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:c.id==='perso'?[...c.querySelectorAll(':scope>.pc')]:[...c.children];
-window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);
-it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=4));
+const lim=c=>{if(c.id!=='year'&&c.id!=='fest')return 4;const g=c.id==='year'?c.querySelector('.rows'):c;if(!g)return 4;const n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||1;return n*Math.ceil(4/n)};
+window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);const L=lim(c);
+it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=L));
 if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
-b.hidden=it.length<=4;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
+b.hidden=it.length<=L;b.textContent=op?'Replier':lab[b.dataset.t]+' ('+(c.id==='watch'?c.querySelectorAll('.ok').length:it.length)+')'});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
-const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();}
+const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(upd,150)});}
 
 /* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
 {const fit=()=>document.querySelectorAll('.jump a').forEach(a=>{const cs=getComputedStyle(a);const W=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
