@@ -460,6 +460,15 @@ footer p{max-width:80ch}
 @media(max-width:600px){.gact .glbtn{width:100%;justify-content:center}}
 @media(min-width:821px){#fest .gig{grid-template-columns:64px minmax(0,1fr) minmax(0,1.25fr) 240px}#fest .gig .act{justify-content:flex-end}}
 #fest .gig h3 .flag{width:24px;height:16px;vertical-align:-2px;margin-right:9px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+
+#sgr .ghead{display:flex;align-items:center;justify-content:space-between;gap:24px 32px;flex-wrap:wrap;padding:22px 26px;border:1px solid rgba(243,154,43,.35);border-left:6px solid var(--c);background:linear-gradient(110deg,rgba(243,154,43,.16),rgba(0,0,0,.35) 60%);border-radius:4px;position:relative;overflow:hidden}
+#sgr .ghead::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(243,154,43,.22),transparent 70%);pointer-events:none}
+#sgr .ghead .bh{margin:0;flex:1 1 320px}
+#sgr .ghead h2{margin:6px 0 4px}
+#sgr .gsub{margin:0;color:var(--mute);font-size:15px;max-width:none}
+#sgr .gact{margin:0;flex:0 1 auto;flex-direction:column;align-items:stretch;gap:10px;position:relative;z-index:1}
+#sgr .gact .glbtn{justify-content:center;min-height:48px;font-size:15px}
+@media(max-width:600px){#sgr .ghead{padding:18px 16px}#sgr .gact{width:100%}}
 </style>
 </head>
 <body>
@@ -525,8 +534,8 @@ footer p{max-width:80ch}
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
 <section class="band" id="sgr" style="--c:#f39a2b">
-<div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2></div>
-<div class="gact"><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button></div>
+<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><p class="gsub">Toutes les dates de vos 115 groupes, à Paris et dans les festivals d’Europe.</p></div>
+<div class="gact"><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button></div></div>
 <div id="gbody" hidden>
 <p class="lead" id="wcount"></p>
 <div class="filters" id="wsort">
@@ -788,7 +797,7 @@ document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.lengt
 wrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
-document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
+document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';const gs=document.querySelector('#sgr .gsub');if(gs)gs.textContent='Toutes les dates de vos '+FAV.length+' groupes, à Paris et dans les festivals d’Europe.';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
 document.getElementById('gdc').innerHTML=`<p class="gleg"><i class="gok">●</i> des dates trouvées (${FAV.length-rest.length}) · <i class="gno">●</i> rien trouvé (${rest.length})</p><div class="gchips">${FAV.slice().sort((a,b)=>a.localeCompare(b)).map(b=>`<span class="${AP[b]?'gok':'gno'}">${esc(b)}</span>`).join('')}</div>`;
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','')});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
