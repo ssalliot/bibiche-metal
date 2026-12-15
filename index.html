@@ -473,12 +473,12 @@ footer p{max-width:80ch}
 </head>
 <body>
 <header><img src="banniere-4.jpg" alt="Bibiche Metal Newsletter, avec les Bibiches" width="1728" height="576">
-<div class="strip"><div class="wrap"><b>Édition n°3</b> · lundi 14 décembre 2026</div></div></header>
+<div class="strip"><div class="wrap"><b>Édition n°4</b> · mardi 15 décembre 2026</div></div></header>
 
 <main class="wrap">
 <section class="edito" id="edito">
 <div class="edh"><h2>Édito</h2><div class="cd" id="cd"></div></div>
-<p>Ce soir, doublé stoner : <b>Green Lung</b> au Bataclan dès 18 h 30 et <b>Greenleaf</b> au Backstage by the Mill. Mercredi, <b>Chelsea Wolfe</b> au Casino de Paris, puis <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan, et le pagan metal d’<b>Arkona</b> dimanche 20 à la Machine du Moulin Rouge. Rien de neuf depuis hier, ni à Paris ni côté affiches de festivals, et la semaine de Noël est très calme. Nouveauté sur la page : un badge vert <b>J’y vais !</b> marque désormais vos concerts déjà réservés, d’Electric Callboy en février à Pleymo en décembre, en passant par le Hellfest.</p>
+<p>Ce soir, punk rock écossais gratuit avec <b>Gallus</b> au Supersonic. Demain, <b>Chelsea Wolfe</b> au Casino de Paris, puis <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan, et le pagan metal d’<b>Arkona</b> avec Seth dimanche 20 à la Machine du Moulin Rouge. Ensuite, trêve de Noël. Nouveau depuis hier : <b>Heilung</b> au Zénith le 5 décembre 2027, <b>Cult of Luna</b> au Trianon, <b>Graveyard</b> avec Blues Pills et <b>The Dead Daisies</b> à l’Élysée Montmartre en mars, et quatre festivals de plus, dont <b>Leyendas del Rock</b> en Espagne avec Mercyful Fate et Saxon.</p>
 </section>
 <div class="top">
 <div class="heroes" id="hero"></div>
@@ -603,7 +603,7 @@ const vic=v=>{const z=vsz(v);return ''};
 
 {
 const BIGB=new Set(['Metallica','Iron Maiden',"Guns N' Roses",'Foo Fighters','Slipknot','System of a Down','Korn','Pantera','Judas Priest','Mötley Crüe','Scorpions','Blink-182','Bring Me The Horizon','Evanescence','Gojira','Megadeth','Avenged Sevenfold','Limp Bizkit','Within Temptation','Sabaton','Volbeat','Electric Callboy','Faith No More','Alice Cooper','Marilyn Manson','Fall Out Boy','The Offspring','Papa Roach','Babymetal','Royal Blood','Airbourne','Queens of the Stone Age','Twenty One Pilots','Indochine','Shaka Ponk','The Prodigy','Tool','Bruce Dickinson','Bullet For My Valentine','The Smashing Pumpkins','Lynyrd Skynyrd','Europe','Helloween','Slash','Biffy Clyro','Green Day','Apocalyptica','Five Finger Death Punch']);
-const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Summer Breeze','Sweden Rock Festival','Nova Rock','Resurrection Fest','Copenhell','Brutal Assault']);
+const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Summer Breeze','Sweden Rock Festival','Nova Rock','Resurrection Fest','Copenhell','Brutal Assault','Leyendas del Rock']);
 const FAV=["Metallica", "Machine Head", "Guns N' Roses", "Ultra Vomit", "Shaka Ponk", "Indochine", "Limp Bizkit", "Twenty One Pilots", "Lofofora", "Last Train", "Biffy Clyro", "Pantera", "Iron Maiden", "Battle Beast", "Volbeat", "Ensiferum", "Epica", "Clutch", "System of a Down", "The Molotovs", "Amon Amarth", "Korn", "FFF", "Kid Kapichi", "Electric Callboy", "Megadeth", "Pleymo", "Papa Roach", "Sabaton", "Bring Me The Horizon", "Helloween", "The Offspring", "Accept", "Enhancer", "Watcha", "Mass Hysteria", "Alice Cooper", "The Pretty Reckless", "Sepultura", "Cavalera", "Anthrax", "Social Distortion", "Kublai Khan TX", "Cro-Mags", "Agnostic Front", "Kadavar", "Mastodon", "Slift", "Down", "Igorrr", "Deicide", "Napalm Death", "Lost in Kiev", "Avenged Sevenfold", "Tom Morello", "Foo Fighters", "Queens of the Stone Age", "Fear Factory", "Royal Blood", "The Prodigy", "Slipknot", "Babymetal", "Steel Panther", "Frank Carter & The Rattlesnakes", "Sex Pistols", "Body Count", "Biohazard", "Suicidal Tendencies", "Fu Manchu", "Mr. Bungle", "Destruction", "Cradle of Filth", "Sick of It All", "Slash", "Turnstile", "Blink-182", "Simple Plan", "Faith No More", "Primus", "Gojira", "Landmvrks", "Rise of the Northstar", "Mötley Crüe", "Marilyn Manson", "Judas Priest", "Evanescence", "Bullet For My Valentine", "Bruce Dickinson", "Europe", "The Exploited", "Bad Religion", "Tagada Jones", "Les Wampas", "Magma", "Dinosaur Jr.", "Children of Bodom", "Kreator", "Emperor", "Eiffel", "Yarol Poupaud", "No One Is Innocent", "Apocalyptica", "Within Temptation", "The Smashing Pumpkins", "The Warning", "Ministry", "Fall Out Boy", "Lynyrd Skynyrd", "Scorpions", "Cannibal Corpse", "Meshuggah", "Airbourne", "Paradise Lost", "Tool", "The Killers"];
 const fk=new Set(FAV.map(s=>s.toLowerCase()));
 const isF=n=>fk.has(n.trim().toLowerCase());
@@ -613,9 +613,6 @@ const VS={'Bataclan':'https://www.bataclan.fr/','Zénith':'https://le-zenith.com
 const vurl=v=>VS[v]||'https://www.google.com/search?q='+encodeURIComponent(v+' Paris programmation');
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const W=[
-{d:'2026-12-14',t:'18h30',a:'Green Lung',v:'Bataclan',p:'40 €',s:4,q:'Green Lung live',u:'https://www.bataclan.fr/evenement/green-lung_2026-12-14',x:'Doom et stoner occulte anglais : riffs à la Black Sabbath, orgue et refrains épiques. Réputé très fort sur scène.'},
-{d:'2026-12-14',t:'19h',a:'Greenleaf + Brahman',v:'Backstage by the Mill',p:'27,50 €',s:4,q:'Greenleaf band live',u:'https://75.agendaculturel.fr/concert/greenleaf.html',x:'Stoner rock suédois groovy et chaleureux. Pour les fans de Queens of the Stone Age et Kyuss.'},
-{d:'2026-12-14',t:'',a:'Spite House • Prize Horse • Long Lost',v:'Supersonic',p:'Gratuit',s:2,q:'Prize Horse band',u:'https://supersonic-club.fr/evenement/spite-house-prize-horse-long-lost-14th-dec-supersonic-paris-tickets/',x:'Rock alternatif aux guitares saturées, entre grunge et emo. Gratuit.'},
 {d:'2026-12-15',t:'19h',a:'Gallus • Billy Bonbon • Bloodsugar Pölitik',v:'Supersonic',p:'Gratuit',s:3,q:'Gallus band Marshall Records',u:'https://75.agendaculturel.fr/concert/gallus-o-billy-bonbon-o-bloodsugar-politik.html',x:'Gallus : punk rock écossais signé chez Marshall Records, énergie brute et gros son. Gratuit, une vraie bonne affaire.'},
 {d:'2026-12-16',t:'20h',a:'Chelsea Wolfe + A.A. Williams',v:'Casino de Paris',p:'',s:3,q:'Chelsea Wolfe live',u:'https://www.jds.fr/paris/concerts/rock/chelsea-wolfe-the-dark-world-tour-1617670_A',x:'Rock sombre entre doom, goth et folk, avec une voix envoûtante. Plus atmosphérique que métal, mais très intense.'},
 {d:'2026-12-16',t:'20h',a:'Veilleuses + Blue Mango + Cinna Peyghamy',v:'Cirque Électrique',p:'',s:2,q:'Veilleuses groupe',u:'https://www.cirque-electrique.com/events/veilleuses-release-fete-blue-mango-cinna-peyghamy',x:'Soirée de sortie d’album, entre rock, folk et noise.'},
@@ -625,6 +622,7 @@ const W=[
 {d:'2026-12-19',t:'19h',a:'Listerine, Salabestia, Chien Guerre, Fymosis Rage, Nocif',v:'Cirque Électrique',p:'',s:2,q:'Salabestia',u:'https://75.agendaculturel.fr/concert/listerine-salabestia-chien-guerre-fymosis-rage-nocif.html',x:'Plateau punk et hardcore underground, cinq groupes. Pour une soirée qui transpire.'},
 {d:'2026-12-20',t:'18h',a:'Arkona + Seth + The Great Old Ones',v:'La Machine du Moulin Rouge',p:'33 €',s:4,q:'Arkona live',u:'https://75.agendaculturel.fr/concert/arkona-seth-et-the-great-old-ones.html',x:'Folk et pagan metal russe avec Arkona, plus deux poids lourds du black metal français. Épique : si vous aimez Amon Amarth, c’est pour vous.'},
 {d:'2026-12-21',t:'20h',a:'Tempête Sonore : Difference',v:'Cirque Électrique',p:'5 €',s:1,q:'Difference band post punk Paris',u:'https://75.agendaculturel.fr/concert/tempete-sonore-1.html',x:'Soirée new wave et post-punk dansante, avec expo de l’artiste Makasyte. Plus rock sombre que métal : pas trouvé d’écoute fiable du groupe.'}
+
 ];
 const Y=[
 ['2027-01-15','Floor Jansen','Bataclan',0,0,'métal symphonique','https://75.agendaculturel.fr/concert/floor-jansen-hytress-tour-2027.html'],
@@ -638,6 +636,9 @@ const Y=[
 ['2027-02-19','Rush','Plenitude Arena, Nanterre',0,0,'rock progressif','https://www.plenitudearena.com/evenement/rush/'],
 ['2027-02-27','Royal Blood','Zénith',0,1,'rock','https://le-zenith.com/shows/Royal%20Blood-21964'],
 ['2027-02-27','The Halo Effect + Lacuna Coil','Elysée Montmartre',0,1,'death mélodique, gothic metal','https://75.agendaculturel.fr/concert/the-halo-effect-lacuna-coil-et-omnium-gatherum.html'],
+['2027-03-03','Cult of Luna + Bruit ≤ + Youth Code','Trianon',0,0,'post-metal','https://www.offi.fr/concerts/theatre-trianon-3299/cult-of-luna-bruit-youth-code-3361899.html'],
+['2027-03-09','Graveyard + Blues Pills','Elysée Montmartre',0,0,'hard rock 70s, blues rock','https://www.offi.fr/concerts/elysee-montmartre-2168/graveyard-blues-pills-3363228.html'],
+['2027-03-13','The Dead Daisies','Elysée Montmartre',0,0,'hard rock','https://www.offi.fr/concerts/elysee-montmartre-2168/the-dead-daisies-3174949.html'],
 ['2027-03-14','Mastodon','Olympia',0,1,'métal progressif','https://75.agendaculturel.fr/concert/mastodon-the-poisonous-weapons-tour.html'],
 ['2027-03-19','Anthrax + Kerry King + Sacred Reich','Olympia',0,1,'thrash','https://75.agendaculturel.fr/concert/anthrax-kerry-king-cursum-perficio-tour-2027.html'],
 ['2027-03-20','Rise of the Northstar','Zénith',0,0,'hardcore metal','https://le-zenith.com/shows/Rise%20Of%20The%20NorthStar-22173'],
@@ -652,8 +653,8 @@ const Y=[
 ['2027-06-15','Blink-182','Plenitude Arena, Nanterre',0,0,'punk rock','https://www.plenitudearena.com/evenement/blink-182/'],
 ['2027-06-22','The Smashing Pumpkins','La Seine Musicale',0,0,'rock alternatif',''],
 ['2027-06-29','Lynyrd Skynyrd','Zénith',0,0,'southern rock','https://le-zenith.com/shows/Lynyrd%20Skynyrd-22551'],
-['2027-07-12','Scorpions','Accor Arena',0,1,'hard rock',''],
 ['2027-07-01','Social Distortion','Bataclan',0,0,'punk rock','https://75.agendaculturel.fr/concert/social-distortion.html'],
+['2027-07-12','Scorpions','Accor Arena',0,1,'hard rock',''],
 ['2027-09-22','Cannibal Corpse','Olympia',0,0,'death metal','https://75.agendaculturel.fr/concert/cannibal-corpse.html'],
 ['2027-10-08','Epica','Zénith',0,1,'métal symphonique','https://le-zenith.com/shows/Epica-22082'],
 ['2027-10-09','Europe','Zénith',0,0,'hard rock','https://le-zenith.com/shows/Europe-22868'],
@@ -668,6 +669,7 @@ const Y=[
 ['2027-11-21','Paradise Lost + Voivod','Elysée Montmartre',0,0,'doom, gothic metal','https://75.agendaculturel.fr/concert/paradise-lost-voivod-dool.html'],
 ['2027-12-03','Within Temptation','Adidas Arena',0,1,'métal symphonique','https://75.agendaculturel.fr/concert/within-temptation.html'],
 ['2027-12-04','Pleymo','Zénith',0,1,'néo-métal français','https://le-zenith.com/shows/Pleymo-22444'],
+['2027-12-05','Heilung','Zénith',0,1,'folk rituel nordique','https://www.offi.fr/concerts/le-zenith-3401/heilung-3403237.html'],
 ['2027-12-10','Bruce Dickinson','Olympia',0,1,'heavy metal','https://75.agendaculturel.fr/concert/bruce-dickinson.html']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -684,7 +686,7 @@ document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<ar
 const TIX=[['2027-02-15','Electric Callboy'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
 // Nouveautés depuis l’édition précédente : [date de début, nom du groupe ou du festival]
-const NEWK=[];
+const NEWK=[['2027-03-03','Cult of Luna'],['2027-03-09','Graveyard'],['2027-03-13','The Dead Daisies'],['2027-12-05','Heilung'],['2027-07-01',"Plane'R Fest"],['2027-08-11','Leyendas del Rock'],['2027-09-01','Muscadeath Festival'],['2027-09-01','Raismes Fest']];
 const hasN=(d,s)=>NEWK.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
 const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
@@ -726,6 +728,7 @@ const FE=[
 ['Copenhell','2027-06-23','23–26 juin','Copenhague','Danemark',55.69,12.61,'Faith No More, Judas Priest, D-A-D','https://copenhell.dk/'],
 ['Tons of Rock','2027-06-23','23–26 juin','Oslo','Norvège',59.9,10.78,'Mötley Crüe, Turnstile, Faith No More, Scorpions, Judas Priest','https://tonsofrock.no/'],
 ['Resurrection Fest','2027-06-30','30 juin – 3 juillet','Viveiro, Galice','Espagne',43.66,-7.59,'Mötley Crüe, Parkway Drive, Evanescence, Lorna Shore','https://www.resurrectionfest.es/','https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2.jpg'],
+['Plane\'R Fest','2027-07-01','juillet 2027, dates à confirmer','Colombier-Saugnieu','France',45.72,5.10,'Affiche pas encore annoncée','https://xtremnoise.com/festival/plane-r-fest-montcul'],
 ['Tuska','2027-07-02','2–4 juillet','Helsinki','Finlande',60.19,24.98,'Judas Priest, Children of Bodom, Jinjer','https://tuska.fi/','https://tuska.fi/wp-content/uploads/2026/12/TUSKA27_BILLING4_WEB.png'],
 ['Rock Imperium','2027-07-02','2–4 juillet','Carthagène','Espagne',37.60,-0.98,'Bruce Dickinson, affiche en cours','https://www.rocknews.co.uk/uk-europe-rock-festivals-2027/'],
 ['Rockharz','2027-07-07','7–10 juillet','Ballenstedt','Allemagne',51.72,11.23,'Amon Amarth, Bruce Dickinson, Dropkick Murphys, Arch Enemy, Eisbrecher, Alestorm','https://www.rockharz-festival.com/','https://www.rockharz-festival.com/wp-content/uploads/2026/11/rhz2027_poster_web.jpg'],
@@ -739,6 +742,7 @@ const FE=[
 ['Bloodstock Open Air','2027-08-05','5–8 août','Catton Park, Derbyshire','Royaume-Uni',52.73,-1.70,'Mercyful Fate, Electric Callboy, Motionless In White','https://www.bloodstock.uk.com/','https://cdn.shopify.com/s/files/1/0689/6061/6685/files/20260813_bloodstock27_1.jpg?v=1786627349'],
 ['Alcatraz','2027-08-05','5–8 août','Courtrai','Belgique',50.83,3.26,'Architects, The Cult, Mercyful Fate, Europe, Halestorm','https://www.alcatraz.be/'],
 ['Party.San Open Air','2027-08-05','5–7 août','Schlotheim, Thuringe','Allemagne',51.25,10.66,'Nile, Vader, Dismember, Primordial','https://www.party-san.de/'],
+['Leyendas del Rock','2027-08-11','11–14 août','Villena (Alicante)','Espagne',38.63,-0.86,'Mercyful Fate, Architects, Saxon, Halestorm','https://xtremnoise.com/festival/leyendas-del-rock-xxi-edicion'],
 ['Dynamo Metalfest','2027-08-13','13–15 août','Eindhoven','Pays-Bas',51.44,5.48,'Architects, Mercyful Fate, Cavalera, Hypocrisy','https://www.festivalinfo.nl/news/59250/Dynamo-Metalfest-maakt-eerste-namen-voor-2027-bekend-en-start-kaartverkoop/'],
 ['Festival 666','2027-08-13','13–15 août','Cercoux','France',45.13,-0.2,'Halestorm, Ultra Vomit, Les Wampas, Jinjer','https://www.festival666.com'],
 ['Summer Breeze','2027-08-18','18–21 août','Dinkelsbühl','Allemagne',49.07,10.32,'Electric Callboy, Edguy, HammerFall, Halestorm','https://www.summer-breeze.de/','https://cdn.shopify.com/s/files/1/0689/6061/6685/files/20260813_SB27lineup_3.jpg?v=1786622597'],
@@ -746,11 +750,13 @@ const FE=[
 ['Rock The Lakes','2027-08-20','20–22 août','Cudrefin (lac de Neuchâtel)','Suisse',46.96,7.03,'Helloween, Children of Bodom, HammerFall, Heaven Shall Burn','https://xtremnoise.com/festival/rock-the-lakes-6e-edition'],
 ['Furiosfest','2027-08-21','21–22 août','Saint-Flour','France',45.03,3.09,'Benighted, Revnoir, Kaagorah, Yü','https://xtremnoise.com/festival/furiosfest-guerre-des-gaules'],
 ['Mennecy Metal Fest','2027-09-01','septembre 2027, dates à confirmer','Mennecy','France',48.57,2.44,'Affiche pas encore annoncée','https://xtremnoise.com/festival/mennecy-metal-fest'],
+['Muscadeath Festival','2027-09-01','septembre 2027, dates à confirmer','Vallet','France',47.16,-1.27,'Affiche pas encore annoncée','https://xtremnoise.com/festival/muscadeath-festival'],
+['Raismes Fest','2027-09-01','septembre 2027, dates à confirmer','Raismes','France',50.39,3.49,'Affiche pas encore annoncée','https://xtremnoise.com/festival/raismes-fest'],
 ['Une Nuit en Muscadet','2027-10-01','début octobre 2027, dates à confirmer','Mouzillon','France',47.14,-1.28,'Rock, punk et metal, affiche pas encore annoncée','https://www.facebook.com/unenuitenmuscadet'],
 ['Westill Festival','2027-10-29','29–30 octobre','Vallet','France',47.16,-1.27,'Affiche pas encore annoncée','https://xtremnoise.com/festival/westill-festival-11e-edition'],
-['Damnation Festival','2027-11-06','6–7 novembre','Manchester','Royaume-Uni',53.48,-2.24,'Affiche pas encore annoncée','https://www.damnationfestival.co.uk/'],
+['Damnation Festival','2027-11-06','6–7 novembre','Manchester','Royaume-Uni',53.48,-2.24,'Affiche pas encore annoncée','https://www.damnationfestival.co.uk/']
 ];
-const MP=[[377, 467], [474, 491], [534, 129], [367, 448], [372, 473], [431, 387], [374, 408], [518, 573], [417, 397], [230, 475], [291, 510], [466, 426], [449, 477], [313, 336], [603, 246], [673, 492], [290, 512], [431, 397], [569, 260], [534, 129], [136, 592], [754, 94], [257, 807], [549, 383], [684, 451], [252, 471], [463, 469], [513, 313], [354, 615], [424, 564], [642, 420], [306, 338], [394, 407], [538, 398], [438, 391], [305, 575], [533, 466], [249, 469], [465, 531], [377, 586], [372, 475], [290, 511], [291, 510], [300, 314]];
+const MP=[[377, 467], [474, 491], [534, 129], [367, 448], [372, 473], [431, 387], [374, 408], [518, 573], [417, 397], [230, 475], [291, 510], [466, 426], [449, 477], [313, 336], [603, 246], [673, 492], [290, 512], [431, 397], [569, 260], [534, 129], [136, 592], [754, 94], [257, 807], [549, 383], [684, 451], [252, 471], [463, 469], [513, 313], [354, 615], [424, 564], [642, 420], [306, 338], [394, 407], [538, 398], [438, 391], [305, 575], [533, 466], [249, 469], [465, 531], [377, 586], [372, 475], [290, 511], [291, 510], [300, 314], [0, 0], [0, 0], [0, 0], [0, 0]];
 const km=(a,b,raw)=>{const R=6371,r=Math.PI/180,dl=(a-48.8566)*r,dn=(b-2.3522)*r,h=Math.sin(dl/2)**2+Math.cos(48.8566*r)*Math.cos(a*r)*Math.sin(dn/2)**2;const d=2*R*Math.asin(Math.sqrt(h));return raw?d:Math.round(d/100)*100};
 FE.forEach((f,i)=>{f.n=i+1;f.p=MP[i];f.k=km(f[5],f[6]);f.kr=km(f[5],f[6],1);f.fv=names(f[7]).some(isF)});
 const maxk=Math.max(...FE.map(f=>f.k));
