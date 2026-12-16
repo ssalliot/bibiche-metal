@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibiche Metal Newsletter</title>
-<meta name="claude:search" content="Bibiche Metal Newsletter : une sélection hebdomadaire de concerts rock et métal à Paris, des petits bars aux arénas. On filtre les dix prochains jours, on écoute chaque groupe via YouTube on repère les grosses dates sur douze mois et les festivals métal d'Europe avec leur distance depuis Paris. Mise en page façon affiche de concert, fond noir, lettrage condensé, accent rouge.">
+<meta name="claude:search" content="Bibiche Metal Newsletter : une sélection quotidienne de concerts rock et métal à Paris, des petits bars aux arénas. On filtre les dix prochains jours, on écoute chaque groupe via YouTube on repère les grosses dates sur douze mois et les festivals métal d'Europe avec leur distance depuis Paris. Mise en page façon affiche de concert, fond noir, lettrage condensé, accent rouge.">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -553,17 +553,17 @@ footer p{max-width:80ch}
 <section class="band" id="sia" style="--c:#c9ced6">
 <div class="bh"><span class="kick">Coulisses</span><h2>Et l’IA dans tout ça, c’est utile ?</h2><span class="cnt" id="cia"></span></div>
 <div class="ia">
-<p>Oui, plutôt. Chaque jeudi vers 16 h, l’IA fait à votre place la tournée des salles : elle lit une trentaine de sites de salles et d’agendas, ne garde que le rock et le métal, vérifie la réputation de chaque groupe, note les affiches selon vos goûts et met à jour vos 115 groupes, les festivals d’Europe et votre agenda, en quelques minutes.</p>
+<p>Oui, plutôt. Chaque jour vers 16 h, l’IA fait à votre place la tournée des salles : elle lit une trentaine de sites de salles et d’agendas, ne garde que le rock et le métal, vérifie la réputation de chaque groupe, note les affiches selon vos goûts et met à jour vos 115 groupes, les festivals d’Europe et votre agenda, en quelques minutes.</p>
 <p>Elle n’est pas infaillible : quelques salles lui échappent (pages Facebook, sites qui bloquent les robots), et les horaires comme les prix sont à revérifier avant de réserver.</p>
 <details><summary>Voir le détail</summary>
 <p><b>Ce qui a été lu.</b> Les sites de vos salles quand ils répondent (Bataclan, Supersonic, Petit Bain, Trabendo, Boule Noire, Cigale, Machine du Moulin Rouge, Zénith, Accor Arena, Elysée Montmartre, Trianon, Cirque Électrique et d'autres), plus l'Agenda Culturel (rubrique métal), JDS, Offi, Songkick, Sortir à Paris et Concerts50.</p>
 <p><b>Ce qui manque encore.</b> Les 9 salles qui n'ont qu'une page Facebook (Truskel, Punk Paradise, QG Oberkampf, Olympic Café…) ne sont lisibles que via les agendas. Les sites du Gibus, du Cavern, du Klub, de La Maroquinerie et de L'International ont refusé la lecture automatique. Ticketmaster bloque les robots, mais ses grosses dates figurent dans les agendas utilisés. Les horaires sont ceux annoncés par les salles, à revérifier avant de partir.</p>
-<p><b>Votre agenda.</b> Chaque matin, un raccourci sur votre Mac envoie la note « Bibiches » dans un dépôt privé ; la mise à jour du jeudi la relit et en fait des cartes de vos concerts et festivals. Les codes de réservation, les prénoms et ce qui touche à la santé ne sont jamais publiés.</p>
+<p><b>Votre agenda.</b> Chaque matin, un raccourci sur votre Mac envoie la note « Bibiches » dans un dépôt privé ; la mise à jour du jour la relit et en fait des cartes de vos concerts et festivals. Les codes de réservation, les prénoms et ce qui touche à la santé ne sont jamais publiés.</p>
 <p><b>Comment les notes sont données.</b> Chaque affiche est comparée à vos 115 groupes suivis et à l’esprit Hellfest : 5/5 pour un incontournable, 4/5 très proche de vos goûts, 2 ou 3/5 pour une découverte. Quand un petit groupe n’a presque rien en ligne, la fiche le dit au lieu d’inventer.</p>
 <p><b>Ce que l’IA ne fait pas.</b> Elle n’achète pas de billets, ne lit ni Facebook ni Instagram, et ne vérifie pas en direct si un concert est complet. Les distances des festivals sont calculées « à vol d’oiseau » depuis Paris.</p>
 </details>
 <div class="pr"><button type="button" class="glbtn" id="prbtn" aria-expanded="false">Voir le prompt qui fabrique cette newsletter</button>
-<div id="prbox" hidden><p class="prn">Copiez-le, remplacez les passages entre crochets par vos envies, et donnez-le à une IA capable de lire le web et de programmer une tâche chaque semaine.</p><pre id="prtxt">Tu es mon assistant de veille concerts. Chaque semaine ([JOUR] à [HEURE]), prépare une newsletter web d'une seule page sur les concerts [STYLES, ex. rock et métal] à [VILLE].
+<div id="prbox" hidden><p class="prn">Copiez-le, remplacez les passages entre crochets par vos envies, et donnez-le à une IA capable de lire le web et de programmer une tâche chaque jour.</p><pre id="prtxt">Tu es mon assistant de veille concerts. Chaque jour (à [HEURE]), prépare une newsletter web d'une seule page sur les concerts [STYLES, ex. rock et métal] à [VILLE].
 
 Mes goûts : [3 à 5 STYLES PRÉCIS] et des groupes comme [5 À 10 GROUPES QUE J'AIME]. Mon festival de référence : [UN FESTIVAL]. Ne garde que ces styles, rien d'autre.
 
@@ -579,7 +579,7 @@ La page contient, dans cet ordre :
 7. Si je te donne un agenda perso [OÙ LE LIRE, ex. une note partagée] : une petite carte par concert ou festival où je vais, avec un badge « J'y vais ! » quand j'ai mes billets, sans codes de réservation ni prénoms.
 8. Une section « Et l'IA dans tout ça ? » : ce que tu as pu lire, ce qui t'a échappé, tes limites.
 
-Style : page sombre façon affiche de concert, une couleur par section, filtre « Les plus gros » par défaut, 4 éléments par section avec un bouton « Voir tout ». Garde une copie de chaque édition pour comparer d'une semaine à l'autre. N'invente jamais une date, un prix ou un horaire.</pre><button type="button" class="glbtn" id="prcopy">Copier le prompt</button></div></div>
+Style : page sombre façon affiche de concert, une couleur par section, filtre « Les plus gros » par défaut, 4 éléments par section avec un bouton « Voir tout ». Garde une copie de chaque édition pour comparer d'un jour à l'autre ; un concert reste marqué « Nouveau » pendant 10 jours. N'invente jamais une date, un prix ou un horaire.</pre><button type="button" class="glbtn" id="prcopy">Copier le prompt</button></div></div>
 </div>
 </section>
 </main>
@@ -686,8 +686,8 @@ document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<ar
 const TIX=[['2027-02-15','Electric Callboy'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
 // Nouveautés depuis l’édition précédente : [date de début, nom du groupe ou du festival]
-const NEWK=[['2027-03-03','Cult of Luna'],['2027-03-09','Graveyard'],['2027-03-13','The Dead Daisies'],['2027-12-05','Heilung'],['2027-07-01',"Plane'R Fest"],['2027-08-11','Leyendas del Rock'],['2027-09-01','Muscadeath Festival'],['2027-09-01','Raismes Fest']];
-const hasN=(d,s)=>NEWK.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
+const NEWK=[['2027-03-03','Cult of Luna','2026-12-15'],['2027-03-09','Graveyard','2026-12-15'],['2027-03-13','The Dead Daisies','2026-12-15'],['2027-12-05','Heilung','2026-12-15'],['2027-07-01',"Plane'R Fest",'2026-12-15'],['2027-08-11','Leyendas del Rock','2026-12-15'],['2027-09-01','Muscadeath Festival','2026-12-15'],['2027-09-01','Raismes Fest','2026-12-15']];
+const NEWD=10;const hasN=(d,s)=>NEWK.some(([a,b,f])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase())&&(!f||(Date.now()-Date.parse(f+'T00:00:00'))/864e5<NEWD));
 const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
 const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
