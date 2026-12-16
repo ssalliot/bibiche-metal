@@ -25,23 +25,23 @@ const RED = '#e3261b';
 const lbl = n => n == 5 ? 'Coup de cœur probable' : n == 4 ? 'Très proche de vos goûts' : n == 3 ? 'À écouter' : 'Découverte';
 const btn = (href, label) => href ? `<a href="${esc(href)}" style="display:inline-block;padding:11px 16px;background-color:#141210;border:1px solid #3a3430;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;font-family:${B};margin:0 8px 0 0">${label}</a>` : '';
 const nouveau = `<span style="display:inline-block;background-color:#efe6d4;color:#111111;font-size:11px;font-weight:700;padding:3px 8px;font-family:${B};vertical-align:middle;letter-spacing:.03em">NOUVEAU</span>`;
-const row = (c, ct, d, dLabel, title, sub, desc, btns, score) => { const [j, n, m] = fd(d);
+const row = (c, ct, d, dLabel, title, sub, desc, btns, score, href) => { const [j, n, m] = fd(d);
   const sc = score ? (score >= 4 ? `<div style="margin-bottom:6px"><span style="display:inline-block;background-color:${RED};color:#ffffff;font-size:13px;font-weight:700;padding:3px 8px;font-family:${B}">${score}/5 · ${lbl(score)}</span></div>` : `<div style="margin-bottom:4px;color:${RED};font-size:13px;font-weight:700;font-family:${B}">${score}/5 · ${lbl(score)}</div>`) : '';
   return `
-<tr><td style="padding:0 0 10px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${ct}" style="background-color:${ct};border-left:6px solid ${c}">
+<tr data-row="1" data-href="${esc(href || '')}"><td style="padding:0 0 10px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${ct}" style="background-color:${ct};border-left:6px solid ${c}">
 <tr><td width="62" valign="top" style="padding:18px 0 16px 16px;color:#ffffff;font-family:${H}"><div style="font-size:32px;line-height:1;font-family:${H}">${dLabel || n}</div><div style="font-size:15px;line-height:1.1;color:#cfc6b8;margin-top:3px;font-family:${H}">${j} ${m}</div></td>
 <td valign="top" style="padding:16px 16px 16px 10px;font-family:${B}">${sc}<div style="font-size:17px;font-weight:700;color:#ffffff;line-height:1.3">${esc(title)} ${nouveau}</div>
 <div style="font-size:14px;color:#bdb3a6;margin-top:4px">${esc(sub)}</div>${desc ? `<div style="font-size:15px;color:#d8d0c4;margin-top:10px;line-height:1.5">${esc(desc)}</div>` : ''}
 <div style="margin-top:14px">${btns}</div></td></tr></table></td></tr>`; };
 const section = (id, c, bg, kick, h, rows) => rows.length ? `
-<tr><td bgcolor="${c}" style="background-color:${c};height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
+<tr data-sec="${id}"><td bgcolor="${c}" style="background-color:${c};height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
 <tr><td bgcolor="${bg}" style="background-color:${bg};padding:30px 20px 22px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding-bottom:14px"><span style="display:inline-block;background-color:${c};color:#111111;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;font-family:${B}">${kick}</span>
 <div style="font-size:34px;line-height:1.1;color:${c};margin-top:10px;font-family:${H}"><a href="${SITE}#${id}" style="color:${c};text-decoration:none;font-family:${H}">${h}</a></div></td></tr>${rows.join('')}</table></td></tr>` : '';
 const yt = q => q ? btn('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '▶ Écouter') : '';
-const r10 = W.filter(g => isNew(g.d, g.a)).map(g => row(RED, '#1c0605', g.d, '', g.a, `${g.v}${g.t ? ' · ' + g.t : ''}${g.p ? ' · ' + g.p : ''}`, g.x, yt(g.q) + btn(g.u, 'Infos'), g.s));
-const r12 = Y.filter(y => isNew(y[0], y[1])).map(y => row('#4aa3df', '#07131f', y[0], '', y[1], `${y[2]} · ${y[5]}`, '', yt(y[1] + ' live') + btn(y[6], 'Billets')));
-const rfe = FE.filter(f => isNew(f[1], f[0])).map(f => row('#a78bfa', '#140d26', f[1], '', f[0], `${f[2]} · ${f[3]}, ${f[4]}`, f[7] ? 'Avec ' + f[7] : '', btn(f[8], 'Infos') + btn(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[3] + ', ' + f[4])}`, 'Maps')));
+const r10 = W.filter(g => isNew(g.d, g.a)).map(g => row(RED, '#1c0605', g.d, '', g.a, `${g.v}${g.t ? ' · ' + g.t : ''}${g.p ? ' · ' + g.p : ''}`, g.x, yt(g.q) + btn(g.u, 'Infos'), g.s, g.u));
+const r12 = Y.filter(y => isNew(y[0], y[1])).map(y => row('#4aa3df', '#07131f', y[0], '', y[1], `${y[2]} · ${y[5]}`, '', yt(y[1] + ' live') + btn(y[6], 'Billets'), 0, y[6]));
+const rfe = FE.filter(f => isNew(f[1], f[0])).map(f => row('#a78bfa', '#140d26', f[1], '', f[0], `${f[2]} · ${f[3]}, ${f[4]}`, f[7] ? 'Avec ' + f[7] : '', btn(f[8], 'Infos') + btn(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f[3] + ', ' + f[4])}`, 'Maps'), 0, f[8]));
 const n = r10.length + r12.length + rfe.length;
 const card = (c, top, num, bot, id) => `<td width="33%" valign="top" style="padding:0 4px"><a href="${SITE}#${id}" style="text-decoration:none"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${c}" style="background-color:${c}"><tr><td style="padding:10px 10px 8px;color:#111111;font-family:${H}"><div style="font-size:15px;line-height:1;white-space:nowrap;font-family:${H}">${top}</div><div style="font-size:58px;line-height:1.05;text-align:center;font-family:${H}">${num}</div><div style="font-size:15px;line-height:1;text-align:right;font-family:${H}">${bot}</div></td></tr></table></a></td>`;
 const pl = k => k > 1 ? 'S' : '';
