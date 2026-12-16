@@ -473,12 +473,12 @@ footer p{max-width:80ch}
 </head>
 <body>
 <header><img src="banniere-4.jpg" alt="Bibiche Metal Newsletter, avec les Bibiches" width="1728" height="576">
-<div class="strip"><div class="wrap"><b>Édition n°4</b> · mardi 15 décembre 2026</div></div></header>
+<div class="strip"><div class="wrap"><b>Édition n°5</b> · mercredi 16 décembre 2026</div></div></header>
 
 <main class="wrap">
 <section class="edito" id="edito">
 <div class="edh"><h2>Édito</h2><div class="cd" id="cd"></div></div>
-<p>Ce soir, punk rock écossais gratuit avec <b>Gallus</b> au Supersonic. Demain, <b>Chelsea Wolfe</b> au Casino de Paris, puis <b>Mammoth</b>, le groupe de Wolfgang Van Halen, vendredi 18 au Bataclan, et le pagan metal d’<b>Arkona</b> avec Seth dimanche 20 à la Machine du Moulin Rouge. Ensuite, trêve de Noël. Nouveau depuis hier : <b>Heilung</b> au Zénith le 5 décembre 2027, <b>Cult of Luna</b> au Trianon, <b>Graveyard</b> avec Blues Pills et <b>The Dead Daisies</b> à l’Élysée Montmartre en mars, et quatre festivals de plus, dont <b>Leyendas del Rock</b> en Espagne avec Mercyful Fate et Saxon.</p>
+<p>Ce soir, <b>Chelsea Wolfe</b> au Casino de Paris pour du rock sombre et envoûtant. Vendredi 18, <b>Mammoth</b>, le groupe de Wolfgang Van Halen, au Bataclan, puis le pagan metal d’<b>Arkona</b> avec Seth dimanche 20 à la Machine du Moulin Rouge. Nouveau depuis hier : un plateau punk gratuit au Supersonic le 26 décembre avec <b>Kiss Cam</b> et la tournée d’adieu d’Over The Stars, et le <b>Reconstruction Tour</b> au Bataclan le 18 mai 2027 avec Pennywise et Descendents. Rien de neuf côté festivals depuis hier.</p>
 </section>
 <div class="top">
 <div class="heroes" id="hero"></div>
@@ -613,7 +613,6 @@ const VS={'Bataclan':'https://www.bataclan.fr/','Zénith':'https://le-zenith.com
 const vurl=v=>VS[v]||'https://www.google.com/search?q='+encodeURIComponent(v+' Paris programmation');
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const W=[
-{d:'2026-12-15',t:'19h',a:'Gallus • Billy Bonbon • Bloodsugar Pölitik',v:'Supersonic',p:'Gratuit',s:3,q:'Gallus band Marshall Records',u:'https://75.agendaculturel.fr/concert/gallus-o-billy-bonbon-o-bloodsugar-politik.html',x:'Gallus : punk rock écossais signé chez Marshall Records, énergie brute et gros son. Gratuit, une vraie bonne affaire.'},
 {d:'2026-12-16',t:'20h',a:'Chelsea Wolfe + A.A. Williams',v:'Casino de Paris',p:'',s:3,q:'Chelsea Wolfe live',u:'https://www.jds.fr/paris/concerts/rock/chelsea-wolfe-the-dark-world-tour-1617670_A',x:'Rock sombre entre doom, goth et folk, avec une voix envoûtante. Plus atmosphérique que métal, mais très intense.'},
 {d:'2026-12-16',t:'20h',a:'Veilleuses + Blue Mango + Cinna Peyghamy',v:'Cirque Électrique',p:'',s:2,q:'Veilleuses groupe',u:'https://www.cirque-electrique.com/events/veilleuses-release-fete-blue-mango-cinna-peyghamy',x:'Soirée de sortie d’album, entre rock, folk et noise.'},
 {d:'2026-12-17',t:'19h',a:'Tickles • Antimoine • May The Queen',v:'Supersonic',p:'Gratuit',s:2,q:'Tickles band bandcamp',u:'https://75.agendaculturel.fr/concert/tickles-o-antimoine.html',x:'Rock et post-punk nerveux. Gratuit.'},
@@ -623,6 +622,8 @@ const W=[
 {d:'2026-12-20',t:'18h',a:'Arkona + Seth + The Great Old Ones',v:'La Machine du Moulin Rouge',p:'33 €',s:4,q:'Arkona live',u:'https://75.agendaculturel.fr/concert/arkona-seth-et-the-great-old-ones.html',x:'Folk et pagan metal russe avec Arkona, plus deux poids lourds du black metal français. Épique : si vous aimez Amon Amarth, c’est pour vous.'},
 {d:'2026-12-21',t:'20h',a:'Tempête Sonore : Difference',v:'Cirque Électrique',p:'5 €',s:1,q:'Difference band post punk Paris',u:'https://75.agendaculturel.fr/concert/tempete-sonore-1.html',x:'Soirée new wave et post-punk dansante, avec expo de l’artiste Makasyte. Plus rock sombre que métal : pas trouvé d’écoute fiable du groupe.'}
 
+,
+{d:'2026-12-26',t:'19h',a:'Kiss Cam • Over The Stars • Panic Monster',v:'Supersonic',p:'Gratuit',s:2,q:'Kiss Cam punk Paris',u:'https://75.agendaculturel.fr/concert/kiss-cam-o-over-the-stars-o-panic-monster.html',x:'Punk rock français teinté de grunge (Kiss Cam, entre Distillers et Amyl and the Sniffers), la tournée d’adieu d’Over The Stars et du pop punk acoustique. Gratuit, happy hour de 19 h à 20 h.'}
 ];
 const Y=[
 ['2027-01-15','Floor Jansen','Bataclan',0,0,'métal symphonique','https://75.agendaculturel.fr/concert/floor-jansen-hytress-tour-2027.html'],
@@ -648,6 +649,7 @@ const Y=[
 ['2027-04-09','DragonForce','Bataclan',0,0,'power metal','https://75.agendaculturel.fr/concert/dragonforce.html'],
 ['2027-04-12','Ministry + Die Krupps','Bataclan',0,0,'métal indus','https://75.agendaculturel.fr/concert/ministry.html'],
 ['2027-04-26','Thirty Seconds to Mars','Accor Arena',0,0,'rock',''],
+['2027-05-18','Pennywise + Descendents + Endit + DFL','Bataclan',0,0,'punk rock','https://75.agendaculturel.fr/concert/reconstruction-tour.html'],
 ['2027-05-27','Greta Van Fleet','Adidas Arena',0,0,'hard rock 70s',''],
 ['2027-06-10','Fall Out Boy','Accor Arena',0,0,'pop punk',''],
 ['2027-06-15','Blink-182','Plenitude Arena, Nanterre',0,0,'punk rock','https://www.plenitudearena.com/evenement/blink-182/'],
@@ -686,7 +688,7 @@ document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<ar
 const TIX=[['2027-02-15','Electric Callboy'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
 // Nouveautés depuis l’édition précédente : [date de début, nom du groupe ou du festival]
-const NEWK=[['2027-03-03','Cult of Luna','2026-12-15'],['2027-03-09','Graveyard','2026-12-15'],['2027-03-13','The Dead Daisies','2026-12-15'],['2027-12-05','Heilung','2026-12-15'],['2027-07-01',"Plane'R Fest",'2026-12-15'],['2027-08-11','Leyendas del Rock','2026-12-15'],['2027-09-01','Muscadeath Festival','2026-12-15'],['2027-09-01','Raismes Fest','2026-12-15']];
+const NEWK=[['2027-03-03','Cult of Luna','2026-12-15'],['2027-03-09','Graveyard','2026-12-15'],['2027-03-13','The Dead Daisies','2026-12-15'],['2027-12-05','Heilung','2026-12-15'],['2027-07-01',"Plane'R Fest",'2026-12-15'],['2027-08-11','Leyendas del Rock','2026-12-15'],['2027-09-01','Muscadeath Festival','2026-12-15'],['2027-09-01','Raismes Fest','2026-12-15'],['2026-12-26','Kiss Cam','2026-12-16'],['2027-05-18','Pennywise','2026-12-16']];
 const NEWD=10;const hasN=(d,s)=>NEWK.some(([a,b,f])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase())&&(!f||(Date.now()-Date.parse(f+'T00:00:00'))/864e5<NEWD));
 const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
