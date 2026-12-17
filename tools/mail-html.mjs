@@ -49,7 +49,7 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   const strip = document.querySelector('header .strip .wrap'); if (strip) strip.insertAdjacentHTML('beforeend', ' · les nouveautés');
   const main = document.querySelector('main');
   // le pied de page de la page (« Dernière mise à jour ») reste tout en bas, après le bouton
-  main.insertAdjacentHTML('beforeend', `<div class="mr-foot"><a class="mr-btn" href="${SITE}">VOIR TOUT LE RADAR</a><p class="mr-sig">Metal Radar · rock et métal à Paris et en Europe · préparé par Claude 🤘</p></div>`);
+  main.insertAdjacentHTML('beforeend', `<div class="mr-foot"><a class="mr-btn" href="${SITE}">VOIR TOUT LE RADAR</a></div>`);
   // liens et images absolus, plus d'attributs d'événements
   document.querySelectorAll('[href]').forEach(e => e.setAttribute('href', new URL(e.getAttribute('href'), SITE).href));
   document.querySelectorAll('img[src]').forEach(e => { e.setAttribute('src', new URL(e.getAttribute('src'), SITE).href); e.removeAttribute('loading'); });
