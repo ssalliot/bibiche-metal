@@ -1,4 +1,4 @@
-# Bibiche Metal Newsletter
+# Metal Radar
 
 Agenda rock et métal des Bibiches : Paris, grosses dates, festivals européens. Mis à jour chaque jeudi.
 
