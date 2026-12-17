@@ -701,6 +701,14 @@ let HE=W.filter(g=>g.fb||g.s>=5);
 if(!HE.length)HE=[W.slice().sort((a,b)=>b.s-a.s)[0]];
 HE.sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1));
 document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<article class="hero"><span class="tag">${g.fb?"Un de vos groupes · "+esc(g.fb.join(", ")):lbl(g.s)}</span><h2>${esc(g.a)}</h2><div class="when">${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}${g.t?' · '+g.t:''} · ${esc(g.v)}</div><p>${esc(g.x)}</p><div class="btns">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" class="btn" href="${g.u}">Infos et billets</a></div></article>`}).join('');
+/* Prochain concert des Bibiches : remplace le Coup de cœur dans les 7 jours qui précèdent */
+{let P=[];try{P=JSON.parse(document.getElementById('persodata').textContent||'[]')}catch(e){}
+const n0=new Date();n0.setHours(0,0,0,0);const dd=s=>Math.round((new Date(s+'T00:00:00')-n0)/864e5);
+P=P.filter(x=>(x.t==='concert'||x.t==='fest')&&dd(x.d1||x.d0)>=0&&dd(x.d0)<=7).sort((a,b)=>a.d0<b.d0?-1:1);
+const x=P[0];if(x){const j=dd(x.d0);const D=new Date(x.d0+'T12:00:00');const tks=x.tk?[].concat(x.tk):[];
+const cd=j<=0?(x.t==='fest'&&dd(x.d1||x.d0)>0?'C’est en ce moment':'C’est ce soir'):j===1?'C’est demain':'Dans '+j+' jours';
+const bt=tks.map((u,k,A)=>`<a target="_blank" rel="noopener" class="btn" href="${esc(u)}">${A.length>1?'Billet '+(k+1):'Billets'}</a>`).join('');
+document.getElementById('hero').innerHTML=`<article class="hero"><span class="tag">Votre prochain ${x.t==='fest'?'festival':'concert'} · ${cd}</span><h2>${esc(x.ti)}</h2><div class="when">${x.d0===(x.d1||x.d0)?DAY[D.getDay()]+' '+D.getDate()+' '+MON[D.getMonth()]:esc(x.d)}${x.pl?' · '+esc(x.pl):''}</div>${x.sub?`<p>${esc(x.sub)}</p>`:''}<div class="btns">${icb(yt(x.yt||x.ti),spa((x.ar||x.ti).split(' • ')[0]),x.ar||x.ti)}${bt||(x.u?`<a target="_blank" rel="noopener" class="btn" href="${esc(x.u)}">Infos</a>`:'')}</div></article>`}}
 // Billets déjà achetés (lus dans la note Bibiche) : [date de début, nom du groupe ou du festival]
 const TIX=[['2027-02-15','Electric Callboy'],['2027-04-02','We Metal Fest'],['2027-04-03','We Metal Fest'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
