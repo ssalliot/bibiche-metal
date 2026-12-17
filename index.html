@@ -511,6 +511,7 @@ footer p{max-width:80ch}
 #perso .row .yb a.pbil{background-color:#2ecc71;border-color:#2ecc71;color:#06150c;font-weight:800}
 #perso .row .yb a.pbil:hover{background-color:#5fe39a}
 #perso .row small .tkb{margin-right:6px}
+#sgr .wc .tkb{margin:0 0 0 8px!important}
 </style>
 </head>
 <body>
@@ -855,7 +856,7 @@ else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));
 else if(ws==='nw'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>a.nw)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
-document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.t?TKB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
+document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris, en tournée en Europe ou dans un festival.`;
