@@ -569,10 +569,8 @@ body.nwmode #sperso{display:none!important}
 <section class="band" id="s10" style="--c:#e3261b">
 <div class="bh"><span class="kick">À côté de chez vous</span><h2>Les 10 prochains jours</h2><span class="cnt" id="c10"></span></div>
 <div class="filters" id="filters">
-<button data-f="big" aria-pressed="true">Top 4</button>
 <button data-f="all">Tout</button>
-<button data-f="we">Ce week-end</button>
-<button data-f="free">Gratuit</button>
+<button data-f="we" aria-pressed="true">Ce week-end</button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="list clip" id="week"></div>
@@ -628,7 +626,7 @@ body.nwmode #sperso{display:none!important}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 14 h 41, générée en quelques minutes.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 14 h 43, générée en quelques minutes.</p></div></footer>
 
 
 <script>
@@ -753,7 +751,7 @@ const TKB='<span class="tkb">J’y vais !</span>';
 const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} déc.</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${esc(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Infos</a></div></article>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
-let cur='big';
+let cur='we';
 const render=()=>{document.getElementById('week').innerHTML=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).slice(0,cur==='big'?4:99).map(card).join('');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;render()});
 render();
