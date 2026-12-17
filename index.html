@@ -512,6 +512,9 @@ footer p{max-width:80ch}
 #perso .row .yb a.pbil:hover{background-color:#5fe39a}
 #perso .row small .tkb{margin-right:6px}
 #sgr .wc .tkb{margin:0 0 0 8px!important}
+.gdb small .tkb{margin:0 0 0 8px;font-size:10.5px;padding:2px 5px;vertical-align:1px}
+.gdb.on.tk{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.45);border-left-color:#2ecc71}
+.gdb.on.tk small{color:#7fe0a8}.gdb.on.tk:hover{background:rgba(46,204,113,.26)}
 </style>
 </head>
 <body>
@@ -866,9 +869,9 @@ const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';const gs=document.querySelector('#sgr .gsub');if(gs)gs.textContent='Toutes les dates de vos '+FAV.length+' groupes, à Paris, en tournée et dans les festivals d’Europe.';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
 {const MO=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];const L=FAV.slice().sort((a,b)=>a.localeCompare(b,'fr'));const ok=L.filter(b=>AP[b]).length;
 document.getElementById('gdt').textContent=FAV.length+' groupes';document.getElementById('gds').innerHTML=`<b>${ok}</b> avec des dates annoncées · <span>${FAV.length-ok}</span> sans date pour l’instant`;
-const nx=b=>{const a=AP[b][0];const x=dt(a.d);return `${AP[b].length>1?AP[b].length+' dates · ':''}${x.getDate()} ${MO[x.getMonth()]}, ${a.eu?esc(a.ci):a.fe?'festival':'Paris'}`};
+const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annoncée')};const go=b=>AP[b].some(a=>a.t);
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
-document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>AP[b]?`<button type="button" class="gdb on" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`).join('')}</div></div>`).join('');
+document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`).join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdb').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdb')].some(e=>!e.hidden))});
 document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.querySelector('b')&&r.querySelector('b').textContent===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
