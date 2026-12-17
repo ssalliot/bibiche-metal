@@ -3,11 +3,13 @@
 // (grilles, couleurs, polices Anton/Inter) -> large sur ordinateur, empilé sur iPhone, texte vivant, mode sombre conservé
 // grâce à <meta name="color-scheme">. Envoi par SMTP (tools/envoi-mail.mjs) : aucun nettoyage du HTML par Gmail.
 // Contenu (Seb, 17/12) : pas d'édito ; sections rouge, bleue, violette, orange toujours présentes, avec seulement les
-// cartes apparues ce jour-là (sinon « Rien de nouveau aujourd'hui ») ; l'anecdote et l'objet du jour ; « Dernière mise à jour » tout en bas.
+// cartes apparues ce jour-là, chaque section seulement si elle en a ; sans bandeau d'édition ni grands titres (petit libellé seul) ;
+// pas de statistiques, ni anecdote ni objet ; « Date de génération du mail » (date, heure, durée) tout en bas.
 // Usage: node mail-html.mjs <dossier du site> <outdir> [AAAA-MM-JJ]  ->  <outdir>/final.html, texte.txt, attachments.json ([])
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+const T0 = Date.now();
 const [,, site, outdir, dayArg] = process.argv;
 const SITE = 'https://ssalliot.github.io/metal-radar/';
 const day = dayArg || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
@@ -47,7 +49,10 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   }
   // tout ce qui est encore masqué disparaît (le mail n'a pas de JavaScript)
   [...document.body.querySelectorAll('*')].reverse().forEach(e => { if (e.isConnected && getComputedStyle(e).display === 'none') e.remove(); });
-  const strip = document.querySelector('header .strip .wrap'); if (strip) strip.insertAdjacentHTML('beforeend', ' · les nouveautés');
+  // pas de bandeau rouge d'édition, pas de grand titre : seul le petit libellé de chaque section reste (Seb, 17/12)
+  document.querySelectorAll('header .strip, main section .bh h2').forEach(kill);
+  // pied : date de génération du mail, remplie à la fin (date, heure, durée)
+  const gt = document.getElementById('gentime'); if (gt) gt.innerHTML = '@@GENTIME@@';
   const main = document.querySelector('main');
   // le pied de page de la page (« Dernière mise à jour ») reste tout en bas, après le bouton
   main.insertAdjacentHTML('beforeend', `<div class="mr-foot"><a class="mr-btn" href="${SITE}">VOIR TOUT LE RADAR</a></div>`);
@@ -60,6 +65,12 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   return { css, body: document.body.innerHTML, bodyClass: document.body.className, counts, texts };
 }, { SECS, fresh, SITE });
 await b.close();
+const now = new Date();
+const quand = now.toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  + ' à ' + now.toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ');
+const sec = Math.max(1, Math.round((Date.now() - T0) / 1000));
+const duree = sec < 60 ? `${sec} seconde${sec > 1 ? 's' : ''}` : `${Math.floor(sec / 60)} min ${String(sec % 60).padStart(2, '0')} s`;
+out.body = out.body.replace('@@GENTIME@@', `<b>Date de génération du mail :</b> ${quand}, généré en ${duree}.`);
 const n = Object.values(out.counts).reduce((a, c) => a + c, 0);
 const extra = `
 :root{color-scheme:dark only;supported-color-schemes:dark}
