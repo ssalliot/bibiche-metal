@@ -553,12 +553,12 @@ footer p{max-width:80ch}
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
 <section class="band" id="sgr" style="--c:#f39a2b">
-<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><p class="gsub">Toutes les dates de vos 115 groupes, à Paris et dans les festivals d’Europe.</p></div>
+<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><p class="gsub">Toutes les dates de vos 115 groupes, à Paris, en tournée et dans les festivals d’Europe.</p></div>
 <div class="gact"><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button></div></div>
 <div id="gbody" hidden>
 <p class="lead" id="wcount"></p>
 <div class="filters" id="wsort">
-<button data-s="date">Tout</button>
+<button data-s="date">Europe</button>
 <button data-s="fr">France</button>
 <button data-s="paris" aria-pressed="true">Paris</button>
 <button data-s="fest">En festival</button>
@@ -824,7 +824,7 @@ const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
 let ws='paris';
 const wf=a=>ws==='paris'?!a.fe&&!a.eu:ws==='fr'?(a.c||'France')==='France':ws==='fest'?!!a.fe:ws==='nw'?!!a.nw:true;
-const wrender=()=>{const l=seen.slice();if(ws==='fr'||ws==='fest'){l.splice(0,l.length,...l.filter(b=>AP[b].some(wf)));const fp=b=>AP[b].find(wf).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}else 
+const wrender=()=>{const l=seen.slice();if(ws==='fr'||ws==='fest'||ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(wf)));const fp=b=>AP[b].find(wf).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}else 
 if(ws==='date')l.sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.localeCompare(b));
 else if(ws==='km')l.sort((a,b)=>near(a)-near(b)||(first(a)<first(b)?-1:1));
 else if(ws==='nb')l.sort((a,b)=>AP[b].length-AP[a].length||a.localeCompare(b));
@@ -832,14 +832,14 @@ else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));
 else if(ws==='nw'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>a.nw)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
-document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.t?TKB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
+document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.t?TKB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris, en tournée en Europe ou dans un festival.`;
 wrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
-document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';const gs=document.querySelector('#sgr .gsub');if(gs)gs.textContent='Toutes les dates de vos '+FAV.length+' groupes, à Paris et dans les festivals d’Europe.';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
+document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';const gs=document.querySelector('#sgr .gsub');if(gs)gs.textContent='Toutes les dates de vos '+FAV.length+' groupes, à Paris, en tournée et dans les festivals d’Europe.';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
 document.getElementById('gdc').innerHTML=`<p class="gleg"><i class="gok">●</i> des dates trouvées (${FAV.length-rest.length}) · <i class="gno">●</i> rien trouvé (${rest.length})</p><div class="gchips">${FAV.slice().sort((a,b)=>a.localeCompare(b)).map(b=>`<span class="${AP[b]?'gok':'gno'}">${esc(b)}</span>`).join('')}</div>`;
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','')});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
