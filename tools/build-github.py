@@ -23,4 +23,5 @@ def f(m):
         return tag
     return tag.replace('<a ', '<a target="_blank" rel="noopener" ', 1)
 t = re.sub(r'<a\s[^>]*>', f, t)
+t = t.replace('<a class="gsl', '<a target="_blank" class="gsl')
 open(out, 'w').write(t)
