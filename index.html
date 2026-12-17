@@ -516,6 +516,14 @@ footer p{max-width:80ch}
 .gdb.on.tk{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.45);border-left-color:#2ecc71}
 .gdb.on.tk small{color:#7fe0a8}.gdb.on.tk:hover{background:rgba(46,204,113,.26)}
 #watch .wn{font-weight:600;color:#f39a2b}
+#sia .anec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){#sia .anec{grid-template-columns:minmax(0,1fr)}}
+#sia .anx h3{margin:0 0 10px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.05;color:#fff}
+#sia .anx p{font-size:17px;line-height:1.6;color:#ece6d8;margin:0 0 16px;max-width:62ch}
+#sia .dessin{margin:0;background:#f3ead6;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#sia .dessin figcaption{background:#1b1714;color:#e8c547;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px}
+#sia .dessin svg{display:block;width:100%;height:auto}
+#sia .anx .gen{font-size:12.5px;padding:4px 10px;color:#bfb8a8}
 </style>
 </head>
 <body>
@@ -596,37 +604,39 @@ footer p{max-width:80ch}
 </section>
 
 <dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><input type="search" id="gdq" placeholder="Chercher un groupe…" autocomplete="off"><div id="gdc"></div></dialog>
-<section class="band" id="sia" style="--c:#c9ced6">
-<div class="bh"><span class="kick">Coulisses</span><h2>Newsletter générée par IA…</h2></div>
-<div class="ia">
-<p>Cette page est entièrement préparée par une IA. Chaque jour vers 16 h, elle fait à votre place la tournée des salles : elle lit une trentaine de sites de salles et d’agendas, ne garde que le rock et le métal, vérifie la réputation de chaque groupe, note les affiches selon vos goûts et met à jour vos 115 groupes, les festivals d’Europe et votre agenda, en quelques minutes. Quand il y a du neuf, elle vous envoie aussi un mail avec les nouveautés.</p>
-<p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 13 h 09, générée en une heure environ (recherche des tournées des 115 groupes).</p>
-<p>Elle n’est pas infaillible : quelques salles lui échappent (pages Facebook, sites qui bloquent les robots), et les horaires comme les prix sont à revérifier avant de réserver.</p>
-<details><summary>Voir le détail</summary>
-<p><b>Ce qui a été lu.</b> Les sites de vos salles quand ils répondent (Bataclan, Supersonic, Petit Bain, Trabendo, Boule Noire, Cigale, Machine du Moulin Rouge, Zénith, Accor Arena, Elysée Montmartre, Trianon, Cirque Électrique et d'autres), plus l'Agenda Culturel (rubrique métal), JDS, Offi, Songkick, Shotgun, Sortir à Paris et Concerts50.</p>
-<p><b>Ce qui manque encore.</b> Les petites salles qui n'ont qu'une page Facebook sont rattrapées autant que possible par d'autres sources : la Maroquinerie et la Mécanique Ondulatoire via l'Agenda Culturel, le QG Oberkampf via l'Agenda Culturel, Shotgun et Songkick, le Truskel et l'Olympic Café via Songkick. Le Punk Paradise n'annonce ses concerts que sur Facebook et Instagram, il reste donc invisible. Les sites du Gibus, du Cavern, du Klub et de L'International refusent la lecture automatique. Ticketmaster bloque les robots, mais ses grosses dates figurent dans les agendas utilisés. Les horaires sont ceux annoncés par les salles, à revérifier avant de partir.</p>
-<p><b>Votre agenda.</b> Chaque matin, un raccourci sur votre Mac envoie la note « Bibiches » dans un dépôt privé ; la mise à jour du jour la relit et en fait des cartes de vos concerts et festivals. Les codes de réservation, les prénoms et ce qui touche à la santé ne sont jamais publiés.</p>
-<p><b>Comment les notes sont données.</b> Chaque affiche est comparée à vos 115 groupes suivis et à l’esprit Hellfest : 5/5 pour un incontournable, 4/5 très proche de vos goûts, 2 ou 3/5 pour une découverte. Quand un petit groupe n’a presque rien en ligne, la fiche le dit au lieu d’inventer.</p>
-<p><b>Ce que l’IA ne fait pas.</b> Elle n’achète pas de billets, ne lit ni Facebook ni Instagram, et ne vérifie pas en direct si un concert est complet. Les distances des festivals sont calculées « à vol d’oiseau » depuis Paris.</p>
-</details>
-<div class="pr"><button type="button" class="glbtn" id="prbtn" aria-expanded="false">Voir le prompt qui fabrique cette newsletter</button>
-<div id="prbox" hidden><p class="prn">Copiez-le, remplacez les passages entre crochets par vos envies, et donnez-le à une IA capable de lire le web et de programmer une tâche chaque jour.</p><pre id="prtxt">Tu es mon assistant de veille concerts. Chaque jour (à [HEURE]), prépare une newsletter web d'une seule page sur les concerts [STYLES, ex. rock et métal] à [VILLE].
-
-Mes goûts : [3 à 5 STYLES PRÉCIS] et des groupes comme [5 À 10 GROUPES QUE J'AIME]. Mon festival de référence : [UN FESTIVAL]. Ne garde que ces styles, rien d'autre.
-
-Sources à lire : les sites de ces salles [LISTE DE SALLES AVEC LEURS ADRESSES WEB], plus les grands agendas de concerts de la ville. Ne te limite pas à mes groupes : propose aussi des découvertes.
-
-La page contient, dans cet ordre :
-1. Un édito de 4 à 5 lignes : les concerts à ne pas rater bientôt, et ce qui a changé depuis la veille.
-2. Le coup de cœur probable des prochains jours, en grand.
-3. Les 10 prochains jours : chaque concert avec date, heure, salle, prix, une note de 1 à 5 selon mes goûts, une phrase de description honnête (dis-le si tu n'as pas pu vérifier un groupe), des boutons YouTube et Spotify et un bouton Infos.
-4. Les grosses dates sur 12 mois, avec lien vers la billetterie.
-5. Mes groupes suivis [LISTE DE MES GROUPES] : où ils jouent bientôt, et la liste de ceux pour qui tu n'as rien trouvé.
-6. Les festivals de ma région ou d'Europe : dates, lieu, pays, distance depuis [VILLE], têtes d'affiche, liens Infos et Maps, et une carte.
-7. Si je te donne un agenda perso [OÙ LE LIRE, ex. une note partagée] : une petite carte par concert ou festival où je vais, avec un badge « J'y vais ! » quand j'ai mes billets, sans codes de réservation ni prénoms.
-8. Une section « Et l'IA dans tout ça ? » : ce que tu as pu lire, ce qui t'a échappé, tes limites.
-
-Style : page sombre façon affiche de concert, une couleur par section, filtre « Les plus gros » par défaut, 4 éléments par section avec un bouton « Voir tout ». Garde une copie de chaque édition pour comparer d'un jour à l'autre ; un concert reste marqué « Nouveau » pendant 10 jours. N'invente jamais une date, un prix ou un horaire.</pre><button type="button" class="glbtn" id="prcopy">Copier le prompt</button></div></div>
+<section class="band" id="sia" style="--c:#e8c547">
+<div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote du jour</h2></div>
+<div class="anec">
+<div class="anx"><h3 id="anech">Ozzy Osbourne et la chauve-souris</h3>
+<p id="anect">Le 20 janvier 1982, à Des Moines (Iowa), un fan lance une chauve-souris sur la scène d’Ozzy Osbourne. Persuadé que c’est un jouet en caoutchouc, Ozzy l’attrape et lui croque la tête devant la salle. Elle était bien réelle : le soir même, il part à l’hôpital pour une série de piqûres contre la rage. En 2019, il a même vendu une peluche de chauve-souris à la tête détachable.</p>
+<p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 13 h 11, générée en quelques minutes.</p></div>
+<figure class="dessin"><figcaption>Le dessin du jour</figcaption><svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un escargot chevelu fait du headbang devant un ampli, sous-titre : le doom metal, ça se joue lentement">
+<rect width="640" height="360" fill="#f3ead6"/>
+<g fill="#1b1714">
+<rect x="470" y="150" width="120" height="150" rx="8"/>
+</g>
+<rect x="482" y="162" width="96" height="104" rx="6" fill="#3a332c"/>
+<g fill="none" stroke="#5a5048" stroke-width="3"><circle cx="530" cy="214" r="38"/><circle cx="530" cy="214" r="22"/></g>
+<circle cx="530" cy="214" r="9" fill="#5a5048"/>
+<g fill="#d9cdb4"><circle cx="492" cy="282" r="4"/><circle cx="508" cy="282" r="4"/><circle cx="524" cy="282" r="4"/></g>
+<text x="530" y="140" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" fill="#1b1714">VOLUME 11</text>
+<g stroke="#1b1714" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M440 170 q14 -10 0 -20"/><path d="M452 182 q22 -18 0 -38"/><path d="M464 194 q30 -26 0 -56"/>
+</g>
+<path d="M90 300 Q80 300 80 290 L80 280 Q80 268 96 268 L330 268 Q352 268 352 284 L352 290 Q352 300 340 300 Z" fill="#b9a27a" stroke="#1b1714" stroke-width="4"/>
+<circle cx="200" cy="215" r="70" fill="#c9733a" stroke="#1b1714" stroke-width="5"/>
+<path d="M200 215 m0 -50 a50 50 0 1 1 -1 0 M200 215 m0 -30 a30 30 0 1 1 -1 0 M200 215 m0 -12 a12 12 0 1 1 -1 0" fill="none" stroke="#1b1714" stroke-width="4"/>
+<g transform="rotate(-28 330 250)">
+<path d="M300 270 Q300 200 330 180 Q360 170 372 196 Q384 230 360 270 Z" fill="#b9a27a" stroke="#1b1714" stroke-width="4"/>
+<path d="M318 190 Q290 230 300 300 M328 184 Q305 240 318 312 M340 180 Q330 240 340 318 M352 182 Q360 240 362 314 M362 188 Q384 236 380 300" fill="none" stroke="#1b1714" stroke-width="7" stroke-linecap="round"/>
+<line x1="334" y1="180" x2="324" y2="140" stroke="#1b1714" stroke-width="4"/><line x1="354" y1="182" x2="366" y2="142" stroke="#1b1714" stroke-width="4"/>
+<circle cx="324" cy="136" r="8" fill="#fff" stroke="#1b1714" stroke-width="4"/><circle cx="366" cy="138" r="8" fill="#fff" stroke="#1b1714" stroke-width="4"/>
+<circle cx="326" cy="137" r="3" fill="#1b1714"/><circle cx="364" cy="139" r="3" fill="#1b1714"/>
+</g>
+<g stroke="#e3261b" stroke-width="5" stroke-linecap="round" fill="none"><path d="M378 92 l10 -14"/><path d="M396 104 l16 -8"/><path d="M360 86 l0 -16"/></g>
+<text x="40" y="60" font-family="Anton,Impact,sans-serif" font-size="34" fill="#1b1714">HEADBANG EN COURS…</text>
+<text x="320" y="340" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="700" fill="#1b1714">Le doom metal, ça se joue lentement.</text>
+</svg></figure>
 </div>
 </section>
 </main>
