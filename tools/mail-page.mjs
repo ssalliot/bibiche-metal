@@ -51,6 +51,9 @@ const res = await p.evaluate(({ SECS, fresh, SITE }) => {
   const f = document.createElement('div');
   f.innerHTML = `<div style="text-align:center;padding:34px 20px 16px"><a href="${SITE}" style="display:inline-block;padding:16px 28px;background:#f39a2b;color:#111;font:400 24px Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.02em">VOIR TOUT LE RADAR</a></div><div style="text-align:center;padding:0 20px 28px;font:12px Inter,Arial,sans-serif;color:#8a8278">Metal Radar · rock et métal à Paris et en Europe · préparé par Claude 🤘</div>`;
   document.querySelector('main').appendChild(f);
+  // « Dernière mise à jour » : tout en bas du mail (Seb, 17/12)
+  const maj = [...document.querySelectorAll('main *')].filter(e => /^Dernière mise à jour/.test((e.innerText || '').trim()) && e.offsetParent !== null).sort((a, c) => a.innerText.length - c.innerText.length)[0];
+  if (maj) { const box = maj.closest('p,div') || maj; const w = document.createElement('div'); w.style.cssText = 'display:flex;justify-content:center;padding:0 20px 30px'; box.style.cssText += ';border:1px solid #4a4440;border-radius:999px;padding:8px 16px;font:13px/1.4 Inter,Arial,sans-serif;color:#bdb3a6;text-align:center;max-width:440px;margin:0'; w.appendChild(box); f.appendChild(w); }
   document.querySelectorAll('footer').forEach(hide);
   return { counts, texts };
 }, { SECS, fresh, SITE });
