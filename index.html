@@ -559,8 +559,7 @@ footer p{max-width:80ch}
 <section class="band alt" id="s12" style="--c:#4aa3df">
 <div class="bh"><span class="kick">À réserver</span><h2>Les grandes salles parisiennes sur 12 mois</h2><span class="cnt" id="c12"></span></div>
 <div class="filters" id="ysort">
-<button data-s="big" aria-pressed="true">Les plus gros</button>
-<button data-s="all">Tout</button>
+<button data-s="all" aria-pressed="true">Tout</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="year clip" id="year"></div>
@@ -763,7 +762,7 @@ render();
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
 const ARENA=new Set(['Accor Arena','Zénith','Adidas Arena','Plenitude Arena, Nanterre','La Seine Musicale']);
 Y.forEach(r=>{r[3]=names(r[1]).some(isF)?1:0});
-let ys='big';
+let ys='all';
 const yrender=()=>{const by={};Y.filter(r=>ys==='nw'?hasN(r[0],r[1]):ys==='all'||r[3]||ARENA.has(r[2])).forEach(r=>{const m=dt(r[0]).getMonth();(by[m]=by[m]||[]).push(r)});
 document.getElementById('year').innerHTML=`<div class="rows">`+Object.keys(by).map(Number).sort((a,b)=>a-b).map(m=>`${by[m].map(r=>`<div class="row${hasT(r[0],r[1])?' tk':''}" data-f="${r[3]?1:''}"><span class="n">${dt(r[0]).getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}</i></span><div><b>${esc(r[1])}</b><small>${hasN(r[0],r[1])?NWB:''}${hasT(r[0],r[1])?TKB:''}${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb">${icb(yt(r[1].split(' + ')[0]+' live'),r[1].split(' + ')[0],r[1])}<a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets 2027'))}">Billets</a></span></div>`).join('')}`).join('')+`</div>`;
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ys))};
