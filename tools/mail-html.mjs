@@ -42,9 +42,8 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
       if (fresh.some(name => t.includes(name))) { n++; texts.push(r.innerText.replace(/\s+/g, ' ').trim()); } else kill(r);
     }
     counts[id] = n;
-    // violet : seulement s'il y a des nouveautés
-    if (!n && id === 'festivals') { kill(s); continue; }
-    if (!n) { const box = s.querySelector('.bh') || s.querySelector('h2')?.parentElement || s; box.insertAdjacentHTML('beforeend', '<p class="mr-none">Rien de nouveau aujourd’hui.</p>'); }
+    // une section n'apparaît que si elle a des nouveautés
+    if (!n) { kill(s); continue; }
   }
   // tout ce qui est encore masqué disparaît (le mail n'a pas de JavaScript)
   [...document.body.querySelectorAll('*')].reverse().forEach(e => { if (e.isConnected && getComputedStyle(e).display === 'none') e.remove(); });

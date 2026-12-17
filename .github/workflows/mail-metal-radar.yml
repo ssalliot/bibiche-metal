@@ -1,4 +1,4 @@
-# Mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette (si nouveautés), orange filtrées sur les nouveautés du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
+# Mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette, orange, chacune seulement si elle a des nouveautés du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
 # Déclenché quand la mise à jour quotidienne pousse mail/envoi.json ({"day":"AAAA-MM-JJ","test":false,...}),
 # ou à la main depuis l'onglet Actions. Secrets requis : GMAIL_USER (adresse Gmail) et GMAIL_APP_PASSWORD (mot de passe d'application).
 name: Mail Metal Radar
