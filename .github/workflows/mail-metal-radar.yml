@@ -1,0 +1,56 @@
+# Mail « Metal Radar » des nouveautés, envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
+# Déclenché quand la mise à jour quotidienne pousse mail/envoi.json ({"day":"AAAA-MM-JJ","test":false,...}),
+# ou à la main depuis l'onglet Actions. Secrets requis : GMAIL_USER (adresse Gmail) et GMAIL_APP_PASSWORD (mot de passe d'application).
+name: Mail Metal Radar
+on:
+  push:
+    paths: ['mail/envoi.json']
+  workflow_dispatch:
+    inputs:
+      day: { description: 'Jour AAAA-MM-JJ (vide = aujourd’hui à Paris)', required: false }
+      test: { description: 'Envoi de test (même sans nouveauté)', type: boolean, default: true }
+concurrency: { group: mail-metal-radar, cancel-in-progress: false }
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Jour et mode
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            DAY="${{ inputs.day }}"; TEST="${{ inputs.test }}"
+          else
+            DAY=$(node -e "console.log(JSON.parse(require('fs').readFileSync('mail/envoi.json','utf8')).day||'')")
+            TEST=$(node -e "console.log(!!JSON.parse(require('fs').readFileSync('mail/envoi.json','utf8')).test)")
+          fi
+          [ -z "$DAY" ] && DAY=$(TZ=Europe/Paris date +%F)
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"; echo "test=$TEST" >> "$GITHUB_OUTPUT"
+      - name: Nouveautés
+        id: g
+        run: |
+          OUT=$(node tools/mail-nouveautes.mjs index.html "$RUNNER_TEMP/mail.html" "${{ steps.p.outputs.day }}")
+          echo "$OUT"
+          echo "new=$(echo "$OUT" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).new))")" >> "$GITHUB_OUTPUT"
+      - name: Rien de nouveau
+        if: steps.g.outputs.new == '0' && steps.p.outputs.test != 'true'
+        run: echo "Aucune nouveauté, pas de mail."
+      - name: Outils
+        if: steps.g.outputs.new != '0' || steps.p.outputs.test == 'true'
+        run: |
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1 nodemailer@6 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Rendu et envoi
+        if: steps.g.outputs.new != '0' || steps.p.outputs.test == 'true'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NODE_PATH: ${{ runner.temp }}/node_modules
+        run: |
+          cp tools/mail-images.mjs tools/envoi-mail.mjs "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          node mail-images.mjs mail.html "$GITHUB_WORKSPACE/tools/banniere-mail.jpg" "$RUNNER_TEMP/mailimg"
+          node envoi-mail.mjs "$RUNNER_TEMP/mailimg" "${{ steps.g.outputs.new }}" ${{ steps.p.outputs.test == 'true' && 'test' || '' }}
