@@ -4,11 +4,11 @@ Usage: build-github.py MASTER OUT. Adds icon/manifest head tags and opens extern
 import re, sys
 src, out = sys.argv[1], sys.argv[2]
 t = open(src).read()
-HEAD = '''<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Bibiche">
+HEAD = '''<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<meta name="apple-mobile-web-app-title" content="Metal Radar">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
