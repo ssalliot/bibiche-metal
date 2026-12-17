@@ -36,7 +36,7 @@ const { H, secs, rows } = info;
 // bandes : [y0, y1, lien, alt]
 const bands = [];
 const firstSec = secs.length ? secs[0].y : H - 140;
-bands.push([0, firstSec, SITE, 'Bibiche Metal Newsletter. ' + info.ed]);
+bands.push([0, firstSec, SITE, 'Metal Radar. ' + info.ed]);
 let y = firstSec;
 const budget = MAXIMG - 2;
 rows.forEach((r, i) => {
@@ -44,7 +44,7 @@ rows.forEach((r, i) => {
   if (i < budget - 1 || (i === budget - 1 && rows.length === budget)) { bands.push([y, r.y1, r.href || SITE, r.text]); y = r.y1; }
   else if (last || i === rows.length - 1) { bands.push([y, r.y1, SITE + '#' + r.sec, 'Et d’autres nouveautés sur la page']); y = r.y1; }
 });
-bands.push([y, H, SITE, 'Voir toute la newsletter']);
+bands.push([y, H, SITE, 'Voir tout le radar']);
 const att = []; const trs = [];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 for (const [y0, y1, href, alt] of bands) {
@@ -61,6 +61,6 @@ const preheader = (html.match(/<div style="display:none;max-height:0;overflow:hi
 const final = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0"><div style="display:none;max-height:0;overflow:hidden">${preheader}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:0"><table role="presentation" width="${W}" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:${W}px;border-collapse:collapse">${trs.join('\n')}</table></td></tr></table></body></html>`;
 fs.writeFileSync(path.join(outdir, 'final.html'), final);
 fs.writeFileSync(path.join(outdir, 'attachments.json'), JSON.stringify(att));
-const txt = ['Bibiche Metal Newsletter : les nouveautés', '', info.ed, '', ...rows.map(r => '- ' + r.text + (r.href ? ' ' + r.href : '')), '', 'Toute la newsletter : ' + SITE].join('\n');
+const txt = ['Metal Radar : les nouveautés', '', info.ed, '', ...rows.map(r => '- ' + r.text + (r.href ? ' ' + r.href : '')), '', 'Tout le radar : ' + SITE].join('\n');
 fs.writeFileSync(path.join(outdir, 'texte.txt'), txt);
 console.log(JSON.stringify({ images: att.length, bytes: att.reduce((s, a) => s + fs.statSync(a.content.split(':').slice(2).join(':')).size, 0) }));
