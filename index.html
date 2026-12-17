@@ -515,6 +515,7 @@ footer p{max-width:80ch}
 .gdb small .tkb{margin:0 0 0 8px;font-size:10.5px;padding:2px 5px;vertical-align:1px}
 .gdb.on.tk{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.45);border-left-color:#2ecc71}
 .gdb.on.tk small{color:#7fe0a8}.gdb.on.tk:hover{background:rgba(46,204,113,.26)}
+#watch .wn{font-weight:600;color:#f39a2b}
 </style>
 </head>
 <body>
@@ -859,7 +860,7 @@ else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));
 else if(ws==='nw'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>a.nw)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
-document.getElementById('watch').innerHTML=l.map(b=>`<div class="ok"><b>${esc(b)}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}</a>`).join('')}</span></div>`).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
+document.getElementById('watch').innerHTML=l.map(b=>{const nd=AP[b].filter(wf).length;return `<div class="ok" data-b="${esc(b)}"><b>${esc(b)}${nd>4?` <span class="wn">(${nd})</span>`:''}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.nw?NWB:''}${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}</a>`).join('')}</span></div>`}).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
 document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris, en tournée en Europe ou dans un festival.`;
@@ -873,7 +874,7 @@ const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annon
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`).join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdb').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdb')].some(e=>!e.hidden))});
-document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.querySelector('b')&&r.querySelector('b').textContent===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
+document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 frender();
