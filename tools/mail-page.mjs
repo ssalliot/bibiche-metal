@@ -8,7 +8,7 @@ import fs from 'fs'; import path from 'path'; import crypto from 'crypto'; impor
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const [,, site, outdir, dayArg] = process.argv;
-const SITE = 'https://ssalliot.github.io/bibiche-metal/';
+const SITE = 'https://ssalliot.github.io/metal-radar/';
 const day = dayArg || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 fs.mkdirSync(outdir, { recursive: true });
 for (const f of fs.readdirSync(outdir)) if (/^m\d+\.jpg$/.test(f)) fs.unlinkSync(path.join(outdir, f));

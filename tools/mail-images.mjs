@@ -14,7 +14,7 @@ const [,, src, banner, outdir] = process.argv;
 fs.mkdirSync(outdir, { recursive: true });
 for (const f of fs.readdirSync(outdir)) if (/^m\d+\.jpg$/.test(f)) fs.unlinkSync(path.join(outdir, f));
 let html = fs.readFileSync(src, 'utf8');
-const SITE = 'https://ssalliot.github.io/bibiche-metal/';
+const SITE = 'https://ssalliot.github.io/metal-radar/';
 html = html.replace('cid:att0', 'file://' + path.resolve(banner))
   .replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></head>')
   .replace(/Anton,'Avenir Next Condensed',Impact,'Arial Narrow',sans-serif;font-weight:800/g, 'Anton,Impact,sans-serif;font-weight:400')

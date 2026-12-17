@@ -18,7 +18,7 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const MN = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const JN = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 const fd = d => { const x = new Date(d + 'T12:00:00'); return [JN[x.getDay()], x.getDate(), MN[x.getMonth()], x.getFullYear()]; };
-const SITE = 'https://ssalliot.github.io/bibiche-metal/';
+const SITE = 'https://ssalliot.github.io/metal-radar/';
 const H = "Anton,'Avenir Next Condensed',Impact,'Arial Narrow',sans-serif;font-weight:800";
 const B = "-apple-system,'Helvetica Neue',Inter,Helvetica,Arial,sans-serif";
 const RED = '#e3261b';

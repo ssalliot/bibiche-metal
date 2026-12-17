@@ -9,7 +9,7 @@ import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { crea
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const [,, site, outdir, dayArg] = process.argv;
-const SITE = 'https://ssalliot.github.io/bibiche-metal/';
+const SITE = 'https://ssalliot.github.io/metal-radar/';
 const day = dayArg || new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 fs.mkdirSync(outdir, { recursive: true });
 const src = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
