@@ -595,7 +595,7 @@ body.nwmode #sperso{display:none!important}
 <button data-s="date">Europe</button>
 <button data-s="fr">France</button>
 <button data-s="paris">Paris</button>
-<button data-s="big" aria-pressed="true">Les plus gros</button>
+<button data-s="big" aria-pressed="true">Top 10</button>
 <button data-s="nw" class="fnw" hidden>Nouveaux</button>
 </div>
 <div class="fest clip" id="fest"></div>
@@ -628,7 +628,7 @@ body.nwmode #sperso{display:none!important}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 14 h 40, générée en quelques minutes.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> jeudi 17 décembre 2026 à 14 h 41, générée en quelques minutes.</p></div></footer>
 
 
 <script>
@@ -649,7 +649,7 @@ const vic=v=>{const z=vsz(v);return ''};
 
 {
 const BIGB=new Set(['Metallica','Iron Maiden',"Guns N' Roses",'Foo Fighters','Slipknot','System of a Down','Korn','Pantera','Judas Priest','Mötley Crüe','Scorpions','Blink-182','Bring Me The Horizon','Evanescence','Gojira','Megadeth','Avenged Sevenfold','Limp Bizkit','Within Temptation','Sabaton','Volbeat','Electric Callboy','Faith No More','Alice Cooper','Marilyn Manson','Fall Out Boy','The Offspring','Papa Roach','Babymetal','Royal Blood','Airbourne','Queens of the Stone Age','Twenty One Pilots','Indochine','Shaka Ponk','The Prodigy','Tool','Bruce Dickinson','Bullet For My Valentine','The Smashing Pumpkins','Lynyrd Skynyrd','Europe','Helloween','Slash','Biffy Clyro','Green Day','Apocalyptica','Five Finger Death Punch']);
-const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Summer Breeze','Sweden Rock Festival','Nova Rock','Resurrection Fest','Copenhell','Brutal Assault','Leyendas del Rock']);
+const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Nova Rock','Summer Breeze','Copenhell','Resurrection Fest','Sweden Rock Festival']);
 const FAV=["Metallica", "Machine Head", "Guns N' Roses", "Ultra Vomit", "Shaka Ponk", "Indochine", "Limp Bizkit", "Twenty One Pilots", "Lofofora", "Last Train", "Biffy Clyro", "Pantera", "Iron Maiden", "Battle Beast", "Volbeat", "Ensiferum", "Epica", "Clutch", "System of a Down", "The Molotovs", "Amon Amarth", "Korn", "FFF", "Kid Kapichi", "Electric Callboy", "Megadeth", "Pleymo", "Papa Roach", "Sabaton", "Bring Me The Horizon", "Helloween", "The Offspring", "Accept", "Enhancer", "Watcha", "Mass Hysteria", "Alice Cooper", "The Pretty Reckless", "Sepultura", "Cavalera", "Anthrax", "Social Distortion", "Kublai Khan TX", "Cro-Mags", "Agnostic Front", "Kadavar", "Mastodon", "Slift", "Down", "Igorrr", "Deicide", "Napalm Death", "Lost in Kiev", "Avenged Sevenfold", "Tom Morello", "Foo Fighters", "Queens of the Stone Age", "Fear Factory", "Royal Blood", "The Prodigy", "Slipknot", "Babymetal", "Steel Panther", "Frank Carter & The Rattlesnakes", "Sex Pistols", "Body Count", "Biohazard", "Suicidal Tendencies", "Fu Manchu", "Mr. Bungle", "Destruction", "Cradle of Filth", "Sick of It All", "Slash", "Turnstile", "Blink-182", "Simple Plan", "Faith No More", "Primus", "Gojira", "Landmvrks", "Rise of the Northstar", "Mötley Crüe", "Marilyn Manson", "Judas Priest", "Evanescence", "Bullet For My Valentine", "Bruce Dickinson", "Europe", "The Exploited", "Bad Religion", "Tagada Jones", "Les Wampas", "Magma", "Dinosaur Jr.", "Children of Bodom", "Kreator", "Emperor", "Eiffel", "Yarol Poupaud", "No One Is Innocent", "Apocalyptica", "Within Temptation", "The Smashing Pumpkins", "The Warning", "Ministry", "Fall Out Boy", "Lynyrd Skynyrd", "Scorpions", "Cannibal Corpse", "Meshuggah", "Airbourne", "Paradise Lost", "Tool", "The Killers"];
 const fk=new Set(FAV.map(s=>s.toLowerCase()));
 const isF=n=>fk.has(n.trim().toLowerCase());
