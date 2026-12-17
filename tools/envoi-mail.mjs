@@ -11,5 +11,7 @@ const att = JSON.parse(fs.readFileSync(path.join(dir, 'attachments.json'), 'utf8
 const N = Number(n);
 const subject = `${test ? '[Test] ' : ''}Metal Radar : ${N} nouveauté${N > 1 ? 's' : ''}`;
 const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
-const info = await t.sendMail({ from: { name: 'Metal Radar', address: user }, to: user, subject, html, text, attachments: att });
+// Adresse « +metalradar » : Apple Mail remplace le nom d'une adresse connue (la sienne) par celui de la fiche contact.
+const fromAddr = user.replace('@', '+metalradar@');
+const info = await t.sendMail({ from: { name: 'Metal Radar', address: fromAddr }, replyTo: user, to: user, subject, html, text, attachments: att });
 console.log('Envoyé :', subject, info.messageId);
