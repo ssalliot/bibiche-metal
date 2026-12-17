@@ -1,4 +1,4 @@
-# Mail « Metal Radar » des nouveautés (rendu de la vraie page : sections rouge, bleue, violette, orange filtrées sur les nouveautés du jour, puis l'anecdote et l'objet du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
+# Mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette, orange filtrées sur les nouveautés du jour, puis l'anecdote et l'objet du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
 # Déclenché quand la mise à jour quotidienne pousse mail/envoi.json ({"day":"AAAA-MM-JJ","test":false,...}),
 # ou à la main depuis l'onglet Actions. Secrets requis : GMAIL_USER (adresse Gmail) et GMAIL_APP_PASSWORD (mot de passe d'application).
 name: Mail Metal Radar
@@ -36,8 +36,8 @@ jobs:
       - name: Rendu
         id: g
         run: |
-          cp tools/mail-page.mjs tools/envoi-mail.mjs "$RUNNER_TEMP/"
-          OUT=$(node "$RUNNER_TEMP/mail-page.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mailimg" "${{ steps.p.outputs.day }}")
+          cp tools/mail-html.mjs tools/envoi-mail.mjs "$RUNNER_TEMP/"
+          OUT=$(node "$RUNNER_TEMP/mail-html.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mailimg" "${{ steps.p.outputs.day }}")
           echo "$OUT"
           echo "new=$(echo "$OUT" | tail -1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).new))")" >> "$GITHUB_OUTPUT"
       - name: Envoi
