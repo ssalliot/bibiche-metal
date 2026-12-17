@@ -471,6 +471,8 @@ footer p{max-width:80ch}
 @media(max-width:600px){#sgr .ghead{padding:18px 16px}#sgr .gact{width:100%}}
 #sia .gen{display:inline-block;margin:0 0 12px;padding:6px 12px;border:1px solid rgba(201,206,214,.35);border-radius:999px;font-size:14px;color:#dfe3e8}
 #sia .gen b{color:#fff}
+#perso .pc .pbil{margin-top:auto;align-self:flex-start;display:inline-block;padding:6px 14px;border-radius:999px;background-color:#2ecc71;color:#06150c;font-weight:700;font-size:13px;text-decoration:none}
+#perso .pc .pbil:hover{background-color:#5fe39a}
 </style>
 </head>
 <body>
@@ -856,7 +858,7 @@ if(0&&x.yt)b.push(icb('https://www.youtube.com/results?search_query='+encodeURIC
 if(x.days)b.unshift(`<a class="det" href="#" data-i="${L.indexOf(x)}">Détails</a>`);
 if(x.u)b.push(btn('',x.u,'Infos'));
 if(x.route)b.push(btn('',gr(x.route),'Itinéraire'));else if(x.m)b.push(btn('',gm(x.m),'Maps'));else if(x.pl&&x.t==='concert')b.push(btn('',gm(/paris/i.test(x.pl)?x.pl:x.pl+' Paris'),'Maps'));
-return `<article class="pc pc-${x.t}"><span class="pt">${ty[1]}</span><span class="pd">${esc(x.d)}</span>${hasT(x.d0,x.ti)?TKB:''}<h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}</article>`}).join('');
+return `<article class="pc pc-${x.t}"><span class="pt">${ty[1]}</span><span class="pd">${esc(x.d)}</span>${hasT(x.d0,x.ti)?TKB:''}<h3>${esc(x.ti)}</h3>${x.pl?`<div class="pp">${esc(x.pl)}</div>`:''}${x.tk?`<a target="_blank" rel="noopener" class="pbil" href="${esc(x.tk)}">Billets</a>`:''}</article>`}).join('');
 document.getElementById('sperso').hidden=false;if(window.upd)upd();
 el.addEventListener('click',e=>{const gb=e.target.closest('.pdet .gbtn');if(gb){const li=gb.closest('li');const ex=li.querySelector('.gd');if(ex){ex.remove();gb.setAttribute('aria-expanded','false');return}
 const g=gb.closest('.pdet').gx.guides[gb.dataset.c];const S=[['concert','En concert'],['voir','À voir'],['restos','Restos typiques'],['bars','Bars'],['metal','Côté rock et métal'],['sejour','Pendant votre séjour']];
