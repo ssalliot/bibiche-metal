@@ -13,5 +13,11 @@ const subject = `${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} mét
 const t = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
 // Adresse « +metalradar » : Apple Mail remplace le nom d'une adresse connue (la sienne) par celui de la fiche contact.
 const fromAddr = user.replace('@', '+metalradar@');
-const info = await t.sendMail({ from: { name: 'Metal Radar', address: fromAddr }, replyTo: user, to: user, subject, html, text, attachments: att });
-console.log('Envoyé :', subject, info.messageId);
+// Autres destinataires : secret MAIL_EXTRA (adresses séparées par des virgules), jamais écrites dans ce dépôt public.
+// Chacun reçoit son propre mail (il ne voit pas les autres adresses). Les envois de test ne partent qu'à Seb.
+const extra = test ? [] : (process.env.MAIL_EXTRA || '').split(/[,;\s]+/).filter(a => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a));
+for (const to of [user, ...extra]) {
+  const info = await t.sendMail({ from: { name: 'Metal Radar', address: fromAddr }, replyTo: user, to, subject, html, text, attachments: att });
+  console.log('Envoyé :', subject, info.messageId);
+}
+console.log('Destinataires :', 1 + extra.length);
