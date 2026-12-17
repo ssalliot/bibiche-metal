@@ -45,4 +45,5 @@ jobs:
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_EXTRA: ${{ secrets.MAIL_EXTRA }}
         run: node "$RUNNER_TEMP/envoi-mail.mjs" "$RUNNER_TEMP/mailimg" "${{ steps.g.outputs.new }}" ${{ steps.p.outputs.test == 'true' && 'test' || '' }}
