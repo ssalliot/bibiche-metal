@@ -551,9 +551,9 @@ footer p{max-width:80ch}
 </section>
 
 <section class="band" id="sia" style="--c:#c9ced6">
-<div class="bh"><span class="kick">Coulisses</span><h2>Et l’IA dans tout ça, c’est utile ?</h2><span class="cnt" id="cia"></span></div>
+<div class="bh"><span class="kick">Coulisses</span><h2>Newsletter générée par IA…</h2></div>
 <div class="ia">
-<p>Oui, plutôt. Chaque jour vers 16 h, l’IA fait à votre place la tournée des salles : elle lit une trentaine de sites de salles et d’agendas, ne garde que le rock et le métal, vérifie la réputation de chaque groupe, note les affiches selon vos goûts et met à jour vos 115 groupes, les festivals d’Europe et votre agenda, en quelques minutes.</p>
+<p>Cette page est entièrement préparée par une IA. Chaque jour vers 16 h, elle fait à votre place la tournée des salles : elle lit une trentaine de sites de salles et d’agendas, ne garde que le rock et le métal, vérifie la réputation de chaque groupe, note les affiches selon vos goûts et met à jour vos 115 groupes, les festivals d’Europe et votre agenda, en quelques minutes. Quand il y a du neuf, elle vous envoie aussi un mail avec les nouveautés.</p>
 <p>Elle n’est pas infaillible : quelques salles lui échappent (pages Facebook, sites qui bloquent les robots), et les horaires comme les prix sont à revérifier avant de réserver.</p>
 <details><summary>Voir le détail</summary>
 <p><b>Ce qui a été lu.</b> Les sites de vos salles quand ils répondent (Bataclan, Supersonic, Petit Bain, Trabendo, Boule Noire, Cigale, Machine du Moulin Rouge, Zénith, Accor Arena, Elysée Montmartre, Trianon, Cirque Électrique et d'autres), plus l'Agenda Culturel (rubrique métal), JDS, Offi, Songkick, Sortir à Paris et Concerts50.</p>
@@ -899,7 +899,7 @@ const hf=FE.find(f=>f[0]==='Hellfest');if(hf&&jd(hf[1])>=0)out.push(`<span><b>J-
 set('cd',out.join(''))}}
 
 /* chiffres de la section IA */
-{const e=document.getElementById('cia');if(e)e.innerHTML=[['',`<b>~30</b> sites lus`],['',`<b>${seen.length}</b> groupes suivis avec dates`]].map(x=>`<span class="ch">${x[1]}</span>`).join('');}
+
 
 /* bouton prompt */
 {const b=document.getElementById('prbtn'),x=document.getElementById('prbox'),c=document.getElementById('prcopy');if(b){b.addEventListener('click',()=>{const o=x.hidden;x.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Masquer le prompt':'Voir le prompt qui fabrique cette newsletter'});
