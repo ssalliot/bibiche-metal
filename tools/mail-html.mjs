@@ -28,7 +28,7 @@ for (const id of Object.keys(SECS)) {
 const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   const kill = e => e && e.remove();
   const vis = e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed';
-  ['edito', 'sperso'].forEach(i => kill(document.getElementById(i)));
+  ['edito', 'sperso', 'sia', 'c10', 'c12', 'cfe', 'wcount'].forEach(i => kill(document.getElementById(i)));
   document.querySelectorAll('main > .top, nav.jump, .deco, dialog, script, noscript, iframe').forEach(kill);
   const texts = []; const counts = {};
   for (const [id, sel] of Object.entries(SECS)) {
@@ -42,7 +42,8 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
       if (fresh.some(name => t.includes(name))) { n++; texts.push(r.innerText.replace(/\s+/g, ' ').trim()); } else kill(r);
     }
     counts[id] = n;
-    if (!n) { const box = s.querySelector('.bh') || s.querySelector('h2')?.parentElement || s; box.insertAdjacentHTML('beforeend', '<p class="mr-none">Rien de nouveau aujourd’hui.</p>'); }
+    // une section n'apparaît que si elle a des nouveautés
+    if (!n) { kill(s); continue; }
   }
   // tout ce qui est encore masqué disparaît (le mail n'a pas de JavaScript)
   [...document.body.querySelectorAll('*')].reverse().forEach(e => { if (e.isConnected && getComputedStyle(e).display === 'none') e.remove(); });
