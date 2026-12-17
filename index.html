@@ -473,12 +473,12 @@ footer p{max-width:80ch}
 </head>
 <body>
 <header><img src="banniere-4.jpg" alt="Bibiche Metal Newsletter, avec les Bibiches" width="1728" height="576">
-<div class="strip"><div class="wrap"><b>Édition n°5</b> · mercredi 16 décembre 2026</div></div></header>
+<div class="strip"><div class="wrap"><b>Édition n°6</b> · jeudi 17 décembre 2026</div></div></header>
 
 <main class="wrap">
 <section class="edito" id="edito">
 <div class="edh"><h2>Édito</h2><div class="cd" id="cd"></div></div>
-<p>Ce soir, <b>Chelsea Wolfe</b> au Casino de Paris pour du rock sombre et envoûtant. Vendredi 18, <b>Mammoth</b>, le groupe de Wolfgang Van Halen, au Bataclan, puis le pagan metal d’<b>Arkona</b> avec Seth dimanche 20 à la Machine du Moulin Rouge. Nouveau depuis hier : un plateau punk gratuit au Supersonic le 26 décembre avec <b>Kiss Cam</b> et la tournée d’adieu d’Over The Stars, et le <b>Reconstruction Tour</b> au Bataclan le 18 mai 2027 avec Pennywise et Descendents. Rien de neuf côté festivals depuis hier.</p>
+<p>Ce soir, petit plateau rock au QG Oberkampf avec <b>Stangs</b>, des Normands biberonnés aux Foo Fighters et à Queens of the Stone Age (10 €). Demain, <b>Mammoth</b>, le groupe de Wolfgang Van Halen, au Bataclan, puis le pagan metal d’<b>Arkona</b> avec Seth dimanche 20 à la Machine du Moulin Rouge, et un plateau punk gratuit au Supersonic le 26. Nouveau depuis hier, grâce aux nouvelles sources : <b>Carpenter Brut</b> au Zénith le 13 mars, déjà sur liste d’attente. Rien de neuf côté festivals.</p>
 </section>
 <div class="top">
 <div class="heroes" id="hero"></div>
@@ -613,8 +613,7 @@ const VS={'Bataclan':'https://www.bataclan.fr/','Zénith':'https://le-zenith.com
 const vurl=v=>VS[v]||'https://www.google.com/search?q='+encodeURIComponent(v+' Paris programmation');
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const W=[
-{d:'2026-12-16',t:'20h',a:'Chelsea Wolfe + A.A. Williams',v:'Casino de Paris',p:'',s:3,q:'Chelsea Wolfe live',u:'https://www.jds.fr/paris/concerts/rock/chelsea-wolfe-the-dark-world-tour-1617670_A',x:'Rock sombre entre doom, goth et folk, avec une voix envoûtante. Plus atmosphérique que métal, mais très intense.'},
-{d:'2026-12-16',t:'20h',a:'Veilleuses + Blue Mango + Cinna Peyghamy',v:'Cirque Électrique',p:'',s:2,q:'Veilleuses groupe',u:'https://www.cirque-electrique.com/events/veilleuses-release-fete-blue-mango-cinna-peyghamy',x:'Soirée de sortie d’album, entre rock, folk et noise.'},
+{d:'2026-12-17',t:'19h',a:'Stangs + In My Head + Marco And The Dead Cows',v:'QG Oberkampf',p:'10 €',s:3,q:'Stangs rock Normandie',u:'https://www.lylo.fr/concert/1db258-stangs-in-my-head-marco-and-the-dead-cows-dj-indezine-radio-libertaire-le-qg-oberkampf',x:'Stangs : rock alternatif normand qui cite Foo Fighters, Royal Blood et Queens of the Stone Age. Puis de l’indie rock (In My Head) et la soirée de sortie d’album de Marco And The Dead Cows (shoegaze). Happy hour à 5 € la pinte.'},
 {d:'2026-12-17',t:'19h',a:'Tickles • Antimoine • May The Queen',v:'Supersonic',p:'Gratuit',s:2,q:'Tickles band bandcamp',u:'https://75.agendaculturel.fr/concert/tickles-o-antimoine.html',x:'Rock et post-punk nerveux. Gratuit.'},
 {d:'2026-12-18',t:'19h30',a:'Mammoth + Florence Black',v:'Bataclan',p:'',s:5,q:'Mammoth Wolfgang Van Halen live',u:'https://www.bataclan.fr/evenement/mammoth_2026-11-26',x:'Le groupe de Wolfgang Van Halen : hard rock moderne et mélodique, entre Foo Fighters et Alter Bridge. En première partie, Florence Black, hard rock gallois.'},
 {d:'2026-12-18',t:'',a:'Nosebone Inc • Daag • Little Big Karma',v:'Supersonic',p:'Gratuit',s:2,q:'Nosebone Inc band',u:'https://75.agendaculturel.fr/concert/nosebone-inc-o-daag-o-little-big-karma.html',x:'Classé métal, hardcore et punk par l’agenda. Groupes émergents dont je n’ai pas trouvé d’écoute fiable : à tester sur place, c’est gratuit.'},
@@ -624,6 +623,7 @@ const W=[
 
 ,
 {d:'2026-12-26',t:'19h',a:'Kiss Cam • Over The Stars • Panic Monster',v:'Supersonic',p:'Gratuit',s:2,q:'Kiss Cam punk Paris',u:'https://75.agendaculturel.fr/concert/kiss-cam-o-over-the-stars-o-panic-monster.html',x:'Punk rock français teinté de grunge (Kiss Cam, entre Distillers et Amyl and the Sniffers), la tournée d’adieu d’Over The Stars et du pop punk acoustique. Gratuit, happy hour de 19 h à 20 h.'}
+
 ];
 const Y=[
 ['2027-01-15','Floor Jansen','Bataclan',0,0,'métal symphonique','https://75.agendaculturel.fr/concert/floor-jansen-hytress-tour-2027.html'],
@@ -640,6 +640,7 @@ const Y=[
 ['2027-03-03','Cult of Luna + Bruit ≤ + Youth Code','Trianon',0,0,'post-metal','https://www.offi.fr/concerts/theatre-trianon-3299/cult-of-luna-bruit-youth-code-3361899.html'],
 ['2027-03-09','Graveyard + Blues Pills','Elysée Montmartre',0,0,'hard rock 70s, blues rock','https://www.offi.fr/concerts/elysee-montmartre-2168/graveyard-blues-pills-3363228.html'],
 ['2027-03-13','The Dead Daisies','Elysée Montmartre',0,0,'hard rock','https://www.offi.fr/concerts/elysee-montmartre-2168/the-dead-daisies-3174949.html'],
+['2027-03-13','Carpenter Brut','Zénith',0,1,'synthwave métal, liste d’attente','https://shotgun.live/en/events/carpenter-brut-zenith-paris-la-villette'],
 ['2027-03-14','Mastodon','Olympia',0,1,'métal progressif','https://75.agendaculturel.fr/concert/mastodon-the-poisonous-weapons-tour.html'],
 ['2027-03-19','Anthrax + Kerry King + Sacred Reich','Olympia',0,1,'thrash','https://75.agendaculturel.fr/concert/anthrax-kerry-king-cursum-perficio-tour-2027.html'],
 ['2027-03-20','Rise of the Northstar','Zénith',0,0,'hardcore metal','https://le-zenith.com/shows/Rise%20Of%20The%20NorthStar-22173'],
@@ -688,7 +689,7 @@ document.getElementById('hero').innerHTML=HE.map(g=>{const x=dt(g.d);return `<ar
 const TIX=[['2027-02-15','Electric Callboy'],['2027-03-21','Megadeth'],['2027-06-17','Hellfest'],['2027-10-08','Epica'],['2027-12-04','Pleymo']];
 const hasT=(d,s)=>TIX.some(([a,b])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase()));
 // Nouveautés depuis l’édition précédente : [date de début, nom du groupe ou du festival]
-const NEWK=[['2027-03-03','Cult of Luna','2026-12-15'],['2027-03-09','Graveyard','2026-12-15'],['2027-03-13','The Dead Daisies','2026-12-15'],['2027-12-05','Heilung','2026-12-15'],['2027-07-01',"Plane'R Fest",'2026-12-15'],['2027-08-11','Leyendas del Rock','2026-12-15'],['2027-09-01','Muscadeath Festival','2026-12-15'],['2027-09-01','Raismes Fest','2026-12-15'],['2026-12-26','Kiss Cam','2026-12-16'],['2027-05-18','Pennywise','2026-12-16']];
+const NEWK=[['2027-03-03','Cult of Luna','2026-12-15'],['2027-03-09','Graveyard','2026-12-15'],['2027-03-13','The Dead Daisies','2026-12-15'],['2027-12-05','Heilung','2026-12-15'],['2027-07-01',"Plane'R Fest",'2026-12-15'],['2027-08-11','Leyendas del Rock','2026-12-15'],['2027-09-01','Muscadeath Festival','2026-12-15'],['2027-09-01','Raismes Fest','2026-12-15'],['2026-12-26','Kiss Cam','2026-12-16'],['2027-05-18','Pennywise','2026-12-16'],['2026-12-17','Stangs','2026-12-17'],['2027-03-13','Carpenter Brut','2026-12-17']];
 const NEWD=10;const hasN=(d,s)=>NEWK.some(([a,b,f])=>a===d&&String(s).toLowerCase().includes(b.toLowerCase())&&(!f||(Date.now()-Date.parse(f+'T00:00:00'))/864e5<NEWD));
 const NWB='<span class="nwb">Nouveau</span>';
 const TKB='<span class="tkb">J’y vais !</span>';
