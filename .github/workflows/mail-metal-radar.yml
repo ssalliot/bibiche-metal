@@ -1,6 +1,7 @@
 # Mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette, orange, chacune seulement si elle a des nouveautés du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
 # Déclenché quand la mise à jour quotidienne pousse mail/envoi.json ({"day":"AAAA-MM-JJ","test":false,...}),
 # ou à la main depuis l'onglet Actions. Secrets requis : GMAIL_USER (adresse Gmail) et GMAIL_APP_PASSWORD (mot de passe d'application).
+# Envoie aussi un résumé WhatsApp (CallMeBot) si le secret WHATSAPP_CALLMEBOT existe ("numéro:clé,numéro:clé", Seb en premier).
 name: Mail Metal Radar
 on:
   push:
@@ -36,7 +37,7 @@ jobs:
       - name: Rendu
         id: g
         run: |
-          cp tools/mail-html.mjs tools/envoi-mail.mjs "$RUNNER_TEMP/"
+          cp tools/mail-html.mjs tools/envoi-mail.mjs tools/envoi-whatsapp.mjs "$RUNNER_TEMP/"
           OUT=$(node "$RUNNER_TEMP/mail-html.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mailimg" "${{ steps.p.outputs.day }}")
           echo "$OUT"
           echo "new=$(echo "$OUT" | tail -1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).new))")" >> "$GITHUB_OUTPUT"
@@ -47,3 +48,9 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_EXTRA: ${{ secrets.MAIL_EXTRA }}
         run: node "$RUNNER_TEMP/envoi-mail.mjs" "$RUNNER_TEMP/mailimg" "${{ steps.g.outputs.new }}" ${{ steps.p.outputs.test == 'true' && 'test' || '' }}
+      - name: WhatsApp
+        if: always() && steps.g.outcome == 'success' && (steps.g.outputs.new != '0' || steps.p.outputs.test == 'true')
+        continue-on-error: true
+        env:
+          WHATSAPP_CALLMEBOT: ${{ secrets.WHATSAPP_CALLMEBOT }}
+        run: node "$RUNNER_TEMP/envoi-whatsapp.mjs" "$RUNNER_TEMP/mailimg" "${{ steps.g.outputs.new }}" ${{ steps.p.outputs.test == 'true' && 'test' || '' }}
