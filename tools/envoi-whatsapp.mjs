@@ -13,7 +13,9 @@ let dest = (process.env.WHATSAPP_CALLMEBOT || '').split(/[,;\s]+/).filter(Boolea
 }).filter(d => d.phone && d.key);
 const G = { url: (process.env.GREENAPI_URL || '').trim().replace(/\/+$/, ''), id: (process.env.GREENAPI_ID || '').trim(), token: (process.env.GREENAPI_TOKEN || '').trim() };
 const greenOn = G.url && G.id && G.token;
-if (G.url && !/^https?:/.test(G.url)) G.url = 'https://' + G.url;
+if (G.url && !/^https?:/i.test(G.url)) G.url = 'https://' + G.url;
+try { if (G.url) G.url = new URL(G.url).origin; } catch { console.log('GREENAPI_URL illisible (longueur', G.url.length, ')'); }
+G.id = G.id.replace(/\D/g, '');
 if (!dest.length && !greenOn) { console.log('Aucun secret WhatsApp : pas de WhatsApp.'); process.exit(0); }
 if (test) dest = dest.slice(0, 1);
 const N = Number(n);
@@ -40,7 +42,7 @@ if (greenOn) {
     const body = await r.text();
     console.log('WhatsApp groupe :', r.ok ? 'envoyé' : 'échec', '-', body.slice(0, 160));
     if (r.ok) ok++;
-  } catch (e) { console.log('WhatsApp groupe : échec -', e.message); }
+  } catch (e) { console.log('WhatsApp groupe : échec -', e.message, e.cause?.code || '', e.cause?.message || '', '| URL', G.url.replace(/\d/g, '#'), '| id', G.id.length, 'chiffres | jeton', G.token.length, 'caractères'); }
 }
 for (const [i, d] of dest.entries()) {
   const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(d.phone)}&apikey=${encodeURIComponent(d.key)}&text=${encodeURIComponent(msg)}`;
