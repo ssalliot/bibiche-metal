@@ -23,32 +23,23 @@ const LIEN = SITE + '#nouveautes'; // ouvre la page avec la carte « Nouveautés
 // Une ligne courte par nouveauté, rangée par section (texte brut des lignes de la page, cf. mail-html.mjs)
 const propre = t => t.replace(/Nouveaux?|Nouveau/g, '').replace(/\s+/g, ' ').replace(/\s*·\s*$/, '').trim();
 const lignes = s => s.split('\n').map(l => l.trim()).filter(l => l && !/^Nouveaux?$/.test(l));
-const court = ({ id, text }) => {
+// Juste les noms (groupes, ou festivals pour la section violette), une ligne par section (Seb, 18/12)
+const nom = ({ id, text }) => {
   const L = lignes(text);
-  if (id === 's10' || id === 's12') { // 30 / JANV. / Groupes / Salle · style
-    const date = `${L[0]} ${(L[1] || '').toLowerCase()}`; const salle = propre(L[3] || '').split(' · ')[0];
-    return `${date} · *${propre(L[2] || '')}* · ${salle}`;
-  }
-  if (id === 'festivals') { // 5 / févr. / Nom / dates · ville, pays · km
-    const [dates, ville] = (L[3] || '').split(' · ');
-    return `*${propre(L[2] || '')}* · ${(dates || '').replace(/\s*\(.*?\)/, '')} · ${(ville || '').replace(/,\s*France$/, '')}`;
-  }
-  if (id === 'sgr') { // Groupe / lieu, date km Nouveau ...
-    const dates = text.split('\n').slice(1).join('\n').split(/Nouveau/).map(t => t.replace(/\s*[\d\s]+km\s*$/, '').trim()).filter(Boolean);
-    return `*${propre(L[0] || '')}* · ${dates.join(' / ')}`;
-  }
-  return propre(text).slice(0, 80);
+  if (id === 's10' || id === 's12' || id === 'festivals') return propre(L[2] || '');
+  if (id === 'sgr') return propre(L[0] || '');
+  return propre(L[0] || '');
 };
-const SECTIONS = [['s10', '🔴', 'Les 10 prochains jours'], ['s12', '🔵', 'Grandes salles à Paris'], ['festivals', '🟣', 'Festivals'], ['sgr', '🟠', 'Vos groupes']];
+const SECTIONS = [['s10', '🔴', 'Les 10 prochains jours'], ['s12', '🔵', 'Grandes salles'], ['festivals', '🟣', 'Festivals'], ['sgr', '🟠', 'Vos groupes']];
 let items = [];
 try { items = JSON.parse(fs.readFileSync(path.join(dir, 'nouveautes.json'), 'utf8')); } catch {}
-const MAXSEC = 5;
+const MAXSEC = 10;
 const corps = [];
 for (const [id, emo, titre] of SECTIONS) {
-  const L = items.filter(i => i.id === id).map(court);
+  const L = [...new Set(items.filter(i => i.id === id).flatMap(i => id === 'festivals' ? [nom(i)] : nom(i).split(/\s+[+•]\s+/)).map(t => t.trim()).filter(Boolean))];
   if (!L.length) continue;
-  corps.push('', `${emo} *${titre}*`, ...L.slice(0, MAXSEC).map(l => '• ' + l));
-  if (L.length > MAXSEC) corps.push(`   … et ${L.length - MAXSEC} autre${L.length - MAXSEC > 1 ? 's' : ''}`);
+  const plus = L.length > MAXSEC ? ` +${L.length - MAXSEC}` : '';
+  corps.push('', `${emo} *${titre}* : ${L.slice(0, MAXSEC).join(', ')}${plus}`);
 }
 const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, LIEN, ...corps].join('\n');
 console.log(msg);
