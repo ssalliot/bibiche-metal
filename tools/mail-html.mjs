@@ -4,7 +4,7 @@
 // grâce à <meta name="color-scheme">. Envoi par SMTP (tools/envoi-mail.mjs) : aucun nettoyage du HTML par Gmail.
 // Contenu (Seb, 17/12) : pas d'édito ; sections rouge, bleue, violette, orange toujours présentes, avec seulement les
 // cartes apparues ce jour-là, chaque section seulement si elle en a ; sans bandeau d'édition ni grands titres (petit libellé seul) ;
-// pas de statistiques, ni anecdote ni objet ; « Date de génération du mail » (date, heure, durée) tout en bas.
+// pas de boutons d'action (Play, Infos, Salle, Billets...), pas de statistiques, ni anecdote ni objet ; « Date de génération du mail » (date, heure, durée) tout en bas.
 // Usage: node mail-html.mjs <dossier du site> <outdir> [AAAA-MM-JJ]  ->  <outdir>/final.html, texte.txt, attachments.json ([])
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -30,13 +30,15 @@ for (const id of Object.keys(SECS)) {
 const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   const kill = e => e && e.remove();
   const vis = e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed';
-  ['edito', 'sperso', 'sia', 'c10', 'c12', 'cfe', 'wcount'].forEach(i => kill(document.getElementById(i)));
+  ['edito', 'sperso', 'sia', 'c10', 'c12', 'cfe', 'cgr', 'wcount'].forEach(i => kill(document.getElementById(i)));
   document.querySelectorAll('main > .top, nav.jump, .deco, dialog, script, noscript, iframe').forEach(kill);
   const texts = []; const counts = {};
   for (const [id, sel] of Object.entries(SECS)) {
     const s = document.getElementById(id); if (!s) continue;
     [...s.querySelectorAll('*')].filter(e => /^(Replier|Voir tou)/.test((e.innerText || '').trim()) && e.offsetHeight < 90).forEach(e => kill(e.closest('[class*=more]') || e));
     s.querySelectorAll('.filters, .chips, .stats, button, .mp, .glbtn, .gsub, .ghint').forEach(kill);
+    // pas de boutons d'action (Play, Infos, Salle, Billets, Affiche, Maps) : la liste des nouveautés seule (Seb, 18/12)
+    s.querySelectorAll('.act, .yb, .btns, a.ic, .cnt').forEach(kill);
     let n = 0;
     for (const r of [...s.querySelectorAll(sel)]) {
       if (!vis(r)) { kill(r); continue; }
