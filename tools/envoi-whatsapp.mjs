@@ -1,14 +1,20 @@
-// Envoie un résumé WhatsApp des nouveautés Metal Radar via CallMeBot (gratuit, une clé par personne).
-// Usage: WHATSAPP_CALLMEBOT="+336xxxxxxxx:clé,+336yyyyyyyy:clé" node tools/envoi-whatsapp.mjs <dossier mail-images> <nb nouveautés> [test]
-// Les numéros et les clés restent dans le secret GitHub WHATSAPP_CALLMEBOT, jamais dans ce dépôt public.
-// La 1re entrée est Seb : les envois de test ne partent qu'à elle.
+// Envoie un résumé WhatsApp des nouveautés Metal Radar.
+// Usage: node tools/envoi-whatsapp.mjs <dossier mail-images> <nb nouveautés> [test]
+// 1) Green-API (WhatsApp de Seb relié par QR code) : secrets GREENAPI_URL, GREENAPI_ID, GREENAPI_TOKEN.
+//    Le message part dans le groupe WhatsApp nommé WHATSAPP_GROUPE (par défaut « Metal Radar »), où Seb ajoute qui il veut.
+// 2) CallMeBot (une clé par personne) : secret WHATSAPP_CALLMEBOT="+336xxxxxxxx:clé,+336yyyyyyyy:clé", Seb en premier,
+//    les envois de test ne partent qu'à la 1re entrée.
+// Numéros, clés et jetons restent dans les secrets GitHub, jamais dans ce dépôt public.
 import fs from 'fs'; import path from 'path';
 const [,, dir, n, test] = process.argv;
 const SITE = 'https://ssalliot.github.io/metal-radar/';
 let dest = (process.env.WHATSAPP_CALLMEBOT || '').split(/[,;\s]+/).filter(Boolean).map(e => {
   const i = e.lastIndexOf(':'); return { phone: e.slice(0, i).replace(/[^\d+]/g, ''), key: e.slice(i + 1) };
 }).filter(d => d.phone && d.key);
-if (!dest.length) { console.log('Secret WHATSAPP_CALLMEBOT absent : pas de WhatsApp.'); process.exit(0); }
+const G = { url: (process.env.GREENAPI_URL || '').trim().replace(/\/+$/, ''), id: (process.env.GREENAPI_ID || '').trim(), token: (process.env.GREENAPI_TOKEN || '').trim() };
+const greenOn = G.url && G.id && G.token;
+if (G.url && !/^https?:/.test(G.url)) G.url = 'https://' + G.url;
+if (!dest.length && !greenOn) { console.log('Aucun secret WhatsApp : pas de WhatsApp.'); process.exit(0); }
 if (test) dest = dest.slice(0, 1);
 const N = Number(n);
 const items = fs.readFileSync(path.join(dir, 'texte.txt'), 'utf8').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());
@@ -17,7 +23,25 @@ const lignes = items.slice(0, MAX).map(t => '• ' + t);
 if (items.length > MAX) lignes.push(`… et ${items.length - MAX} autre${items.length - MAX > 1 ? 's' : ''}`);
 const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, '', ...lignes, '', SITE].join('\n');
 console.log(msg);
-let ok = 0;
+let ok = 0, total = dest.length;
+if (greenOn) {
+  total++;
+  const api = m => `${G.url}/waInstance${G.id}/${m}/${G.token}`;
+  const nom = (process.env.WHATSAPP_GROUPE || 'Metal Radar').trim().toLowerCase();
+  try {
+    let groupes = [];
+    for (let essai = 0; essai < 3 && !groupes.length; essai++) {
+      if (essai) await new Promise(r => setTimeout(r, 5000));
+      groupes = await (await fetch(api('getContacts') + '?group=true')).json();
+    }
+    const g = groupes.find(c => (c.name || c.contactName || '').trim().toLowerCase() === nom);
+    if (!g) throw new Error(`groupe « ${nom} » introuvable parmi ${groupes.length} groupe(s) : ${groupes.map(c => c.name).join(', ')}`);
+    const r = await fetch(api('sendMessage'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: g.id, message: msg, linkPreview: true }) });
+    const body = await r.text();
+    console.log('WhatsApp groupe :', r.ok ? 'envoyé' : 'échec', '-', body.slice(0, 160));
+    if (r.ok) ok++;
+  } catch (e) { console.log('WhatsApp groupe : échec -', e.message); }
+}
 for (const [i, d] of dest.entries()) {
   const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(d.phone)}&apikey=${encodeURIComponent(d.key)}&text=${encodeURIComponent(msg)}`;
   try {
@@ -28,5 +52,5 @@ for (const [i, d] of dest.entries()) {
   } catch (e) { console.log(`WhatsApp n°${i + 1} : échec -`, e.message); }
   await new Promise(r => setTimeout(r, 3000));
 }
-console.log(`WhatsApp : ${ok}/${dest.length} envoyés`);
+console.log(`WhatsApp : ${ok}/${total} envoyés`);
 if (!ok) process.exit(1);
