@@ -32,7 +32,7 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   const vis = e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed';
   ['edito', 'sperso', 'sia', 'c10', 'c12', 'cfe', 'cgr', 'wcount'].forEach(i => kill(document.getElementById(i)));
   document.querySelectorAll('main > .top, nav.jump, .deco, dialog, script, noscript, iframe').forEach(kill);
-  const texts = []; const counts = {};
+  const texts = [], raws = []; const counts = {};
   for (const [id, sel] of Object.entries(SECS)) {
     const s = document.getElementById(id); if (!s) continue;
     [...s.querySelectorAll('*')].filter(e => /^(Replier|Voir tou)/.test((e.innerText || '').trim()) && e.offsetHeight < 90).forEach(e => kill(e.closest('[class*=more]') || e));
@@ -43,7 +43,7 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
     for (const r of [...s.querySelectorAll(sel)]) {
       if (!vis(r)) { kill(r); continue; }
       const t = r.innerText.toLowerCase();
-      if (fresh.some(name => t.includes(name))) { n++; texts.push(r.innerText.replace(/\s+/g, ' ').trim()); } else kill(r);
+      if (fresh.some(name => t.includes(name))) { n++; texts.push(r.innerText.replace(/\s+/g, ' ').trim()); raws.push({ id, text: r.innerText }); } else kill(r);
     }
     counts[id] = n;
     // une section n'apparaît que si elle a des nouveautés
@@ -64,7 +64,7 @@ const out = await p.evaluate(({ SECS, fresh, SITE }) => {
   document.querySelectorAll('*').forEach(e => [...e.attributes].forEach(a => { if (/^on/.test(a.name)) e.removeAttribute(a.name); }));
   document.querySelectorAll('[style*="url("]').forEach(e => e.setAttribute('style', e.getAttribute('style').replace(/url\((['"]?)(?!https?:|data:)([^'")]+)\1\)/g, (m, q, u) => `url(${q}${new URL(u, SITE).href}${q})`)));
   const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n').replace(/url\((['"]?)(?!https?:|data:)([^'")]+)\1\)/g, (m, q, u) => `url(${q}${new URL(u, SITE).href}${q})`);
-  return { css, body: document.body.innerHTML, bodyClass: document.body.className, counts, texts };
+  return { css, body: document.body.innerHTML, bodyClass: document.body.className, counts, texts, raws };
 }, { SECS, fresh, SITE });
 await b.close();
 const now = new Date();
@@ -88,5 +88,7 @@ const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta n
 <style>${out.css}\n${extra}</style></head><body class="${out.bodyClass}"><div style="display:none;max-height:0;overflow:hidden">${n} nouveauté${n > 1 ? 's' : ''} rock et métal aujourd’hui.</div><div class="mr-all">${out.body}</div></body></html>`;
 fs.writeFileSync(path.join(outdir, 'final.html'), html);
 fs.writeFileSync(path.join(outdir, 'attachments.json'), '[]');
+// éléments bruts (texte de chaque nouveauté par section) pour le résumé WhatsApp court
+fs.writeFileSync(path.join(outdir, 'nouveautes.json'), JSON.stringify(out.raws));
 fs.writeFileSync(path.join(outdir, 'texte.txt'), ['Metal Radar : les nouveautés du ' + day, '', ...out.texts.map(t => '- ' + t), '', 'Tout le radar : ' + SITE].join('\n'));
 console.log(JSON.stringify({ day, new: n, ...out.counts, bytes: html.length }));

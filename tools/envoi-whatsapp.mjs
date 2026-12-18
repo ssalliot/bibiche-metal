@@ -19,11 +19,38 @@ G.id = G.id.replace(/\D/g, '');
 if (!dest.length && !greenOn) { console.log('Aucun secret WhatsApp : pas de WhatsApp.'); process.exit(0); }
 if (test) dest = dest.slice(0, 1);
 const N = Number(n);
-const items = fs.readFileSync(path.join(dir, 'texte.txt'), 'utf8').split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());
-const MAX = 12;
-const lignes = items.slice(0, MAX).map(t => '• ' + t);
-if (items.length > MAX) lignes.push(`… et ${items.length - MAX} autre${items.length - MAX > 1 ? 's' : ''}`);
-const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, '', ...lignes, '', SITE].join('\n');
+const LIEN = SITE + '#nouveautes'; // ouvre la page avec la carte « Nouveautés » déjà sélectionnée
+// Une ligne courte par nouveauté, rangée par section (texte brut des lignes de la page, cf. mail-html.mjs)
+const propre = t => t.replace(/Nouveaux?|Nouveau/g, '').replace(/\s+/g, ' ').replace(/\s*·\s*$/, '').trim();
+const lignes = s => s.split('\n').map(l => l.trim()).filter(l => l && !/^Nouveaux?$/.test(l));
+const court = ({ id, text }) => {
+  const L = lignes(text);
+  if (id === 's10' || id === 's12') { // 30 / JANV. / Groupes / Salle · style
+    const date = `${L[0]} ${(L[1] || '').toLowerCase()}`; const salle = propre(L[3] || '').split(' · ')[0];
+    return `${date} · *${propre(L[2] || '')}* · ${salle}`;
+  }
+  if (id === 'festivals') { // 5 / févr. / Nom / dates · ville, pays · km
+    const [dates, ville] = (L[3] || '').split(' · ');
+    return `*${propre(L[2] || '')}* · ${(dates || '').replace(/\s*\(.*?\)/, '')} · ${(ville || '').replace(/,\s*France$/, '')}`;
+  }
+  if (id === 'sgr') { // Groupe / lieu, date km Nouveau ...
+    const dates = text.split('\n').slice(1).join('\n').split(/Nouveau/).map(t => t.replace(/\s*[\d\s]+km\s*$/, '').trim()).filter(Boolean);
+    return `*${propre(L[0] || '')}* · ${dates.join(' / ')}`;
+  }
+  return propre(text).slice(0, 80);
+};
+const SECTIONS = [['s10', '🔴', 'Les 10 prochains jours'], ['s12', '🔵', 'Grandes salles à Paris'], ['festivals', '🟣', 'Festivals'], ['sgr', '🟠', 'Vos groupes']];
+let items = [];
+try { items = JSON.parse(fs.readFileSync(path.join(dir, 'nouveautes.json'), 'utf8')); } catch {}
+const MAXSEC = 5;
+const corps = [];
+for (const [id, emo, titre] of SECTIONS) {
+  const L = items.filter(i => i.id === id).map(court);
+  if (!L.length) continue;
+  corps.push('', `${emo} *${titre}*`, ...L.slice(0, MAXSEC).map(l => '• ' + l));
+  if (L.length > MAXSEC) corps.push(`   … et ${L.length - MAXSEC} autre${L.length - MAXSEC > 1 ? 's' : ''}`);
+}
+const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, LIEN, ...corps].join('\n');
 console.log(msg);
 let ok = 0, total = dest.length;
 if (greenOn) {
