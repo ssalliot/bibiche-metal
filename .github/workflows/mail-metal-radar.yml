@@ -30,6 +30,8 @@ jobs:
             TEST=$(node -e "console.log(!!JSON.parse(require('fs').readFileSync('mail/envoi.json','utf8')).test)")
           fi
           [ -z "$DAY" ] && DAY=$(TZ=Europe/Paris date +%F)
+          # Hors de main (branche de travail), toujours en mode test : jamais d'envoi aux autres destinataires
+          [ "${{ github.ref }}" != "refs/heads/main" ] && TEST=true
           echo "day=$DAY" >> "$GITHUB_OUTPUT"; echo "test=$TEST" >> "$GITHUB_OUTPUT"
       - name: Outils
         run: |
