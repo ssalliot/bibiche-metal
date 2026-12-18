@@ -1,9 +1,9 @@
-# Mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette, orange, chacune seulement si elle a des nouveautés du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
+# Nouveautés Metal Radar : depuis le 18/12, envoyées UNIQUEMENT sur WhatsApp (plus de mail). Ancien mail « Metal Radar » des nouveautés (vrai HTML construit à partir de la page, CSS de la page, adapté ordinateur et iPhone : sections rouge, bleue, violette, orange, chacune seulement si elle a des nouveautés du jour), envoyé depuis le Gmail de Seb (expéditeur « Metal Radar »).
 # Déclenché quand la mise à jour quotidienne pousse mail/envoi.json ({"day":"AAAA-MM-JJ","test":false,...}),
 # ou à la main depuis l'onglet Actions. Secrets requis : GMAIL_USER (adresse Gmail) et GMAIL_APP_PASSWORD (mot de passe d'application).
 # Envoie aussi un résumé WhatsApp : dans le groupe « Metal Radar » via Green-API (secrets GREENAPI_URL, GREENAPI_ID, GREENAPI_TOKEN)
 # et/ou via CallMeBot (secret WHATSAPP_CALLMEBOT "numéro:clé,numéro:clé", Seb en premier). Voir tools/envoi-whatsapp.mjs.
-name: Mail Metal Radar
+name: Nouveautés Metal Radar (WhatsApp)
 on:
   push:
     paths: ['mail/envoi.json']
@@ -44,16 +44,9 @@ jobs:
           OUT=$(node "$RUNNER_TEMP/mail-html.mjs" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/mailimg" "${{ steps.p.outputs.day }}")
           echo "$OUT"
           echo "new=$(echo "$OUT" | tail -1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).new))")" >> "$GITHUB_OUTPUT"
-      - name: Envoi
-        if: steps.g.outputs.new != '0' || steps.p.outputs.test == 'true'
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_EXTRA: ${{ secrets.MAIL_EXTRA }}
-        run: node "$RUNNER_TEMP/envoi-mail.mjs" "$RUNNER_TEMP/mailimg" "${{ steps.g.outputs.new }}" ${{ steps.p.outputs.test == 'true' && 'test' || '' }}
+      # Mail arrêté le 18/12 à la demande de Seb : WhatsApp seulement (tools/envoi-mail.mjs gardé pour revenir en arrière).
       - name: WhatsApp
-        if: always() && steps.g.outcome == 'success' && (steps.g.outputs.new != '0' || steps.p.outputs.test == 'true')
-        continue-on-error: true
+        if: steps.g.outputs.new != '0' || steps.p.outputs.test == 'true'
         env:
           WHATSAPP_CALLMEBOT: ${{ secrets.WHATSAPP_CALLMEBOT }}
           GREENAPI_URL: ${{ secrets.GREENAPI_URL }}
