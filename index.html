@@ -605,10 +605,9 @@ body.nwmode #sperso{display:none!important}
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
 <section class="band" id="sgr" style="--c:#f39a2b">
-<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><p class="gsub">Toutes les dates de vos 75 groupes, à Paris, en tournée et dans les festivals d’Europe.</p></div>
+<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><span class="cnt" id="cgr"></span></div>
 <div class="gact"><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button></div></div>
 <div id="gbody" hidden>
-<p class="lead" id="wcount"></p>
 <div class="filters" id="wsort">
 <button data-s="date">Europe</button>
 <button data-s="fr">France</button>
@@ -631,7 +630,7 @@ body.nwmode #sperso{display:none!important}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> vendredi 18 décembre 2026 à 7 h 58, générée en quelques minutes.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> vendredi 18 décembre 2026 à 8 h 07, générée en quelques minutes.</p></div></footer>
 
 
 <script>
@@ -879,10 +878,10 @@ else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));
 else if(ws==='nw'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>a.nw)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
-document.getElementById('watch').innerHTML=l.map(b=>{const nd=AP[b].filter(wf).length;return `<div class="ok" data-b="${esc(b)}"><b>${esc(b)}${nd>4?` <span class="wn">(${nd})</span>`:''}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}${a.nw?NWB:''}</a>`).join('')}</span></div>`}).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
+{const nd=l.reduce((s,b)=>s+AP[b].filter(wf).length,0),c=document.getElementById('cgr');if(c)c.innerHTML=`<span class="ch"><b>${nd}</b> date${nd>1?'s':''}</span><span class="ch"><b>${l.length}</b> groupe${l.length>1?'s':''}</span>`}document.getElementById('watch').innerHTML=l.map(b=>{const nd=AP[b].filter(wf).length;return `<div class="ok" data-b="${esc(b)}"><b>${esc(b)}${nd>4?` <span class="wn">(${nd})</span>`:''}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}${a.nw?NWB:''}</a>`).join('')}</span></div>`}).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ws))};
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;ws=x.dataset.s;wrender()});
-document.getElementById('wcount').textContent=`${seen.length} de vos ${FAV.length} groupes ont au moins une date annoncée, à Paris, en tournée en Europe ou dans un festival.`;
+
 wrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
@@ -901,7 +900,7 @@ frender();
 {const setc=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
 setc('c10',W.length+' concerts');setc('n10',W.length);
 setc('c12',Y.length+' concerts');setc('n12',Y.length);
-setc('cgr',seen.length+' avec des dates');setc('ngr',seen.length);
+setc('ngr',seen.length);
 setc('cfe',FE.length+' festivals');setc('nfe',FE.length);
 const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals',perso:'Voir tout votre agenda'};
 const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:c.id==='perso'?[...c.querySelectorAll(':scope>.pc')]:[...c.children];
@@ -965,13 +964,11 @@ const MN=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','
 const lg='';
 // 10 jours
 window.ST10=()=>{const W=window.SLW||[];const fr=W.filter(g=>/gratuit/i.test(g.p)).length;const pr=W.map(g=>parseFloat((g.p||'').replace(',','.'))).filter(n=>!isNaN(n));const fv=W.filter(g=>g.fb&&g.fb.length).length;const [tv,tn]=top(W.map(g=>g.v));
-set('c10',ch('',`<b>${W.length}</b> concert${W.length>1?"s":""}`)+(pr.length?ch('',Math.min(...pr)===Math.max(...pr)?`<b>${Math.min(...pr).toLocaleString('fr-FR')} €</b>`:`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuit${fr>1?'s':''}`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
+set('c10',ch('',`<b>${W.length}</b> date${W.length>1?"s":""}`)+(pr.length?ch('',Math.min(...pr)===Math.max(...pr)?`<b>${Math.min(...pr).toLocaleString('fr-FR')} €</b>`:`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuit${fr>1?'s':''}`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
 // 12 mois
 window.ST12=()=>{const Y=window.SLY||[];const fv=Y.filter(r=>r[3]).length;
 set('c12',ch('',`<b>${Y.length}</b> date${Y.length>1?'s':''}`)+ch('',`<b>${fv}</b> avec vos groupes`))};ST12();
 // vos groupes
-{let pa=0,fe=0,best=['',0];seen.forEach(b=>{const l=AP[b];if(l.some(a=>!a.fe))pa++;if(l.some(a=>a.fe))fe++;if(l.length>best[1])best=[b,l.length]});
-set('cgr',ch('',`<b>${seen.length}</b> sur ${FAV.length} ont des dates`)+ch('',`<b>${pa}</b> à Paris`)+ch('',`<b>${fe}</b> en festival`))}
 // festivals
 window.STFE=()=>{const FE=window.SLF||[];const pays=new Set(FE.map(f=>f[4])).size;const fv=FE.filter(f=>f.fv).length;
 set('cfe',ch('',`<b>${FE.length}</b> festival${FE.length>1?'s':''}`)+ch('',`<b>${pays}</b> pays`)+ch('',`<b>${fv}</b> avec vos groupes`))};STFE();
