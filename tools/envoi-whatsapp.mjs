@@ -39,7 +39,7 @@ for (const [id, emo, titre] of SECTIONS) {
   const L = [...new Set(items.filter(i => i.id === id).flatMap(i => id === 'festivals' ? [nom(i)] : nom(i).split(/\s+[+•]\s+/)).map(t => t.trim()).filter(Boolean))];
   if (!L.length) continue;
   const plus = L.length > MAXSEC ? ` +${L.length - MAXSEC}` : '';
-  corps.push('', `${emo} *${titre}* :`, `${L.slice(0, MAXSEC).join(', ')}${plus}`);
+  corps.push('', `${emo} *${titre} :*`, `_${L.slice(0, MAXSEC).join(', ')}_${plus}`);
 }
 const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, LIEN, ...corps].join('\n');
 console.log(msg);
